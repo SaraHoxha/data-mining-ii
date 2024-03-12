@@ -1,0 +1,18 @@
+\item \textbf{start_of_fade_out}
+\textit{Description of the attribute's central and dispersion tendencies: }
+Count: 89541
+Mean: 220.718801
+Mode: 120.47093
+Median: 205.55466
+
+Min: 8.58667
+25\%: 166.14458
+50\%: 205.55466
+75\%: 255.26857
+Max: 4106.339
+Range: 4097.75233
+Variance: 10057.717963
+Standard Deviation: 100.288175
+
+\textit{Histogram}
+\includegraphics[width=0.9	extwidth]{template/histograms/start_of_fade_out_hist.png}~\[1cm]

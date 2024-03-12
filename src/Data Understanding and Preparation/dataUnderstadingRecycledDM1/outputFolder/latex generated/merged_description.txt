@@ -1,0 +1,398 @@
+\item \textbf{duration_ms}
+\textit{Description of the attribute's central and dispersion tendencies: }
+Count: 89541
+Mean: 228517.075139
+Mode: 180000.0
+Median: 213230
+
+Min: 8586
+25\%: 172960
+50\%: 213230
+75\%: 264228
+Max: 4120258
+Range: 4111672
+Variance: 10356444000.71879
+Standard Deviation: 101766.615355
+
+\textit{Histogram}
+\includegraphics[width=0.9	extwidth]{template/histograms/duration_ms_hist.png}~\[1cm]
+
+\item \textbf{popularity}
+\textit{Description of the attribute's central and dispersion tendencies: }
+Count: 89541
+Mean: 31.460359
+Mode: 0.0
+Median: 31
+
+Min: 0
+25\%: 15
+50\%: 31
+75\%: 48
+Max: 95
+Range: 95
+Variance: 463.37767
+Standard Deviation: 21.526209
+
+\textit{Histogram}
+\includegraphics[width=0.9	extwidth]{template/histograms/popularity_hist.png}~\[1cm]
+
+\item \textbf{danceability}
+\textit{Description of the attribute's central and dispersion tendencies: }
+Count: 89541
+Mean: 0.562045
+Mode: 0.631
+Median: 0.576
+
+Min: 0
+25\%: 0.45
+50\%: 0.576
+75\%: 0.692
+Max: 0.985
+Range: 0.985
+Variance: 0.031237
+Standard Deviation: 0.17674
+
+\textit{Histogram}
+\includegraphics[width=0.9	extwidth]{template/histograms/danceability_hist.png}~\[1cm]
+
+\item \textbf{energy}
+\textit{Description of the attribute's central and dispersion tendencies: }
+Count: 89541
+Mean: 0.634441
+Mode: 0.961
+Median: 0.677
+
+Min: 0
+25\%: 0.457
+50\%: 0.677
+75\%: 0.853
+Max: 1
+Range: 1
+Variance: 0.065903
+Standard Deviation: 0.256715
+
+\textit{Histogram}
+\includegraphics[width=0.9	extwidth]{template/histograms/energy_hist.png}~\[1cm]
+
+\item \textbf{loudness}
+\textit{Description of the attribute's central and dispersion tendencies: }
+Count: 89541
+Mean: -8.501811
+Mode: -5.956
+Median: -7.185
+
+Min: -49.531
+25\%: -10.327
+50\%: -7.185
+75\%: -5.108
+Max: 4.532
+Range: 54.063
+Variance: 27.300955
+Standard Deviation: 5.225032
+
+\textit{Histogram}
+\includegraphics[width=0.9	extwidth]{template/histograms/loudness_hist.png}~\[1cm]
+
+\item \textbf{speechiness}
+\textit{Description of the attribute's central and dispersion tendencies: }
+Count: 89541
+Mean: 0.087501
+Mode: 0.0324
+Median: 0.049
+
+Min: 0
+25\%: 0.036
+50\%: 0.049
+75\%: 0.0859
+Max: 0.965
+Range: 0.965
+Variance: 0.012853
+Standard Deviation: 0.113369
+
+\textit{Histogram}
+\includegraphics[width=0.9	extwidth]{template/histograms/speechiness_hist.png}~\[1cm]
+
+\item \textbf{acousticness}
+\textit{Description of the attribute's central and dispersion tendencies: }
+Count: 89541
+Mean: 0.328064
+Mode: 0.995
+Median: 0.187
+
+Min: 0
+25\%: 0.0171
+50\%: 0.187
+75\%: 0.625
+Max: 0.996
+Range: 0.996
+Variance: 0.114506
+Standard Deviation: 0.338387
+
+\textit{Histogram}
+\includegraphics[width=0.9	extwidth]{template/histograms/acousticness_hist.png}~\[1cm]
+
+\item \textbf{instrumentalness}
+\textit{Description of the attribute's central and dispersion tendencies: }
+Count: 89541
+Mean: 0.173661
+Mode: 0.0
+Median: 0.000058
+
+Min: 0
+25\%: 0
+50\%: 0.000058
+75\%: 0.0983
+Max: 1
+Range: 1
+Variance: 0.104991
+Standard Deviation: 0.324023
+
+\textit{Histogram}
+\includegraphics[width=0.9	extwidth]{template/histograms/instrumentalness_hist.png}~\[1cm]
+
+\item \textbf{liveness}
+\textit{Description of the attribute's central and dispersion tendencies: }
+Count: 89541
+Mean: 0.2171
+Mode: 0.111
+Median: 0.132
+
+Min: 0
+25\%: 0.0982
+50\%: 0.132
+75\%: 0.279
+Max: 1
+Range: 1
+Variance: 0.038026
+Standard Deviation: 0.195002
+
+\textit{Histogram}
+\includegraphics[width=0.9	extwidth]{template/histograms/liveness_hist.png}~\[1cm]
+
+\item \textbf{valence}
+\textit{Description of the attribute's central and dispersion tendencies: }
+Count: 89541
+Mean: 0.469401
+Mode: 0.961
+Median: 0.457
+
+Min: 0
+25\%: 0.249
+50\%: 0.457
+75\%: 0.682
+Max: 0.995
+Range: 0.995
+Variance: 0.069143
+Standard Deviation: 0.262951
+
+\textit{Histogram}
+\includegraphics[width=0.9	extwidth]{template/histograms/valence_hist.png}~\[1cm]
+
+\item \textbf{tempo}
+\textit{Description of the attribute's central and dispersion tendencies: }
+Count: 89541
+Mean: 122.066182
+Mode: 0.0
+Median: 122.015
+
+Min: 0
+25\%: 99.271
+50\%: 122.015
+75\%: 140.079
+Max: 243.372
+Range: 243.372
+Variance: 907.190903
+Standard Deviation: 30.11961
+
+\textit{Histogram}
+\includegraphics[width=0.9	extwidth]{template/histograms/tempo_hist.png}~\[1cm]
+
+\item \textbf{features_duration_ms}
+\textit{Description of the attribute's central and dispersion tendencies: }
+Count: 89541
+Mean: 228507.615673
+Mode: 180000.0
+Median: 213221
+
+Min: 8587
+25\%: 172948
+50\%: 213221
+75\%: 264227
+Max: 4120258
+Range: 4111671
+Variance: 10356110182.92351
+Standard Deviation: 101764.975227
+
+\textit{Histogram}
+\includegraphics[width=0.9	extwidth]{template/histograms/features_duration_ms_hist.png}~\[1cm]
+
+\item \textbf{start_of_fade_out}
+\textit{Description of the attribute's central and dispersion tendencies: }
+Count: 89541
+Mean: 220.718801
+Mode: 120.47093
+Median: 205.55466
+
+Min: 8.58667
+25\%: 166.14458
+50\%: 205.55466
+75\%: 255.26857
+Max: 4106.339
+Range: 4097.75233
+Variance: 10057.717963
+Standard Deviation: 100.288175
+
+\textit{Histogram}
+\includegraphics[width=0.9	extwidth]{template/histograms/start_of_fade_out_hist.png}~\[1cm]
+
+\item \textbf{tempo_confidence}
+\textit{Description of the attribute's central and dispersion tendencies: }
+Count: 89541
+Mean: 0.44439
+Mode: 0.0
+Median: 0.413
+
+Min: 0
+25\%: 0.167
+50\%: 0.413
+75\%: 0.73
+Max: 1
+Range: 1
+Variance: 0.09121
+Standard Deviation: 0.302009
+
+\textit{Histogram}
+\includegraphics[width=0.9	extwidth]{template/histograms/tempo_confidence_hist.png}~\[1cm]
+
+\item \textbf{time_signature_confidence}
+\textit{Description of the attribute's central and dispersion tendencies: }
+Count: 89541
+Mean: 0.875331
+Mode: 1.0
+Median: 0.987
+
+Min: 0
+25\%: 0.855
+50\%: 0.987
+75\%: 1
+Max: 1
+Range: 1
+Variance: 0.047953
+Standard Deviation: 0.218981
+
+\textit{Histogram}
+\includegraphics[width=0.9	extwidth]{template/histograms/time_signature_confidence_hist.png}~\[1cm]
+
+\item \textbf{key_confidence}
+\textit{Description of the attribute's central and dispersion tendencies: }
+Count: 89541
+Mean: 0.489411
+Mode: 0.0
+Median: 0.507
+
+Min: -1
+25\%: 0.322
+50\%: 0.507
+75\%: 0.666
+Max: 1.454
+Range: 2.454
+Variance: 0.061678
+Standard Deviation: 0.24835
+
+\textit{Histogram}
+\includegraphics[width=0.9	extwidth]{template/histograms/key_confidence_hist.png}~\[1cm]
+
+\item \textbf{mode_confidence}
+\textit{Description of the attribute's central and dispersion tendencies: }
+Count: 89541
+Mean: 0.509955
+Mode: 0.0
+Median: 0.521
+
+Min: -1
+25\%: 0.397
+50\%: 0.521
+75\%: 0.635
+Max: 1
+Range: 2
+Variance: 0.033416
+Standard Deviation: 0.1828
+
+\textit{Histogram}
+\includegraphics[width=0.9	extwidth]{template/histograms/mode_confidence_hist.png}~\[1cm]
+
+\item \textbf{n_beats}
+\textit{Description of the attribute's central and dispersion tendencies: }
+Count: 89541
+Mean: 458.273875
+Mode: 352.0
+Median: 419
+
+Min: 0
+25\%: 312
+50\%: 419
+75\%: 557
+Max: 7348
+Range: 7348
+Variance: 53768.697462
+Standard Deviation: 231.880783
+
+\textit{Histogram}
+\includegraphics[width=0.9	extwidth]{template/histograms/n_beats_hist.png}~\[1cm]
+
+\item \textbf{n_bars}
+\textit{Description of the attribute's central and dispersion tendencies: }
+Count: 89541
+Mean: 117.440938
+Mode: 97.0
+Median: 106
+
+Min: 0
+25\%: 79
+50\%: 106
+75\%: 143
+Max: 2170
+Range: 2170
+Variance: 3798.330455
+Standard Deviation: 61.630597
+
+\textit{Histogram}
+\includegraphics[width=0.9	extwidth]{template/histograms/n_bars_hist.png}~\[1cm]
+
+\item \textbf{artists_popularity_mean}
+\textit{Description of the attribute's central and dispersion tendencies: }
+Count: 89541
+Mean: 48.003137
+Mode: 51.0
+Median: 49
+
+Min: 0
+25\%: 36
+50\%: 49
+75\%: 61
+Max: 100
+Range: 100
+Variance: 322.416135
+Standard Deviation: 17.95595
+
+\textit{Histogram}
+\includegraphics[width=0.9	extwidth]{template/histograms/artists_popularity_mean_hist.png}~\[1cm]
+
+\item \textbf{artists_followers_mean}
+\textit{Description of the attribute's central and dispersion tendencies: }
+Count: 89541
+Mean: 2271812.486466
+Mode: 1136992.0
+Median: 184897
+
+Min: 0
+25\%: 28914
+50\%: 184897
+75\%: 1122687
+Max: 114163489
+Range: 114163489
+Variance: 55461329704547.171875
+Standard Deviation: 7447236.380332
+
+\textit{Histogram}
+\includegraphics[width=0.9	extwidth]{template/histograms/artists_followers_mean_hist.png}~\[1cm]

@@ -1,0 +1,18 @@
+\item \textbf{popularity}
+\textit{Description of the attribute's central and dispersion tendencies: }
+Count: 89541
+Mean: 31.460359
+Mode: 0.0
+Median: 31
+
+Min: 0
+25\%: 15
+50\%: 31
+75\%: 48
+Max: 95
+Range: 95
+Variance: 463.37767
+Standard Deviation: 21.526209
+
+\textit{Histogram}
+\includegraphics[width=0.9	extwidth]{template/histograms/popularity_hist.png}~\[1cm]

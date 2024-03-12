@@ -1,0 +1,18 @@
+\item \textbf{artists_followers_mean}
+\textit{Description of the attribute's central and dispersion tendencies: }
+Count: 89541
+Mean: 2271812.486466
+Mode: 1136992.0
+Median: 184897
+
+Min: 0
+25\%: 28914
+50\%: 184897
+75\%: 1122687
+Max: 114163489
+Range: 114163489
+Variance: 55461329704547.171875
+Standard Deviation: 7447236.380332
+
+\textit{Histogram}
+\includegraphics[width=0.9	extwidth]{template/histograms/artists_followers_mean_hist.png}~\[1cm]

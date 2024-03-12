@@ -1,0 +1,18 @@
+\item \textbf{speechiness}
+\textit{Description of the attribute's central and dispersion tendencies: }
+Count: 89541
+Mean: 0.087501
+Mode: 0.0324
+Median: 0.049
+
+Min: 0
+25\%: 0.036
+50\%: 0.049
+75\%: 0.0859
+Max: 0.965
+Range: 0.965
+Variance: 0.012853
+Standard Deviation: 0.113369
+
+\textit{Histogram}
+\includegraphics[width=0.9	extwidth]{template/histograms/speechiness_hist.png}~\[1cm]

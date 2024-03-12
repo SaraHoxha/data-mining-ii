@@ -1,0 +1,18 @@
+\item \textbf{energy}
+\textit{Description of the attribute's central and dispersion tendencies: }
+Count: 89541
+Mean: 0.634441
+Mode: 0.961
+Median: 0.677
+
+Min: 0
+25\%: 0.457
+50\%: 0.677
+75\%: 0.853
+Max: 1
+Range: 1
+Variance: 0.065903
+Standard Deviation: 0.256715
+
+\textit{Histogram}
+\includegraphics[width=0.9	extwidth]{template/histograms/energy_hist.png}~\[1cm]
