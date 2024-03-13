@@ -45,15 +45,14 @@ def updateRow(row):
     if len(artistsPopularities) != 0:
         row["artists_popularity_mean"] = sum(artistsPopularities) / len(artistsPopularities)
         row["artists_followers_mean"] = sum(artistsFollowers) / len(artistsFollowers)
-        row["artists_common_genres"] = ";".join(
-            list(set.intersection(*(set(lst) for lst in artistsGenres))))  # find common values in the genres
+        # row["artists_common_genres"] = ";".join(
+        #     list(set.intersection(*(set(lst) for lst in artistsGenres))))  # find common values in the genres
 
     return row
 
 # Add new columns with default values
 tracks_df["artists_popularity_mean"] = 0
 tracks_df["artists_followers_mean"] = 0
-tracks_df["artists_common_genres"] = ""
 
 for index, row in tqdm(tracks_df.iterrows(), total=len(tracks_df), desc="Updating rows"):
     newRow = updateRow(row)

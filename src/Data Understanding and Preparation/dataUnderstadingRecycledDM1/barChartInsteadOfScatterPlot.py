@@ -20,7 +20,9 @@ output_dir = path.join(getOutputDataUnderstandingOutDir ("barCharts"))
 #     df[feature], _ = pd.factorize(df[feature])
 featuresToUse = []
 for item in categoricalFeatures:
-    if item not in ["album_name", "album_release_date", "album_total_tracks", "artists", "artists_common_genres", "genre", "id", "name", "track_number"]:
+    if item not in ["album_name", "album_release_date", "album_total_tracks", "artists", 
+                    #"artists_common_genres",
+                    "genre", "id", "name", "track_number"]:
         featuresToUse.append(item)
 
 # Step 3: Generate bar charts for each feature

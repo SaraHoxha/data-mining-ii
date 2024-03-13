@@ -34,4 +34,3 @@ n_beats,float64
 n_bars,float64
 artists_popularity_mean,float64
 artists_followers_mean,float64
-artists_common_genres,object

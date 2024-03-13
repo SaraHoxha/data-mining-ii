@@ -42,7 +42,7 @@ categoricalFeatures = [
     'mode', 
     'time_signature', 
     'genre', 
-    'artists_common_genres'
+    #'artists_common_genres'
 ]
 
 continousFeatures = [

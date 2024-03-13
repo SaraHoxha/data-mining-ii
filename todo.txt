@@ -1,0 +1,8 @@
+Rafa(Do outliers again)(AAA DM1 src/DataUnderstandingRafa)
+Rafa(do the starting section of time series understanding create the py file and put the structure for possible transformations)
+
+Sara(Check semantic differences, src/Data Understanding and Preparation/dataUnderstadingRecycledDM1 Files with CAPS!)
+
+Ale(Start writing notes for the report)
+
+Let’s do the tex structure by multiple files(sections)
