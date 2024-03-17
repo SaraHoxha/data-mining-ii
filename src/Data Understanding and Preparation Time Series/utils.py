@@ -8,7 +8,7 @@ timeSeriesDatasetFolderPath = path.join (os.getcwd(), "dataset", "time_series")
 def getTimeSeriesDatasetFolder():
     return timeSeriesDatasetFolderPath
 
-
+print (path.dirname (getTimeSeriesDatasetFolder()))
 def load_npy(filename):
     with open(filename, 'rb') as f:
         return np.load(f)
@@ -35,8 +35,11 @@ def saveTimeSeriesToFile(len_threshold = 1280):
 
     timeSeries, genres, ids = np.array(timeSeries), np.array(genres), np.array(ids)
     
-    np.savez(path.join(getTimeSeriesDatasetFolder(), '0a0timeSeriesGenresIds'), timeSeries, genres, ids)
+    np.savez(path.join(path.dirname(getTimeSeriesDatasetFolder()), '0a0timeSeriesGenresIds'), timeSeries, genres, ids)
     
-def loadTimeSeriesDataset ():
-    timeSeriesGenresIds = load_npy('0a0timeSeriesGenresIds.npz') 
-    return timeSeriesGenresIds['arr_0'], timeSeriesGenresIds['arr_1'], timeSeriesGenresIds['arr_2']
+def loadTimeSeriesDataset ()-> tuple[np.array, np.array, np.array]:
+    """
+    returns timeSeries, genres, ids
+    """
+    with open(path.join (path.dirname(getTimeSeriesDatasetFolder()), '0a0timeSeriesGenresIds.npz'), 'rb') as f:
+        return np.load(f)['arr_0'], np.load(f)['arr_1'], np.load(f)['arr_2']
