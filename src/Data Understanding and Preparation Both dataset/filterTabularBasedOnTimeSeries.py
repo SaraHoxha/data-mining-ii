@@ -110,7 +110,7 @@ there are 2044 non existant paths, which mean that there is an issue with the ta
 # genres = []
 # for file in os.listdir (timeSeriesDatasetFolderPath):
 #     ids.append(file.split("_")[0])
-#     genres.append(file.split("_")[1].strip(".npy"))
+#     genres.append(file.split("_")[1].replace(".npy", ""))
 
 # for identifier, genre in zip(ids, genres):
 #     lastTrackDf.loc[lastTrackDf['id'] == identifier, 'genre'] = genre
@@ -216,7 +216,7 @@ that are present in the folder
 # timeSeriesGenres = []
 # for timeSerieFile in os.listdir(timeSeriesDatasetFolderPath):
 #     timeSeriesIds.append (timeSerieFile.split("_")[0])
-#     timeSeriesGenres.append (timeSerieFile.split("_")[1].strip(".npy"))
+#     timeSeriesGenres.append (timeSerieFile.split("_")[1].replace(".npy", ""))
 
 # tabularIds = list(tabularDataset["id"])
 # tabularGenres = list(tabularDataset["genre"])
