@@ -82,8 +82,6 @@ def findLensOfTimeSeries():
     print("Median len", statistics.median(lens.values()))  # Access values instead of keys
     print("Dict with occurrences", count_occurrences(lens)[830], count_occurrences(lens)[1263])
 
-findLensOfTimeSeries()
-
 def loadTimeSeriesDataset ()-> tuple[np.array, np.array, np.array]:
     """
     returns timeSeries, genres, ids

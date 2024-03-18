@@ -122,5 +122,3 @@ def genreWithLessSongs ():
 
     for genre, count in genreCounts.items():
         print (genre, count)
-
-genreWithLessSongs ()
