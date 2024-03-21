@@ -25,7 +25,12 @@ def load_npy(filename):
     with open(filename, 'rb') as f:
         return np.load(f)
 
-def getMostUpdatedTimeSeries ():
+def getMostUpdatedTimeSeries () -> dict:
+    """
+    return a dictionary
+    {genre: list of [{ids, timeseries}] 
+    """
+
     out = {}
     
     for genre in os.listdir(mostUpdatedTimeSeriesFolderPath):
@@ -38,3 +43,22 @@ def getMostUpdatedTimeSeries ():
         out[genre] = {"ids": ids, "timeSeries": timeSeries}
     
     return out
+
+def getMostUpdatedTimeSeriesInLists ():
+    """
+    retruns 3 lists
+    ids, genres, timeseries
+    all of those are the same size and ordered the same way
+    """    
+    mostUpdatedTimeSeriesDict = getMostUpdatedTimeSeries ()
+
+    ids, genres, timeSeries = [], [], []
+
+    for genre, value in mostUpdatedTimeSeriesDict.items():
+        valueIds = value["ids"]
+        ids.extend(valueIds)
+        timeSeries.extend(value["timeSeries"])
+        for _ in range(len(valueIds)):
+            genres.append(genre)
+    
+    return ids, genres, timeSeries
