@@ -1,0 +1,6 @@
+Define one (or more) classification task and solve it using:
+    • KNN with at least two distances
+        • Euclidean/Manhattan
+        • DTW
+    • Shapelets: Analyze the shapelets retrieved
+    • At least one other method (rocket, muse, cnn, rnn etc)    
