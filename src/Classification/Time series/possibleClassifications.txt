@@ -1,0 +1,46 @@
+['id', 'genre', 'name', 'disc_number', 'duration_ms', 'explicit',
+'popularity', 'track_number', 'artists', 'album_type', 'album_name',
+'album_release_date', 'album_release_date_precision',
+'album_total_tracks', 'danceability', 'energy', 'key', 'loudness',
+'mode', 'speechiness', 'acousticness', 'instrumentalness', 'liveness',
+'valence', 'tempo', 'features_duration_ms', 'time_signature',
+'start_of_fade_out', 'tempo_confidence', 'time_signature_confidence',
+'key_confidence', 'mode_confidence', 'n_beats', 'n_bars',
+'artists_popularity_mean', 'artists_followers_mean']
+
+the intuitive task for classification is genre, since the genre is in the names of the files
+that have been given us by the teacher for the time series
+
+above instead we can find the columns of the tabular dataset.
+we created a parallel (to the time series) tabular dataset
+we can exploit this to define new classification tasks
+
+the features that in my opinion could be used to perform this task are:
+genre of course
+popularity (to split in groups since continuous (from now on when i want to say that the feature should be splitted i will say TBS))
+danceability (TBS)
+energy (TBS)
+key (TBS)
+loudness (TBS)
+speechiness (TBS)
+acousticness (TBS)
+instrumentalness (TBS)
+liveness (TBS)
+valence (TBS)
+tempo (TBS)
+time_signature (TBS)
+artists_popularity_mean (TBS)
+artists_followers_mean (TBS)
+
+my personal favourites:
+genre
+popularity
+speechiness
+acousticness
+liveness
+tempo
+time_signature
+artists_popularity_mean
+artists_followers_mean
+
+i will try with all of those after creating the classifier for genre
