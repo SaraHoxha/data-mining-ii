@@ -10,11 +10,13 @@ from sktime.transformations.panel.compose import ColumnTransformer
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import LabelEncoder
 
-from getDatasets import getMostUpdatedTimeSeriesInLists
+from getDatasets import getMostUpdatedTimeSeriesInLists, getMostUpdatedParallelToTsTrackDataset 
 
 
 _, genres, timeSeries = getMostUpdatedTimeSeriesInLists ()
 
-def x (targetColumn):
+def preProcessing (targetColumn):
     y = LabelEncoder().fit_transform(targetColumn)
-    
+    X = timeSeries
+
+X, y = preProcessing (timeSeries, getMostUpdatedParallelToTsTrackDataset ()["genre"])
