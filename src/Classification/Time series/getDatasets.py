@@ -62,5 +62,3 @@ def getMostUpdatedTimeSeriesInLists ():
             genres.append(genre)
     
     return ids, genres, timeSeries
-
-print (getMostUpdatedParallelToTsTrackDataset().keys())
