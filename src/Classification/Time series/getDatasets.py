@@ -13,6 +13,8 @@ mostUpdatedParallelToTsTrackDatasetPath = path.join(tabularDatasetsFolder, "trac
 mostUpdatedParallelToTsTrackWithMappingOfCategoricalColumnsDatasetPath = path.join (tabularDatasetsFolder, "tracksWithArtistMeanValuesAndNoMissingArtistsAndNoDuplicatesIDAndTimeSeriesGenresFixFilteredByTimeSeriesAndNewCategoriesForContinuousColumns.csv")
 mostUpdatedTimeSeriesFolderPath = path.join(timeSeriesGeneralFolder, "genreSplitBasedOnTabular")
 
+mostUpdatedParallelToTsTrackDatasetPath = mostUpdatedParallelToTsTrackWithMappingOfCategoricalColumnsDatasetPath
+
 def getMostUpdatedArtistsDataset ():
     return pd.read_csv(mostUpdatedArtistsDatasetPath)
 
