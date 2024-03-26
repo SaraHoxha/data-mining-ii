@@ -3,13 +3,14 @@ import numpy as np
 import os
 from os import path
 
-datasetsFolder = path.join(os.getcwd(), "dataset")
+datasetsFolder = path.join(os.getcwd(), "dataset")#the 2 cd back are for jupyter
 tabularDatasetsFolder = path.join(datasetsFolder, "tabular")
 timeSeriesGeneralFolder = path.join (datasetsFolder, "time_series")
 
 mostUpdatedArtistsDatasetPath = path.join (tabularDatasetsFolder, "artistV2WithFixedGenresColumn.csv")
 mostUpdatedTrackDatasetPath = path.join (tabularDatasetsFolder, "tracksWithArtistMeanValuesAndNoMissingArtistsAndNoDuplicatesIDAndTimeSeriesGenresFix.csv")
 mostUpdatedParallelToTsTrackDatasetPath = path.join(tabularDatasetsFolder, "tracksWithArtistMeanValuesAndNoMissingArtistsAndNoDuplicatesIDAndTimeSeriesGenresFixFilteredByTimeSeries.csv")
+mostUpdatedParallelToTsTrackWithMappingOfCategoricalColumnsDatasetPath = path.join (tabularDatasetsFolder, "tracksWithArtistMeanValuesAndNoMissingArtistsAndNoDuplicatesIDAndTimeSeriesGenresFixFilteredByTimeSeriesAndNewCategoriesForContinuousColumns.csv")
 mostUpdatedTimeSeriesFolderPath = path.join(timeSeriesGeneralFolder, "genreSplitBasedOnTabular")
 
 def getMostUpdatedArtistsDataset ():
@@ -21,11 +22,16 @@ def getMostUpdatedTrackDataset ():
 def getMostUpdatedParallelToTsTrackDataset ():
     return pd.read_csv(mostUpdatedParallelToTsTrackDatasetPath)
 
+def getMostUpdatedParallelToTsTrackWithMappingOfCategoricalColumnsDatasetPath(column=None):
+    if column:
+        return pd.read_csv(mostUpdatedParallelToTsTrackWithMappingOfCategoricalColumnsDatasetPath)[column]
+    return pd.read_csv(mostUpdatedParallelToTsTrackWithMappingOfCategoricalColumnsDatasetPath)
+
 def load_npy(filename):
     with open(filename, 'rb') as f:
         return np.load(f)
 
-def getMostUpdatedTimeSeries () -> dict:
+def getMostUpdatedTimeSeries (folderPath=mostUpdatedTimeSeriesFolderPath) -> dict:
     """
     return a dictionary
     {genre: list of [{ids, timeseries}] 
@@ -33,8 +39,8 @@ def getMostUpdatedTimeSeries () -> dict:
 
     out = {}
     
-    for genre in os.listdir(mostUpdatedTimeSeriesFolderPath):
-        genreFolderPath = path.join(mostUpdatedTimeSeriesFolderPath, genre)
+    for genre in os.listdir(folderPath):
+        genreFolderPath = path.join(folderPath, genre)
         ids, timeSeries = [], []
         for tsFile in os.listdir(genreFolderPath):
             filePath = path.join (genreFolderPath, tsFile)
@@ -44,13 +50,13 @@ def getMostUpdatedTimeSeries () -> dict:
     
     return out
 
-def getMostUpdatedTimeSeriesInLists ():
+def getMostUpdatedTimeSeriesInLists (folderPath=mostUpdatedTimeSeriesFolderPath):
     """
     retruns 3 lists
     ids, genres, timeseries
     all of those are the same size and ordered the same way
     """    
-    mostUpdatedTimeSeriesDict = getMostUpdatedTimeSeries ()
+    mostUpdatedTimeSeriesDict = getMostUpdatedTimeSeries (folderPath)
 
     ids, genres, timeSeries = [], [], []
 
@@ -62,5 +68,3 @@ def getMostUpdatedTimeSeriesInLists ():
             genres.append(genre)
     
     return ids, genres, timeSeries
-
-print (getMostUpdatedParallelToTsTrackDataset().keys())
