@@ -26,7 +26,7 @@ from sktime.classification.distance_based import KNeighborsTimeSeriesClassifier
 from sklearn.metrics import accuracy_score
 
 #custom files import
-from getDatasets import getMostUpdatedTimeSeriesInLists, getMostUpdatedParallelToTsTrackDataset, timeSeriesGeneralFolder
+from getDatasetsNotJupyter import getMostUpdatedTimeSeriesInLists, getMostUpdatedParallelToTsTrackDataset, timeSeriesGeneralFolder
 
 def getRangeForK (numberOfSamplesInTheDataset:int, numberOfKs = 10) -> list[int]:
     #k should be sqrt of the number of samples in the training dataset, so maybe we can implement a range around that number
@@ -56,7 +56,7 @@ def makeKnnDictValue (k:int, model, distance:str, targetVariable:str, metrics:di
 def getColumnFromParallelTabularDataset(parallelDf, target_column):
     return parallelDf[target_column].to_numpy()
 
-def getDatasetsScaled (approximationFolder)
+def getDatasetsScaled (approximationFolder, targetColumn):
     #get objects to perform the actions on
     ids, genres, timeSeries = getMostUpdatedTimeSeriesInLists (path.join(timeSeriesGeneralFolder, approximationFolder))
     #turn timeSeries into a np.array of np.arrays instead of a list of np.arrays
@@ -67,7 +67,7 @@ def getDatasetsScaled (approximationFolder)
     X = timeSeries
     y = preProcessingTargetColumn(
         getColumnFromParallelTabularDataset(
-                parallelDf=parallelDf
+                parallelDf=parallelDf,
                 target_column=targetColumn
             )
         )
@@ -81,12 +81,12 @@ def getDatasetsScaled (approximationFolder)
     X_train_scaled = scaler.fit_transform(X_train)
     X_test_scaled = scaler.transform(X_test)
 
-    X, X_train_scaled, y_train, X_test_scaled, y_test
+    return X, X_train_scaled, y_train, X_test_scaled, y_test
 
 distances = ['euclidean', 'dtw', 'wdtw']
 nJobs = -1
 def knn (approximationFolder, targetColumn):
-    X, X_train_scaled, y_train, X_test_scaled, y_test = getDatasetsScaled (approximationFolder)
+    X, X_train_scaled, y_train, X_test_scaled, y_test = getDatasetsScaled (approximationFolder, targetColumn)
 
     knnDict = {}
     for distance in distances:
@@ -107,27 +107,28 @@ def knn (approximationFolder, targetColumn):
     with open("knn " + targetColumn + " " + approximationFolder + ".json", "w") as f:
         json.dump(knnDict, f, indent=4)
 
-targetColumns = [
-    "popularity"
-    "artists_popularity_mean"
-    "artists_followers_mean"
-    "time_signature"
-    "tempo"
-    "liveness"
-    "speechiness"
-    "acousticness"
-]
+def main():
+    targetColumns = [
+        "popularity",
+        "artists_popularity_mean",
+        "artists_followers_mean",
+        "time_signature",
+        "tempo",
+        "liveness",
+        "speechiness",
+        "acousticness",
+    ]
 
-approximationFolders = [
-    "PAA approx",
-    "SAX approx"
-]
+    approximationFolders = [
+        "PAA approx",
+        "SAX approx"
+    ]
 
-for approximationFolder in approximationFolders:
-    for targetColumn in targetColumns:
-        newNameTargetColumn = targetColumn + "_category"
+    for approximationFolder in approximationFolders:
+        for targetColumnMain in targetColumns:
+            newNameTargetColumn = targetColumnMain + "_category"
 
-        knn (approximationFolder=approximationFolder, targetColumn=targetColumn)
+            knn (approximationFolder=approximationFolder, targetColumn=newNameTargetColumn)
 
 
-
+main()

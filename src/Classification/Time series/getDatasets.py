@@ -3,7 +3,7 @@ import numpy as np
 import os
 from os import path
 
-datasetsFolder = path.join(os.getcwd(), "..", "..", ".." "dataset")#the 2 cd back are for jupyter
+datasetsFolder = path.join(os.getcwd(), "..", "..", "..", "dataset")#the 2 cd back are for jupyter
 tabularDatasetsFolder = path.join(datasetsFolder, "tabular")
 timeSeriesGeneralFolder = path.join (datasetsFolder, "time_series")
 
