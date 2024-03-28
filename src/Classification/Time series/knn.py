@@ -6,6 +6,7 @@ import math
 import random
 import json
 import time
+import pickle
 
 #models and scalers imports
 from sktime.datasets import load_UCR_UEA_dataset
@@ -22,7 +23,11 @@ from sklearn.preprocessing import LabelEncoder
 
 #classifier imports
 from sklearn.metrics import classification_report
-from sktime.classification.distance_based import KNeighborsTimeSeriesClassifier
+
+from sktime.classification.distance_based import KNeighborsTimeSeriesClassifier #replaced by the follwoing 3
+from sklearn.neighbors import KNeighborsClassifier
+from sktime.distances import distance
+
 from sklearn.metrics import accuracy_score
 
 #custom files import
@@ -46,11 +51,12 @@ def preProcessingTargetColumn (targetColumn):
 def makeKnnDictValue (k:int, model, distance:str, targetVariable:str, metrics:dict, predictions:np.ndarray, y_test:pd.Series):
     return {
         "k":k, 
-        "model": model, 
+        #"model": model, 
         "metrics": metrics,
         "targetVariable":targetVariable,
-        "predictions":predictions,#saving those for 
-        "groundTruth":y_test,#roc curve comupation
+        #"predictions":predictions,#saving those for 
+        #"groundTruth":y_test,#roc curve comupation
+        "distance":distance
     }
 
 def getColumnFromParallelTabularDataset(parallelDf, target_column):
@@ -83,16 +89,23 @@ def getDatasetsScaled (approximationFolder, targetColumn):
 
     return X, X_train_scaled, y_train, X_test_scaled, y_test
 
-distances = ['euclidean', 'dtw', 'wdtw']
+def loadDistancesFromFile (approximationFolder):
+    if path.exists ("distances " + approximationFolder + ".pickle"):
+        with open ("distances " + approximationFolder + ".pickle", "rb") as f:
+            return pickle.load(f)
+    return None
+
 nJobs = -1
 def knn (approximationFolder, targetColumn):
     X, X_train_scaled, y_train, X_test_scaled, y_test = getDatasetsScaled (approximationFolder, targetColumn)
 
     knnDict = {}
     for distance in distances:
-        for k in getRangeForK(len(X)):
+                                    #added some low values after suggestion of the teacher (added also around 20 (n_genres))
+        for k in getRangeForK(len(X)).extend[3,5,7,17,19,20,21,23]:
             model = KNeighborsTimeSeriesClassifier(n_neighbors=k, distance=distance, n_jobs=nJobs)
-            model.fit(X_train_scaled, y_train)
+            model.pairwise_distance ()
+            model.fit(distances[distance], y_train)
             
             predictions = model.predict(X_test_scaled)
 
@@ -101,11 +114,22 @@ def knn (approximationFolder, targetColumn):
             
             knnDictKey = f"k:{k}, distance:{distance}, approximation:{approximationFolder.split(' ')[0]}"
             knnDict[knnDictKey] = makeKnnDictValue(k, model, distance, targetColumn, metrics, predictions, y_test)
-
+            
             print (knnDictKey)
 
-    with open("knn " + targetColumn + " " + approximationFolder + ".json", "w") as f:
-        json.dump(knnDict, f, indent=4)
+            with open("knn " + targetColumn + " " + approximationFolder + ".json", "w") as f:
+                json.dump(knnDict, f, indent=4)
+
+
+# distances = loadDistancesFromFile ()
+# if not distances:
+#     distances = {
+#         'euclidean':None,
+#         'dtw':None,
+#         'wdtw':None
+#     }
+
+# nJobs = -1
 
 def main():
     targetColumns = [
@@ -131,4 +155,4 @@ def main():
             knn (approximationFolder=approximationFolder, targetColumn=newNameTargetColumn)
 
 
-main()
+#main()
