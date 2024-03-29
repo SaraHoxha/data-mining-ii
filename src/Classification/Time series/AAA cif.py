@@ -113,11 +113,11 @@ def cif (cifDict, jsonFilePath, X_train_scaled, X_test_scaled, y_train, y_test, 
             model.fit(X_train_scaled, y_train)
             print ("fitted model", "at time", datetime.now().strftime("%H:%M:%S"))
 
-            score = model.score(X_test_scaled, y_test)
+            #score = model.score(X_test_scaled, y_test) #score is basically the accuracy
             metrics = getMetrics(groundTruth=y_test, predictions=model.predict(X_test_scaled))
             
-            cifDict[cifDictKey] = makeCifDictValue(n_esitmators, targetColumn, score, metrics)
-            print ("END", cifDictKey)
+            cifDict[cifDictKey] = makeCifDictValue(n_esitmators, targetColumn, 0, metrics)
+            print ("END", cifDictKey, "at time", datetime.now().strftime("%H:%M:%S"))
             print ()
 
             with open(jsonFilePath, "w") as f:
