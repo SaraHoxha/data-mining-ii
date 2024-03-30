@@ -58,12 +58,15 @@ targetColumns = [
     "acousticness",
 ]
 
+
+
+#preload datasets and distances
 approximationFolders = [
     "PAA approx",
     "SAX approx"
 ]
-
-
+Xs = []
+approximatedDistances = []
 for approximationFolder in approximationFolders:
     #get objects to perform the actions on
     _, _, timeSeries = getMostUpdatedTimeSeriesInLists (path.join(timeSeriesGeneralFolder, approximationFolder))
@@ -71,10 +74,15 @@ for approximationFolder in approximationFolders:
     timeSeries = np.array(timeSeries)
     
     X = timeSeries
+    Xs.append(X)
 
     distances = loadDistancesFromFile (approximationFolder)
+    approximatedDistances.append(distances)
 
-    for targetColumnMain in targetColumns:
+#run alghorithms for each target column 
+for targetColumnMain in targetColumns:
+    #on both approximations for each column
+    for X, distances, approximationFolder in zip(Xs, approximatedDistances, approximationFolders):
         if targetColumnMain != "genre":
             newNameTargetColumn = targetColumnMain + "_category"
         else:
