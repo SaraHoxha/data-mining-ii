@@ -9,5 +9,16 @@
             "recall": 0.3796338846155769,
             "f1Score": 0.36695443341665973
         }
+    },
+    "cif number esitmators:300": {
+        "n_esitmators": 300,
+        "targetVariable": "genre",
+        "score": 0.3990872210953347,
+        "metrics": {
+            "accuracy": 0.3990872210953347,
+            "precision": 0.387922880114865,
+            "recall": 0.3955716666916568,
+            "f1Score": 0.37576917863652376
+        }
     }
 }
