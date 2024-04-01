@@ -74,6 +74,9 @@ def knn (knnDict, jsonFilePath, X_train_scaled, X_test_scaled, y_train, y_test, 
                 model = KNeighborsTimeSeriesClassifier(n_neighbors=k, n_jobs=nJobs, distance=distanceStr, algorithm="brute", pass_train_distances=True)
                 print ("created knn model", "at time", datetime.now().strftime("%H:%M:%S"))
                 
+                print (distanceStr)
+                print (distances[distanceStr].shape)
+                print (distances[distanceStr])
                 model.fit(distances[distanceStr], y_train)
                 print ("fitted model", "at time", datetime.now().strftime("%H:%M:%S"))
                 

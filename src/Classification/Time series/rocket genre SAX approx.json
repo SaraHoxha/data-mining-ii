@@ -1,0 +1,13 @@
+{
+    "rocket transform:minirocket": {
+        "rocket_transform": "minirocket",
+        "targetVariable": "genre",
+        "score": 0,
+        "metrics": {
+            "accuracy": 0.2332657200811359,
+            "precision": 0.21462398741896563,
+            "recall": 0.23148482599373246,
+            "f1Score": 0.21892258533069858
+        }
+    }
+}

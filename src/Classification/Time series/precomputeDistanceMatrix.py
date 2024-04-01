@@ -1,5 +1,20 @@
-from sktime.classification.distance_based import KNeighborsTimeSeriesClassifier #replaced by the follwoing 3
-from sklearn.neighbors import KNeighborsClassifier
+approximationFolders = [
+    "PAA approx",
+    "SAX approx"
+]
+
+targetColumns = [
+    "genre",
+    "popularity",
+    "artists_popularity_mean",
+    "tempo",
+    "artists_followers_mean",
+    "time_signature",
+    "liveness",
+    "speechiness",
+    "acousticness",
+]
+
 from sktime.distances import pairwise_distance
 
 import numpy as np
@@ -7,33 +22,73 @@ import pickle
 from datetime import datetime
 from tqdm import tqdm
 
-from knn import getDatasetsScaled
+from os import path
+from sktime.transformations.series.adapt import TabularToSeriesAdaptor
+from getDatasetsNotJupyter import getMostUpdatedTimeSeriesInLists, timeSeriesGeneralFolder, getMostUpdatedParallelToTsTrackDataset
+from sklearn.preprocessing import LabelEncoder
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
 
-approximationFolder = "PAA approx"
-#approximationFolder = "SAX approx"
-targetColumn = "genre"
+def preProcessingTargetColumn (targetColumn):
+    return LabelEncoder().fit_transform(targetColumn)
 
-_, X_train_scaled, _, _, _ = getDatasetsScaled (approximationFolder, targetColumn)
+def getColumnFromParallelTabularDataset(parallelDf, target_column):
+    return parallelDf[target_column].to_numpy()
 
-distances = {
-    'euclidean':np.array([]),
-    'dtw': np.array([]),
-    'ddtw': np.array([])
-}
+def getDatasetsScaled (approximationFolder, targetColumn):
+    #get objects to perform the actions on
+    ids, genres, timeSeries = getMostUpdatedTimeSeriesInLists (path.join(timeSeriesGeneralFolder, approximationFolder))
+    #turn timeSeries into a np.array of np.arrays instead of a list of np.arrays
+    timeSeries = np.array(timeSeries)
 
-with open ("distances " + approximationFolder + ".pickle", "rb") as f:
-    distancesTemp = dict(pickle.load(f))
+    parallelDf = getMostUpdatedParallelToTsTrackDataset ()
 
-for distanceStr in distances:
-    if distanceStr in distancesTemp:
-        distances[distanceStr] = distancesTemp[distanceStr]
+    X = timeSeries
+    y = preProcessingTargetColumn(
+        getColumnFromParallelTabularDataset(
+                parallelDf=parallelDf,
+                target_column=targetColumn
+            )
+        )
 
-#precompute distances
-for distanceStr in distances:
-    if distances[distanceStr].size == 0: #not populated np.array
-        print (distanceStr)
-        print (datetime.now().strftime('%H:%M:%S'))
-        distances[distanceStr] = pairwise_distance(X_train_scaled, metric=distanceStr)
-        print (datetime.now().strftime('%H:%M:%S'))
-        with open("distances " + approximationFolder + ".pickle", "wb") as f:
-            pickle.dump(distances, f)
+    #train test split MIND THAT THE stratify PARAMETER HAS TO HAVE THE TARGET COLUMN SO THAT THE SPLIT IS DONE MINDING THAT COLUMN
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.2, random_state=42, stratify=y
+    )
+
+    scaler = TabularToSeriesAdaptor(StandardScaler(), fit_in_transform=True)
+    X_train_scaled = scaler.fit_transform(X_train)
+    X_test_scaled = scaler.transform(X_test)
+
+    return X, X_train_scaled, y_train, X_test_scaled, y_test
+
+for targetColumn in targetColumns:
+    if targetColumn != "genre":
+        newNameTargetColumn = targetColumn + "_category"
+    else:
+        newNameTargetColumn = targetColumn
+
+    for approximationFolder in approximationFolders:
+        pickleFilePath = "distances " + approximationFolder + " " + targetColumn + ".pickle"
+        
+        _, X_train_scaled, _, _, _ = getDatasetsScaled (approximationFolder, newNameTargetColumn)
+
+        distances = {
+            'euclidean':np.array([]),
+            'dtw': np.array([]),
+            'ddtw': np.array([])
+        }
+
+        if path.exists (pickleFilePath):
+            with open (pickleFilePath, "rb") as f:
+                distances = dict(pickle.load(f))
+
+        #precompute distances
+        for distanceStr in distances:
+            print (distanceStr, approximationFolder, targetColumn)
+            if distances[distanceStr].size == 0: #not populated np.array
+                print (datetime.now().strftime('%H:%M:%S'))
+                distances[distanceStr] = pairwise_distance(X_train_scaled, metric=distanceStr)
+                print (datetime.now().strftime('%H:%M:%S'))
+                with open(pickleFilePath, "wb") as f:
+                    pickle.dump(distances, f)

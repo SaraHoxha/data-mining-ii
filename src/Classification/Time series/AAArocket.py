@@ -41,7 +41,7 @@ def makeRocketDictValue (rocket_transform:str, targetColumn:str, metrics:dict, s
         #"use_multivariate":use_multivariate,
         "targetVariable":targetColumn, 
         "score": score,
-        "metrics":metrics
+        "metrics":metrics,
     }
 
 def rocket (rocketDict, jsonFilePath, X_train_scaled, X_test_scaled, y_train, y_test, targetColumn, approximationFolder):

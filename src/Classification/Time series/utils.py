@@ -36,8 +36,11 @@ from sklearn.metrics import accuracy_score
 #custom files import
 from getDatasetsNotJupyter import getMostUpdatedTimeSeriesInLists, getMostUpdatedParallelToTsTrackDataset, timeSeriesGeneralFolder
 
-def loadDistancesFromFile (approximationFolder):
-    pickleFilePath = path.join(os.getcwd(), "..","..", "..", "distances " + approximationFolder + ".pickle")
+def loadDistancesFromFile (approximationFolder, targetColumn):
+    pickleFilePath = path.join(os.getcwd(), 
+                               #"..","..", "..", 
+                                "distances " + approximationFolder + " " + targetColumn + ".pickle")
+    print (pickleFilePath)
     if path.exists (pickleFilePath):
         with builtins.open (pickleFilePath, "rb") as f:
             return pickle.load(f)

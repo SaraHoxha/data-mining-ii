@@ -1,0 +1,98 @@
+{
+    "k:79, distance:euclidean, approximation:PAA": {
+        "k": 79,
+        "distance": "euclidean",
+        "targetVariable": "genre",
+        "metrics": {
+            "accuracy": 0.05070993914807302,
+            "precision": 0.002571497928401269,
+            "recall": 0.05,
+            "f1Score": 0.004894781771049519
+        },
+        "score": 0
+    },
+    "k:81, distance:euclidean, approximation:PAA": {
+        "k": 81,
+        "distance": "euclidean",
+        "targetVariable": "genre",
+        "metrics": {
+            "accuracy": 0.05070993914807302,
+            "precision": 0.002571497928401269,
+            "recall": 0.05,
+            "f1Score": 0.004894781771049519
+        },
+        "score": 0
+    },
+    "k:83, distance:euclidean, approximation:PAA": {
+        "k": 83,
+        "distance": "euclidean",
+        "targetVariable": "genre",
+        "metrics": {
+            "accuracy": 0.05070993914807302,
+            "precision": 0.002571497928401269,
+            "recall": 0.05,
+            "f1Score": 0.004894781771049519
+        },
+        "score": 0
+    },
+    "k:85, distance:euclidean, approximation:PAA": {
+        "k": 85,
+        "distance": "euclidean",
+        "targetVariable": "genre",
+        "metrics": {
+            "accuracy": 0.05070993914807302,
+            "precision": 0.002571497928401269,
+            "recall": 0.05,
+            "f1Score": 0.004894781771049519
+        },
+        "score": 0
+    },
+    "k:87, distance:euclidean, approximation:PAA": {
+        "k": 87,
+        "distance": "euclidean",
+        "targetVariable": "genre",
+        "metrics": {
+            "accuracy": 0.05070993914807302,
+            "precision": 0.002571497928401269,
+            "recall": 0.05,
+            "f1Score": 0.004894781771049519
+        },
+        "score": 0
+    },
+    "k:5, distance:euclidean, approximation:PAA": {
+        "k": 5,
+        "distance": "euclidean",
+        "targetVariable": "genre",
+        "metrics": {
+            "accuracy": 0.05070993914807302,
+            "precision": 0.002571497928401269,
+            "recall": 0.05,
+            "f1Score": 0.004894781771049519
+        },
+        "score": 0
+    },
+    "k:7, distance:euclidean, approximation:PAA": {
+        "k": 7,
+        "distance": "euclidean",
+        "targetVariable": "genre",
+        "metrics": {
+            "accuracy": 0.05070993914807302,
+            "precision": 0.002571497928401269,
+            "recall": 0.05,
+            "f1Score": 0.004894781771049519
+        },
+        "score": 0
+    },
+    "k:9, distance:euclidean, approximation:PAA": {
+        "k": 9,
+        "distance": "euclidean",
+        "targetVariable": "genre",
+        "metrics": {
+            "accuracy": 0.05070993914807302,
+            "precision": 0.002571497928401269,
+            "recall": 0.05,
+            "f1Score": 0.004894781771049519
+        },
+        "score": 0
+    }
+}
