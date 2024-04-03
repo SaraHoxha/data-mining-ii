@@ -11,6 +11,7 @@ other imports
 """
 from AAAknn import knn
 from AAArocket import rocket
+from AAAcif import cif
 
 from utils import loadDistancesFromFile, getScaledDf
 
@@ -54,41 +55,58 @@ for targetColumnMain in targetColumns:
         X_train_scaled, X_test_scaled, y_train, y_test = getScaledDf(parallelDf=parallelDf, newNameTargetColumn=newNameTargetColumn, X=timeSeries)
 
 
-        knnDict = {}
-        #check if the computation got cut off, read the values from file if so:
-        jsonFilePathKnn = "knn " + targetColumnMain + " " + approximationFolder + ".json"
-        if path.exists (jsonFilePathKnn):
-            with open (jsonFilePathKnn) as f:
-                knnDict = dict(json.load(f))
+        # knnDict = {}
+        # #check if the computation got cut off, read the values from file if so:
+        # jsonFilePathKnn = "knn " + targetColumnMain + " " + approximationFolder + ".json"
+        # if path.exists (jsonFilePathKnn):
+        #     with open (jsonFilePathKnn) as f:
+        #         knnDict = dict(json.load(f))
 
-        knn (
-            knnDict,
-            jsonFilePathKnn,
-            X_train_scaled, 
-            X_test_scaled, 
-            y_train, 
-            y_test, 
-            targetColumnMain, 
-            distances, 
-            approximationFolder
-        )
+        # knn (
+        #     knnDict,
+        #     jsonFilePathKnn,
+        #     X_train_scaled, 
+        #     X_test_scaled, 
+        #     y_train, 
+        #     y_test, 
+        #     targetColumnMain, 
+        #     distances, 
+        #     approximationFolder
+        # )
 
 
-        rocketDict = {}        
-        #check if the computation got cut off, read the values from file if so:
-        jsonFilePathRocket = "rocket " + targetColumnMain + " " + approximationFolder + ".json"
-        if path.exists(jsonFilePathRocket):
-            with open (jsonFilePathRocket) as f:
-                rocketDict = dict(json.load(f))
+        # rocketDict = {}        
+        # #check if the computation got cut off, read the values from file if so:
+        # jsonFilePathRocket = "rocket " + targetColumnMain + " " + approximationFolder + ".json"
+        # if path.exists(jsonFilePathRocket):
+        #     with open (jsonFilePathRocket) as f:
+        #         rocketDict = dict(json.load(f))
 
-        rocket (
-            rocketDict, 
-            jsonFilePathRocket, 
-            X_train_scaled, 
-            X_test_scaled, 
-            y_train, 
-            y_test, 
-            targetColumnMain, 
-            approximationFolder
-        )
+        # rocket (
+        #     rocketDict, 
+        #     jsonFilePathRocket, 
+        #     X_train_scaled, 
+        #     X_test_scaled, 
+        #     y_train, 
+        #     y_test, 
+        #     targetColumnMain, 
+        #     approximationFolder
+        # )
         
+        cifDict = {}        
+        #check if the computation got cut off, read the values from file if so:
+        jsonFilePathCif = "cif " + targetColumnMain + " " + approximationFolder + ".json"
+        if path.exists(jsonFilePathCif):
+            with open (jsonFilePathCif) as f:
+                cifDict = dict(json.load(f))
+
+        cif(
+            cifDict,
+            jsonFilePathCif,
+            X_train_scaled, 
+            X_test_scaled, 
+            y_train, 
+            y_test, 
+            targetColumnMain,
+            approximationFolder
+        )

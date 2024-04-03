@@ -44,8 +44,8 @@ def makeRocketDictValue (rocket_transform:str, targetColumn:str, metrics:dict, s
         "metrics":metrics,
     }
 
+nJobs = -1
 def rocket (rocketDict, jsonFilePath, X_train_scaled, X_test_scaled, y_train, y_test, targetColumn, approximationFolder):
-    nJobs = -1
     rocket_transforms = ["minirocket", "multirocket"]
     #use_multivariates = ["yes", "no"] #using default value "auto" that choses based on the data
 

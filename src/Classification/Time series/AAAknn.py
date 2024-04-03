@@ -1,40 +1,10 @@
 #base imports
-import os
-from os import path
-import pickle
 import math
-import random
 import json
-import time
-import pickle
 import numpy as np
-import builtins 
 from datetime import datetime
 
-#models and scalers imports
-from sktime.datasets import load_UCR_UEA_dataset
-import pandas as pd
-import seaborn as sns
-import matplotlib.pyplot as plt
-from sktime.transformations.compose import FitInTransform
-from sktime.transformations.series.adapt import TabularToSeriesAdaptor
-from sklearn.preprocessing import StandardScaler, MinMaxScaler
-from sktime.transformations.panel.compose import ColumnTransformer
-from sklearn.model_selection import train_test_split
-from sklearn.preprocessing import LabelEncoder
-from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
-
-#classifier imports
-from sklearn.metrics import classification_report
-
-from sktime.classification.distance_based import KNeighborsTimeSeriesClassifier #replaced by the follwoing 3
-
-from sklearn.model_selection import TimeSeriesSplit, cross_val_score
-
-from sklearn.metrics import accuracy_score
-
-#custom files import
-from getDatasetsNotJupyter import getMostUpdatedTimeSeriesInLists, getMostUpdatedParallelToTsTrackDataset, timeSeriesGeneralFolder
+from sklearn.neighbors import KNeighborsClassifier
 
 from utils import getMetrics
 
@@ -71,12 +41,17 @@ def knn (knnDict, jsonFilePath, X_train_scaled, X_test_scaled, y_train, y_test, 
             if knnDictKey not in knnDict:
                 print ("START", knnDictKey, "at time", datetime.now().strftime("%H:%M:%S"))
 
-                model = KNeighborsTimeSeriesClassifier(n_neighbors=k, n_jobs=nJobs, distance=distanceStr, algorithm="brute", pass_train_distances=True)
+                model = KNeighborsClassifier(
+                    n_neighbors=k, 
+                    n_jobs=nJobs,
+                    metric="precomputed"
+                )
                 print ("created knn model", "at time", datetime.now().strftime("%H:%M:%S"))
                 
-                print (distanceStr)
                 print (distances[distanceStr].shape)
-                print (distances[distanceStr])
+                print (y_train.shape)
+                print (X_test_scaled.shape)
+                print (np.any(X_test_scaled < 0))
                 model.fit(distances[distanceStr], y_train)
                 print ("fitted model", "at time", datetime.now().strftime("%H:%M:%S"))
                 

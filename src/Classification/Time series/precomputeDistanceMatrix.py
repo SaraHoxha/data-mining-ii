@@ -6,9 +6,9 @@ approximationFolders = [
 targetColumns = [
     "genre",
     "popularity",
-    "artists_popularity_mean",
+    #"artists_popularity_mean", #blue screen
+    #"artists_followers_mean", #less than 2 elements in less populated class
     "tempo",
-    "artists_followers_mean",
     "time_signature",
     "liveness",
     "speechiness",

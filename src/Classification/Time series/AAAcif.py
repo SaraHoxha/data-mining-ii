@@ -123,7 +123,7 @@ def cif (cifDict, jsonFilePath, X_train_scaled, X_test_scaled, y_train, y_test, 
             with open(jsonFilePath, "w") as f:
                 json.dump(cifDict, f, indent=4)          
 
-def main():
+"""def main():
     parallelDf = getMostUpdatedParallelToTsTrackDataset ()
 
     targetColumns = [
@@ -173,4 +173,4 @@ def main():
             #rocket (X_train_scaled, X_test_scaled, y_train, y_test, targetColumnMain, approximationFolder)
             cif (cifDict, jsonFilePath, X_train_scaled, X_test_scaled, y_train, y_test, targetColumnMain, approximationFolder)
 
-main()
+main()"""
