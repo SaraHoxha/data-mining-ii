@@ -19,12 +19,12 @@ targetColumns = [
     "genre",
     "popularity",
     "artists_popularity_mean",
-    # "artists_followers_mean",
-    # "time_signature",
+    #"artists_followers_mean",
+    "time_signature",
     "tempo",
-    # "liveness",
-    # "speechiness",
-    # "acousticness",
+    "liveness",
+    "speechiness",
+    "acousticness",
 ]
 
 #preload datasets and distances
@@ -38,14 +38,16 @@ parallelDf = getMostUpdatedParallelToTsTrackDataset ()
 
 #run alghorithms for each target column 
 for targetColumnMain in targetColumns:
+    print (targetColumnMain)
     #run alghorithms for each approximation types 
     for approximationFolder in approximationFolders:
+        print ("\t", approximationFolder)
         #get objects to perform the actions on
         _, _, timeSeries = getMostUpdatedTimeSeriesInLists (path.join(timeSeriesGeneralFolder, approximationFolder))
         #turn timeSeries into a np.array of np.arrays instead of a list of np.arrays
         timeSeries = np.array(timeSeries)
 
-        distances = loadDistancesFromFile (approximationFolder, targetColumnMain)
+        #distances = loadDistancesFromFile (approximationFolder, targetColumnMain)
 
         if targetColumnMain != "genre":
             newNameTargetColumn = targetColumnMain + "_category"
@@ -74,7 +76,12 @@ for targetColumnMain in targetColumns:
         #     approximationFolder
         # )
 
-
+        ##################################
+        #KNN (on top) takes in input the matrix of precomputed distances
+        ##################################
+        #ROCKET and CIF take in input the relative approximation files splitted in a stratified way 
+        #(that depends on the target column)
+        ##################################
         # rocketDict = {}        
         # #check if the computation got cut off, read the values from file if so:
         # jsonFilePathRocket = "rocket " + targetColumnMain + " " + approximationFolder + ".json"
@@ -91,7 +98,7 @@ for targetColumnMain in targetColumns:
         #     y_test, 
         #     targetColumnMain, 
         #     approximationFolder
-        # )
+        # )   
         
         cifDict = {}        
         #check if the computation got cut off, read the values from file if so:

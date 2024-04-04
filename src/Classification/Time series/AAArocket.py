@@ -52,7 +52,7 @@ def rocket (rocketDict, jsonFilePath, X_train_scaled, X_test_scaled, y_train, y_
     for rocket_transform in rocket_transforms:
         rocketDictKey = f"rocket transform:{rocket_transform}"#, use multivariate:{use_multivariate}"
         if rocketDictKey not in rocketDict:
-            print ("START", rocketDictKey, "at time", datetime.now().strftime("%H:%M:%S"))
+            print ("START", rocketDictKey, targetColumn, "at time", datetime.now().strftime("%H:%M:%S"))
 
             model = RocketClassifier(rocket_transform=rocket_transform, random_state=42, n_jobs=nJobs)
             print ("created rocket model", "at time", datetime.now().strftime("%H:%M:%S"))

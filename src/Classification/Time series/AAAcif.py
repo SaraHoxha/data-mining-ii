@@ -33,6 +33,10 @@ from sklearn.metrics import accuracy_score
 #custom files import
 from getDatasetsNotJupyter import getMostUpdatedTimeSeriesInLists, getMostUpdatedParallelToTsTrackDataset, timeSeriesGeneralFolder
 
+import warnings
+# Filter FutureWarnings and ignore them
+warnings.filterwarnings("ignore")
+
 def loadDistancesFromFile (approximationFolder):
     pickleFilePath = path.join(os.getcwd(), "..","..", "..", "distances " + approximationFolder + ".pickle")
     if path.exists (pickleFilePath):
@@ -100,7 +104,7 @@ def getScaledDf (parallelDf, newNameTargetColumn, X):
 
 def cif (cifDict, jsonFilePath, X_train_scaled, X_test_scaled, y_train, y_test, targetColumn, approximationFolder):
     nJobs=8
-    ns_estimators = [100,300,500]#TODO create learning curve based on those values and check which one to check better
+    ns_estimators = [25, 50, 75]#[100,300,500]
 
     for n_esitmators in ns_estimators:
         cifDictKey = f"cif number esitmators:{n_esitmators}"
