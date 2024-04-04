@@ -47,11 +47,7 @@ def knn (knnDict, jsonFilePath, X_train_scaled, X_test_scaled, y_train, y_test, 
                     metric="precomputed"
                 )
                 print ("created knn model", "at time", datetime.now().strftime("%H:%M:%S"))
-                
-                print (distances[distanceStr].shape)
-                print (y_train.shape)
-                print (X_test_scaled.shape)
-                print (np.any(X_test_scaled < 0))
+      
                 model.fit(distances[distanceStr], y_train)
                 print ("fitted model", "at time", datetime.now().strftime("%H:%M:%S"))
                 
