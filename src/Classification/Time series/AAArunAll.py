@@ -16,15 +16,15 @@ from AAAcif import cif
 from utils import loadDistancesFromFile, getScaledDf
 
 targetColumns = [
-    "genre",
-    "popularity",
-    "artists_popularity_mean",
+    "genre", #OK
+    "popularity", #OK
+    "artists_popularity_mean", #OK
     #"artists_followers_mean",
-    "time_signature",
-    "tempo",
-    "liveness",
-    "speechiness",
-    "acousticness",
+    "time_signature", #OK
+    "tempo", #OK
+    "liveness", #OK
+    "speechiness", #OK
+    "acousticness", #COOKING (SAX 25)
 ]
 
 #preload datasets and distances
