@@ -10,9 +10,9 @@ targetColumns = [
     #"artists_followers_mean", #less than 2 elements in less populated class
     "tempo", #OK
     "time_signature", #OK
-    "liveness", #COOKING (SAX ddtw)
-    "speechiness",
-    "acousticness",
+    "liveness", #OK
+    "speechiness", #OK
+    "acousticness", #COOKING (PAA dtw)
 ]
 
 from sktime.distances import pairwise_distance
@@ -69,9 +69,9 @@ for targetColumn in targetColumns:
         newNameTargetColumn = targetColumn
 
     for approximationFolder in approximationFolders:
-        pickleFilePath = "distances " + approximationFolder + " " + targetColumn + ".pickle"
+        pickleFilePath = "distances Xtrain Xtest " + approximationFolder + " " + targetColumn + ".pickle"
         
-        _, X_train_scaled, _, _, _ = getDatasetsScaled (approximationFolder, newNameTargetColumn)
+        _, X_train_scaled, _, X_test_scaled, _ = getDatasetsScaled (approximationFolder, newNameTargetColumn)
 
         distances = {
             'euclidean':np.array([]),
@@ -88,7 +88,7 @@ for targetColumn in targetColumns:
             print (distanceStr, approximationFolder, targetColumn)
             if distances[distanceStr].size == 0: #not populated np.array
                 print (datetime.now().strftime('%H:%M:%S'))
-                distances[distanceStr] = pairwise_distance(X_train_scaled, metric=distanceStr)
+                distances[distanceStr] = pairwise_distance(X_train_scaled, X_test_scaled, metric=distanceStr)
                 print (datetime.now().strftime('%H:%M:%S'))
                 with open(pickleFilePath, "wb") as f:
                     pickle.dump(distances, f)
