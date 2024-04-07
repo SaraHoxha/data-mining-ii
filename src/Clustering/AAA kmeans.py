@@ -33,7 +33,7 @@ def getRangeForK (numberOfSamplesInTheDataset:int, numberOfKs = 10) -> list[int]
     return list(range(lower_limit, upper_limit + 1, 2))
 
 def crossTabPlot (df, parallelDf, targetColumn, approximation, metric, k):
-    imagePath = path.join(os.getcwd(), "AAA result pics", "Cross tab plot for the column " + targetColumn + " using " + approximation + " with " + metric + " at a k of " + str(k))
+    imagePath = path.join(os.getcwd(),  "src", "Clustering", "AAA result pics", "Cross tab plot for the column " + targetColumn + " using " + approximation + " with " + metric + " at a k of " + str(k))
     if not path.exists (imagePath):
         pd.crosstab(df["cluster"], parallelDf[targetColumn]).plot(kind="bar", stacked=True)
         plt.legend(title="class")
@@ -53,10 +53,10 @@ def kmeans (timeSeriesDict:dict, metrics:list, parallelDf:pd.DataFrame, targetCo
                 nameOfIteration = approximation + " " + metric + " " + str(k)
                 print ("START", nameOfIteration, datetime.now().strftime('%H:%M:%S'))
                 clusterCentersFileName = "clusterCenters " + nameOfIteration + ".pickle"
-                clusterCentersFilePath = path.join(os.getcwd(), "AAA cluster centers",clusterCentersFileName)
+                clusterCentersFilePath = path.join(os.getcwd(), "src", "Clustering", "AAA cluster centers", clusterCentersFileName)
 
                 dfFileName = "df " + nameOfIteration + ".csv"
-                dfFilePath = path.join(os.getcwd(), "AAA dfs", dfFileName)
+                dfFilePath = path.join(os.getcwd(), "src", "Clustering", "AAA dfs", dfFileName)
 
                 if not path.exists(clusterCentersFilePath) or not path.exists(dfFilePath):
                     clusterer = TimeSeriesKMeans(n_clusters=k, metric=metric, random_state=42)
@@ -88,10 +88,10 @@ def kmeansMultiprocess(timeSeriesDict: dict, metrics: list, parallelDf: pd.DataF
         nameOfIteration = approximation + " " + metric + " " + str(k)
         print("START", nameOfIteration, datetime.now().strftime('%H:%M:%S'))
         clusterCentersFileName = "clusterCenters " + nameOfIteration + ".pickle"
-        clusterCentersFilePath = path.join(os.getcwd(), "AAA cluster centers", clusterCentersFileName)
+        clusterCentersFilePath = path.join(os.getcwd(),  "src", "Clustering", "AAA cluster centers", clusterCentersFileName)
 
         dfFileName = "df " + nameOfIteration + ".csv"
-        dfFilePath = path.join(os.getcwd(), "AAA dfs", dfFileName)
+        dfFilePath = path.join(os.getcwd(), "src", "Clustering", "AAA dfs", dfFileName)
 
         if not path.exists(clusterCentersFilePath) or not path.exists(dfFilePath):
             clusterer = TimeSeriesKMeans(n_clusters=k, metric=metric, random_state=42)
