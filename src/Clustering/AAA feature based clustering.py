@@ -1,4 +1,4 @@
-
+#hierarchical btw
 import pandas as pd
 import seaborn as sns
 import matplotlib.pyplot as plt
@@ -13,13 +13,76 @@ from os import path
 import pickle
 import json
 
+from sklearn.preprocessing import StandardScaler
+
 from scipy.cluster.hierarchy import linkage, fcluster
+
+import scipy
+scipy.spatial.distance.pdist
 
 from joblib import Parallel, delayed
 import multiprocessing
+
+from datetime import datetime
+
+def scaleDataset (df):
+    #scale the temp dataset to use the clustering algorithm
+    scaler = StandardScaler()
+    scaler.fit(df)
+    tempDfScal = scaler.transform(df)
+
+    return tempDfScal
 
 dfPath = path.join(os.getcwd(), "src", "Clustering", "TSFreshFeatureExtractor result clean.csv")
 
 df = pd.read_csv(dfPath)
 
-print (df["var_0__variance_larger_than_standard_deviation"].var())
+scaledDf = scaleDataset(df)
+
+print("START CREATING LINKAGE MATRICES", datetime.now().strftime('%H %M %S'))
+linkageMatrices = {}
+linkageMethods = ['centroid']#, 'complete','single', 'average']
+for linkageMethod in linkageMethods:
+    print ("\tSTART CREATING LINKAGE MATRIX FOR " + str(linkageMethod), datetime.now().strftime('%H %M %S'))
+
+    linkage_matrixFilePath = path.join(os.getcwd(), "src", "Clustering", "linkageMatrixs", "linkage_matrix_" + str(linkageMethod) + ".pickle")
+    if not path.exists(linkage_matrixFilePath):
+        linkage_matrix = linkage(scaledDf, method=linkageMethod)
+        
+        with open (linkage_matrixFilePath, 'wb') as f:
+            pickle.dump(linkage_matrix, f)
+        
+        linkageMatrices[linkageMethod] = linkage_matrix
+    
+    with open (linkage_matrixFilePath, 'rb') as f:
+        linkageMatrices[linkageMethod] = pickle.load(f)
+
+    print ("\tEND CREATING LINKAGE MATRIX FOR " + str(linkageMethod), datetime.now().strftime('%H %M %S'))
+
+print("END CREATING LINKAGE MATRICES", datetime.now().strftime('%H %M %S'))
+
+print ("================================================================")
+
+print ("START FINDING CLUSTERS", datetime.now().strftime('%H %M %S'))
+for linkageMethod, linkageMatrix in linkageMatrices.items():
+    print ("\tSTART FINDING CLUSTERS FOR " + str(linkageMethod), datetime.now().strftime('%H %M %S'))
+    
+    criterions = ['distance']#, 'maxclust']
+    for criterion in criterions:
+        print ("\t\tSTART FINDING CLUSTERS WITH CRITERION " + str(criterion), datetime.now().strftime('%H %M %S'))
+    
+        thresholds = [5]#, 25, 50]
+        for threshold in thresholds:
+            print ("\t\t\tSTART FINDING CLUSTERS WITH THRESHOLD " + str(criterion), datetime.now().strftime('%H %M %S'))
+    
+            newColumnName = linkageMethod + ' ' + 'threshold' + str(threshold) + ' ' + 'criterion=' + criterion
+            if newColumnName not in df.columns:
+                df[newColumnName] = fcluster(linkageMatrix, threshold)
+            df.to_csv(dfPath)
+            print ("\t\t\tEND FINDING CLUSTERS WITH THRESHOLD " + str(criterion), datetime.now().strftime('%H %M %S'))
+    
+        print ("\t\tEND FINDING CLUSTERS WITH CRITERION " + str(criterion), datetime.now().strftime('%H %M %S'))
+    
+    print ("\tEND FINDING CLUSTERS FOR " + str(linkageMethod), datetime.now().strftime('%H %M %S'))
+
+print("END FINDING CLUSTERS", datetime.now().strftime('%H %M %S'))
