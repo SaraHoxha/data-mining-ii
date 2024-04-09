@@ -119,7 +119,7 @@ def kmeansMultiprocess(timeSeriesDict: dict, metrics: list, parallelDf: pd.DataF
         print("END", nameOfIteration, datetime.now().strftime('%H:%M:%S'))
 
     num_cores = multiprocessing.cpu_count()
-    num_cores = int(num_cores/2)
+    num_cores = int(num_cores/2) #change if you are running more stuff or less (better to use just nun_cores)
     print ("using", num_cores, "cores")
 
     for approximation in timeSeriesDict:
