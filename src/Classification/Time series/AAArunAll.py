@@ -16,15 +16,15 @@ from AAAcif import cif
 from utils import loadDistancesFromFile, getScaledDf
 
 targetColumns = [
-    "genre", #OK
-    "popularity", #OK
-    "artists_popularity_mean", #OK
+    "genre",
+    "popularity",
+    "artists_popularity_mean",
     #"artists_followers_mean",
-    "time_signature", #OK
-    "tempo", #OK
-    "liveness", #OK
-    "speechiness", #OK
-    "acousticness", #COOKING (SAX 25)
+    "time_signature",
+    "tempo",
+    "liveness",
+    "speechiness",
+    "acousticness",
 ]
 
 #preload datasets and distances
@@ -57,24 +57,24 @@ for targetColumnMain in targetColumns:
         X_train_scaled, X_test_scaled, y_train, y_test = getScaledDf(parallelDf=parallelDf, newNameTargetColumn=newNameTargetColumn, X=timeSeries)
 
 
-        # knnDict = {}
-        # #check if the computation got cut off, read the values from file if so:
-        # jsonFilePathKnn = "knn " + targetColumnMain + " " + approximationFolder + ".json"
-        # if path.exists (jsonFilePathKnn):
-        #     with open (jsonFilePathKnn) as f:
-        #         knnDict = dict(json.load(f))
+        knnDict = {}
+        #check if the computation got cut off, read the values from file if so:
+        jsonFilePathKnn = "knn " + targetColumnMain + " " + approximationFolder + ".json"
+        if path.exists (jsonFilePathKnn):
+            with open (jsonFilePathKnn) as f:
+                knnDict = dict(json.load(f))
 
-        # knn (
-        #     knnDict,
-        #     jsonFilePathKnn,
-        #     X_train_scaled, 
-        #     X_test_scaled, 
-        #     y_train, 
-        #     y_test, 
-        #     targetColumnMain, 
-        #     distances, 
-        #     approximationFolder
-        # )
+        knn (
+            knnDict,
+            jsonFilePathKnn,
+            X_train_scaled, 
+            X_test_scaled, 
+            y_train, 
+            y_test, 
+            targetColumnMain, 
+            distances, 
+            approximationFolder
+        )
 
         ##################################
         #KNN (on top) takes in input the matrix of precomputed distances
@@ -100,20 +100,20 @@ for targetColumnMain in targetColumns:
         #     approximationFolder
         # )   
         
-        cifDict = {}        
-        #check if the computation got cut off, read the values from file if so:
-        jsonFilePathCif = "cif " + targetColumnMain + " " + approximationFolder + ".json"
-        if path.exists(jsonFilePathCif):
-            with open (jsonFilePathCif) as f:
-                cifDict = dict(json.load(f))
+        # cifDict = {}        
+        # #check if the computation got cut off, read the values from file if so:
+        # jsonFilePathCif = "cif " + targetColumnMain + " " + approximationFolder + ".json"
+        # if path.exists(jsonFilePathCif):
+        #     with open (jsonFilePathCif) as f:
+        #         cifDict = dict(json.load(f))
 
-        cif(
-            cifDict,
-            jsonFilePathCif,
-            X_train_scaled, 
-            X_test_scaled, 
-            y_train, 
-            y_test, 
-            targetColumnMain,
-            approximationFolder
-        )
+        # cif(
+        #     cifDict,
+        #     jsonFilePathCif,
+        #     X_train_scaled, 
+        #     X_test_scaled, 
+        #     y_train, 
+        #     y_test, 
+        #     targetColumnMain,
+        #     approximationFolder
+        # )

@@ -4,15 +4,15 @@ approximationFolders = [
 ]
 
 targetColumns = [
-    #"genre", #OK
-    #"popularity", #OK
-    "artists_popularity_mean", #blue screen BUT OK
+    "genre",
+    "popularity",
+    #"artists_popularity_mean",
     #"artists_followers_mean", #less than 2 elements in less populated class
-    "tempo", #OK
-    "time_signature", #OK
-    "liveness", #OK
-    "speechiness", #OK
-    "acousticness", #COOKING (PAA dtw)
+    #"tempo",
+    #"time_signature",
+    #"liveness",
+    #"speechiness",
+    "acousticness",
 ]
 
 from sktime.distances import pairwise_distance
