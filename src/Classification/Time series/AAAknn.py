@@ -30,11 +30,11 @@ def makeKnnDictValue (k:int, distance:str, targetVariable:str, metrics:dict, sco
     }
 
 nJobs=-1
-def knn (knnDict, jsonFilePath, X_train_scaled, X_test_scaled, y_train, y_test, targetColumn, distances, approximationFolder):
-    for distanceStr in distances:
-        kRange = getRangeForK(len(X_train_scaled), numberOfKs=5)
+def knn (knnDict, jsonFilePath, X_train_scaled, X_test_scaled, y_train, y_test, targetColumn, distancesTrain, distancesTrainTest, approximationFolder):
+    for distanceStr in distancesTrain:
+        kRange = getRangeForK(len(X_train_scaled), numberOfKs=10)
                     #added some low values after suggestion of the teacher (added also around 20 (n_genres))
-        kRange.extend([5,7,9])
+        kRange.extend([5,7,9, 17, 20, 23])
         
         for k in kRange:
             knnDictKey = f"k:{k}, distance:{distanceStr}, approximation:{approximationFolder.split(' ')[0]}"
@@ -48,10 +48,10 @@ def knn (knnDict, jsonFilePath, X_train_scaled, X_test_scaled, y_train, y_test, 
                 )
                 print ("created knn model", "at time", datetime.now().strftime("%H:%M:%S"))
       
-                model.fit(distances[distanceStr], y_train)
+                model.fit(distancesTrain[distanceStr], y_train)
                 print ("fitted model", "at time", datetime.now().strftime("%H:%M:%S"))
                 
-                predictions = model.predict(X_test_scaled)
+                predictions = model.predict(np.transpose(distancesTrainTest[distanceStr]))
 
                 #score = model.score(X_test_scaled, y_test) #score is basically the accuracy
                 metrics = getMetrics(groundTruth=y_test, predictions=predictions)

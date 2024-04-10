@@ -36,10 +36,15 @@ from sklearn.metrics import accuracy_score
 #custom files import
 from getDatasetsNotJupyter import getMostUpdatedTimeSeriesInLists, getMostUpdatedParallelToTsTrackDataset, timeSeriesGeneralFolder
 
-def loadDistancesFromFile (approximationFolder, targetColumn):
+def loadDistancesFromFile (approximationFolder, targetColumn, purpose):
+    if purpose == "fit": 
+        filesFolder = "Xtrain Distance" 
+    else: 
+        filesFolder = "Xtrain Xtest Distance"
+
     pickleFilePath = path.join(os.getcwd(), 
-                               #"..","..", "..", 
-                                "distances " + approximationFolder + " " + targetColumn + ".pickle")
+                               "src", "Classification", "Time series", "AAA results", "knn", filesFolder,
+                                "distances " + filesFolder.replace(" Distance", "") + " " + approximationFolder + " " + targetColumn + ".pickle")
     print (pickleFilePath)
     if path.exists (pickleFilePath):
         with builtins.open (pickleFilePath, "rb") as f:

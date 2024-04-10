@@ -19,7 +19,7 @@ targetColumns = [
     "genre",
     "popularity",
     "artists_popularity_mean",
-    #"artists_followers_mean",
+    #"artists_followers_mean", #NOT COMPILED
     "time_signature",
     "tempo",
     "liveness",
@@ -47,7 +47,8 @@ for targetColumnMain in targetColumns:
         #turn timeSeries into a np.array of np.arrays instead of a list of np.arrays
         timeSeries = np.array(timeSeries)
 
-        #distances = loadDistancesFromFile (approximationFolder, targetColumnMain)
+        distancesTrain = loadDistancesFromFile (approximationFolder, targetColumnMain, "fit")
+        distancesTrainTest = loadDistancesFromFile (approximationFolder, targetColumnMain, "predict")
 
         if targetColumnMain != "genre":
             newNameTargetColumn = targetColumnMain + "_category"
@@ -72,7 +73,8 @@ for targetColumnMain in targetColumns:
             y_train, 
             y_test, 
             targetColumnMain, 
-            distances, 
+            distancesTrain,
+            distancesTrainTest, 
             approximationFolder
         )
 
