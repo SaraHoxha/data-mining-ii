@@ -1,29 +1,15 @@
 #hierarchical btw
 import pandas as pd
-import seaborn as sns
-import matplotlib.pyplot as plt
-import numpy as np
 import pandas as pd
-import math
 from datetime import datetime 
-
 
 import os
 from os import path
 import pickle
-import json
 
 from sklearn.preprocessing import StandardScaler
 
 from scipy.cluster.hierarchy import linkage, fcluster
-
-import scipy
-scipy.spatial.distance.pdist
-
-from joblib import Parallel, delayed
-import multiprocessing
-
-from datetime import datetime
 
 def scaleDataset (df):
     #scale the temp dataset to use the clustering algorithm
@@ -61,8 +47,11 @@ for linkageMethod in linkageMethods:
 
 print("END CREATING LINKAGE MATRICES", datetime.now().strftime('%H:%M:%S'))
 
+print ()
 print ("================================================================")
+print ()
 
+columnNames = []
 print ("START FINDING CLUSTERS", datetime.now().strftime('%H:%M:%S'))
 for linkageMethod, linkageMatrix in linkageMatrices.items():
     print ("\tSTART FINDING CLUSTERS FOR " + str(linkageMethod), datetime.now().strftime('%H:%M:%S'))
@@ -71,11 +60,12 @@ for linkageMethod, linkageMatrix in linkageMatrices.items():
     for criterion in criterions:
         print ("\t\tSTART FINDING CLUSTERS WITH CRITERION " + str(criterion), datetime.now().strftime('%H:%M:%S'))
     
-        thresholds = [5, 25, 50]
+        thresholds = [5, 25, 50, 75, 100, 125, 150, 175, 200, 225, 250, 275]
         for threshold in thresholds:
             print ("\t\t\tSTART FINDING CLUSTERS WITH THRESHOLD " + str(criterion), datetime.now().strftime('%H:%M:%S'))
     
             newColumnName = linkageMethod + ' ' + 'threshold' + str(threshold) + ' ' + 'criterion=' + criterion
+            columnNames.append(newColumnName)
             if newColumnName not in df.columns:
                 df[newColumnName] = fcluster(linkageMatrix, threshold)
             df.to_csv(dfPath, index=False)

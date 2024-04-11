@@ -73,5 +73,47 @@ def sseKMeans():
     with open (jsonFilePath, "w") as f:
         json.dump(sseResults, f, indent=4)
 
+def silhouetteHirearchical(): 
+    distanceMatricesFolderPath = path.join(os.getcwd(), "src", "Clustering", "AAA distance matrices")
+    dfsFolderPath = path.join(os.getcwd(), "src", "Clustering", "AAA dfs")
+    jsonFilePath = path.join(os.getcwd(), "src", "Clustering", "silhouette.json")
+
+    silhouetteResults = {}
+    if path.exists(jsonFilePath):
+        with open (jsonFilePath, "r") as f:
+            silhouetteResults = dict(json.load(f))
+
+    for file in os.listdir(distanceMatricesFolderPath):
+        with open (path.join(distanceMatricesFolderPath, file), "rb") as f:
+            distances = dict(pickle.load(f))
+    
+        approxName = path.splitext(file)[0]
+        if approxName not in silhouetteResults:
+            silhouetteResults[approxName] = {}
+
+        for distance, distanceMatrix in distances.items():
+            if distance not in silhouetteResults[approxName]:
+                silhouetteResults[approxName][distance] = {}
+
+            for file in os.listdir(dfsFolderPath):
+                # 9860 is the number of time series (which means that the distance matrix is present)
+                if distanceMatrix.shape[0] == 9860:
+                    if approxName + " " + distance in file:
+                        df = pd.read_csv(path.join(dfsFolderPath, file))
+                        clustersVals = df["cluster"]
+
+                        kVal = file.replace("df", "").replace(approxName, "").replace(distance, "").replace(".csv", "").strip()
+                    
+                        print ("FINDING SILHOUETTE SCORE FOR", file.replace("df", "").replace(".csv", "").strip())
+                        if str(kVal) not in silhouetteResults[approxName][distance]:
+                            print ("value counts:", clustersVals.value_counts())
+                            silhouetteResults[approxName][distance][kVal] = silhouette_score(distanceMatrix, clustersVals)
+
+                            with open (jsonFilePath, "w") as f:
+                                json.dump(silhouetteResults, f, indent=4)
+                        print("DONE")
+
+
 silhouetteKMeans() 
 sseKMeans()
+
