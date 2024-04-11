@@ -39,11 +39,11 @@ df = pd.read_csv(dfPath)
 
 scaledDf = scaleDataset(df)
 
-print("START CREATING LINKAGE MATRICES", datetime.now().strftime('%H %M %S'))
+print("START CREATING LINKAGE MATRICES", datetime.now().strftime('%H:%M:%S'))
 linkageMatrices = {}
-linkageMethods = ['centroid']#, 'complete','single', 'average']
+linkageMethods = ['centroid', 'complete','single', 'average']
 for linkageMethod in linkageMethods:
-    print ("\tSTART CREATING LINKAGE MATRIX FOR " + str(linkageMethod), datetime.now().strftime('%H %M %S'))
+    print ("\tSTART CREATING LINKAGE MATRIX FOR " + str(linkageMethod), datetime.now().strftime('%H:%M:%S'))
 
     linkage_matrixFilePath = path.join(os.getcwd(), "src", "Clustering", "linkageMatrixs", "linkage_matrix_" + str(linkageMethod) + ".pickle")
     if not path.exists(linkage_matrixFilePath):
@@ -57,32 +57,32 @@ for linkageMethod in linkageMethods:
     with open (linkage_matrixFilePath, 'rb') as f:
         linkageMatrices[linkageMethod] = pickle.load(f)
 
-    print ("\tEND CREATING LINKAGE MATRIX FOR " + str(linkageMethod), datetime.now().strftime('%H %M %S'))
+    print ("\tEND CREATING LINKAGE MATRIX FOR " + str(linkageMethod), datetime.now().strftime('%H:%M:%S'))
 
-print("END CREATING LINKAGE MATRICES", datetime.now().strftime('%H %M %S'))
+print("END CREATING LINKAGE MATRICES", datetime.now().strftime('%H:%M:%S'))
 
 print ("================================================================")
 
-print ("START FINDING CLUSTERS", datetime.now().strftime('%H %M %S'))
+print ("START FINDING CLUSTERS", datetime.now().strftime('%H:%M:%S'))
 for linkageMethod, linkageMatrix in linkageMatrices.items():
-    print ("\tSTART FINDING CLUSTERS FOR " + str(linkageMethod), datetime.now().strftime('%H %M %S'))
+    print ("\tSTART FINDING CLUSTERS FOR " + str(linkageMethod), datetime.now().strftime('%H:%M:%S'))
     
-    criterions = ['distance']#, 'maxclust']
+    criterions = ['distance', 'maxclust']
     for criterion in criterions:
-        print ("\t\tSTART FINDING CLUSTERS WITH CRITERION " + str(criterion), datetime.now().strftime('%H %M %S'))
+        print ("\t\tSTART FINDING CLUSTERS WITH CRITERION " + str(criterion), datetime.now().strftime('%H:%M:%S'))
     
-        thresholds = [5]#, 25, 50]
+        thresholds = [5, 25, 50]
         for threshold in thresholds:
-            print ("\t\t\tSTART FINDING CLUSTERS WITH THRESHOLD " + str(criterion), datetime.now().strftime('%H %M %S'))
+            print ("\t\t\tSTART FINDING CLUSTERS WITH THRESHOLD " + str(criterion), datetime.now().strftime('%H:%M:%S'))
     
             newColumnName = linkageMethod + ' ' + 'threshold' + str(threshold) + ' ' + 'criterion=' + criterion
             if newColumnName not in df.columns:
                 df[newColumnName] = fcluster(linkageMatrix, threshold)
-            df.to_csv(dfPath)
-            print ("\t\t\tEND FINDING CLUSTERS WITH THRESHOLD " + str(criterion), datetime.now().strftime('%H %M %S'))
+            df.to_csv(dfPath, index=False)
+            print ("\t\t\tEND FINDING CLUSTERS WITH THRESHOLD " + str(criterion), datetime.now().strftime('%H:%M:%S'))
     
-        print ("\t\tEND FINDING CLUSTERS WITH CRITERION " + str(criterion), datetime.now().strftime('%H %M %S'))
+        print ("\t\tEND FINDING CLUSTERS WITH CRITERION " + str(criterion), datetime.now().strftime('%H:%M:%S'))
     
-    print ("\tEND FINDING CLUSTERS FOR " + str(linkageMethod), datetime.now().strftime('%H %M %S'))
+    print ("\tEND FINDING CLUSTERS FOR " + str(linkageMethod), datetime.now().strftime('%H:%M:%S'))
 
-print("END FINDING CLUSTERS", datetime.now().strftime('%H %M %S'))
+print("END FINDING CLUSTERS", datetime.now().strftime('%H:%M:%S'))
