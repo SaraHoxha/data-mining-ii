@@ -137,8 +137,8 @@ def kmeansMultiprocess(timeSeriesDict: dict, metrics: list, parallelDf: pd.DataF
 
 #preload datasets and distances
 approximationFolders = [
-    "PAA approx",
-    #"SAX approx"
+    #"PAA approx",
+    "SAX approx"
 ]
 
 targetColumns = [
