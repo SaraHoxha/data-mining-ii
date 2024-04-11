@@ -38,11 +38,11 @@ def silhouetteKMeans():
                         df = pd.read_csv(path.join(dfsFolderPath, file))
                         clustersVals = df["cluster"]
 
-                        kVal = int(file.replace("df", "").replace(approxName, "").replace(distance, "").replace(".csv", "").strip())
+                        kVal = file.replace("df", "").replace(approxName, "").replace(distance, "").replace(".csv", "").strip()
                     
                         print ("FINDING SILHOUETTE SCORE FOR", file.replace("df", "").replace(".csv", "").strip())
-                        print ("value counts:", clustersVals.value_counts())
-                        if kVal not in silhouetteResults[approxName][distance]:
+                        if str(kVal) not in silhouetteResults[approxName][distance]:
+                            print ("value counts:", clustersVals.value_counts())
                             silhouetteResults[approxName][distance][kVal] = silhouette_score(distanceMatrix, clustersVals)
 
                             with open (jsonFilePath, "w") as f:
@@ -62,7 +62,7 @@ def sseKMeans():
     for dfFile in os.listdir(dfsFolderPath):
         approx = " ".join(dfFile.split(" ")[1:3])
         distance = dfFile.split(" ")[3]
-        kVal = int(dfFile.split(" ")[4].replace(".csv", "").strip())
+        kVal = dfFile.split(" ")[4].replace(".csv", "").strip()
         if approx not in sseResults:
             sseResults[approx] = {}
         if distance not in sseResults[approx]:
@@ -72,5 +72,6 @@ def sseKMeans():
 
     with open (jsonFilePath, "w") as f:
         json.dump(sseResults, f, indent=4)
-        
+
+silhouetteKMeans() 
 sseKMeans()
