@@ -1,3 +1,11 @@
+# remaning
+# START PAA approx dtw 89      
+# START PAA approx ddtw 89
+# START PAA approx ddtw 93
+# START PAA approx ddtw 91
+# START PAA approx dtw 93
+# START PAA approx dtw 91
+
 import os
 from os import path
 import pickle
@@ -43,8 +51,10 @@ def silhouetteKMeans():
                         print ("FINDING SILHOUETTE SCORE FOR", file.replace("df", "").replace(".csv", "").strip())
                         if str(kVal) not in silhouetteResults[approxName][distance]:
                             print ("value counts:", clustersVals.value_counts())
-                            silhouetteResults[approxName][distance][kVal] = silhouette_score(distanceMatrix, clustersVals)
-
+                            try:
+                                silhouetteResults[approxName][distance][kVal] = silhouette_score(distanceMatrix, clustersVals)
+                            except:
+                                silhouetteResults[approxName][distance][kVal] = -1 #when all the values are in the same cluster
                             with open (jsonFilePath, "w") as f:
                                 json.dump(silhouetteResults, f, indent=4)
                         print("DONE")
@@ -114,6 +124,6 @@ def silhouetteHirearchical():
                         print("DONE")
 
 
-silhouetteKMeans() 
 sseKMeans()
+silhouetteKMeans() 
 
