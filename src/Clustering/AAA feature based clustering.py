@@ -33,6 +33,7 @@ for linkageMethod in linkageMethods:
 
     linkage_matrixFilePath = path.join(os.getcwd(), "src", "Clustering", "linkageMatrixs", "linkage_matrix_" + str(linkageMethod) + ".pickle")
     if not path.exists(linkage_matrixFilePath):
+        print ("\t\tLOADED FROM FILE")
         linkage_matrix = linkage(scaledDf, method=linkageMethod)
         
         with open (linkage_matrixFilePath, 'wb') as f:
@@ -51,7 +52,11 @@ print ()
 print ("================================================================")
 print ()
 
+clusterColumnsFilePath = path.join(os.getcwd(), "src", "Clustering", "featureBasedColumnsNames.pickle")
 columnNames = []
+with open (clusterColumnsFilePath, "rb") as f:
+    columnNames = pickle.load(f)
+
 print ("START FINDING CLUSTERS", datetime.now().strftime('%H:%M:%S'))
 for linkageMethod, linkageMatrix in linkageMatrices.items():
     print ("\tSTART FINDING CLUSTERS FOR " + str(linkageMethod), datetime.now().strftime('%H:%M:%S'))
@@ -60,14 +65,16 @@ for linkageMethod, linkageMatrix in linkageMatrices.items():
     for criterion in criterions:
         print ("\t\tSTART FINDING CLUSTERS WITH CRITERION " + str(criterion), datetime.now().strftime('%H:%M:%S'))
     
-        thresholds = [5, 25, 50, 75, 100, 125, 150, 175, 200, 225, 250, 275]
+        thresholds = [35, 40, 45, 55, 60, 65]#[5, 25, 50, 75, 100, 125, 150, 175, 200, 225, 250, 275]
         for threshold in thresholds:
             print ("\t\t\tSTART FINDING CLUSTERS WITH THRESHOLD " + str(criterion), datetime.now().strftime('%H:%M:%S'))
     
             newColumnName = linkageMethod + ' ' + 'threshold' + str(threshold) + ' ' + 'criterion=' + criterion
             columnNames.append(newColumnName)
-            if newColumnName not in df.columns:
-                df[newColumnName] = fcluster(linkageMatrix, threshold)
+            
+            #if newColumnName not in df.columns:
+            df[newColumnName] = fcluster(linkageMatrix, threshold, criterion)
+
             df.to_csv(dfPath, index=False)
             print ("\t\t\tEND FINDING CLUSTERS WITH THRESHOLD " + str(criterion), datetime.now().strftime('%H:%M:%S'))
     
@@ -76,3 +83,6 @@ for linkageMethod, linkageMatrix in linkageMatrices.items():
     print ("\tEND FINDING CLUSTERS FOR " + str(linkageMethod), datetime.now().strftime('%H:%M:%S'))
 
 print("END FINDING CLUSTERS", datetime.now().strftime('%H:%M:%S'))
+
+with open ("featureBasedColumnsNames.pickle", "wb") as f:
+    pickle.dump(columnNames, f)
