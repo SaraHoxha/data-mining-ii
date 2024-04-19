@@ -10,71 +10,24 @@ from sklearn.model_selection import train_test_split
 from tslearn.shapelets import LearningShapelets, grabocka_params_to_shapelet_size_dict
 from sklearn.model_selection import train_test_split
 
-def plot_time_series_with_shapelets(ts, shapelets, color='red'):
-    # Convert pandas Series to NumPy array if necessary
-    ts = ts.values if isinstance(ts, pd.Series) else np.asarray(ts)
-    
-    plt.figure(figsize=(10, 6))
-    plt.plot(ts, label='Time Series')
-    
-    for shapelet in shapelets:
-        if len(shapelet) > 0:
-            # Ensure the length of the time series is greater than or equal to the length of the shapelet
-            if len(ts) >= len(shapelet):
-                print('len of ts is' + str((len(ts))))
-                # Find the position of the shapelet in the time series
-                pos = np.where(np.all(ts[:len(shapelet)] == shapelet[:, 0], axis=0))[0]
-                print('len of pos BEFOEE is' + str((len(pos))))
-                if len(pos) >= 0:
-                    print('len of pos is' + str((len(pos))))
-       
-                    print(' pos is' + str(pos))
-                    plt.plot(np.arange(pos, pos + len(shapelet)), shapelet[:, 0], color=color, label='Shapelet')
-                else:
-                    print("Shapelet not found in time series.")
-            else:
-                print("Time series length is less than shapelet length.")
-        else:
-            print("Empty shapelet detected.")
-    
-    plt.legend()
-    plt.show()
-
-
-
-
-
-# Function to generate hexadecimal colors
 def generate_hex_colors(num_colors):
-    colors = []
-    import random
+  colors = []
+  import random
 
-    for _ in range(num_colors):
-        # Generate random RGB values (0-255)
-        red = random.randint(0, 255)
-        green = random.randint(0, 255)
-        blue = random.randint(0, 255)
+  for _ in range(num_colors):
+    # Generate random RGB values (0-255)
+    red = random.randint(0, 255)
+    green = random.randint(0, 255)
+    blue = random.randint(0, 255)
 
-        # Convert RGB to hexadecimal format (#RRGGBB)
-        hex_code = f"#{red:02x}{green:02x}{blue:02x}"
+    # Convert RGB to hexadecimal format (#RRGGBB)
+    hex_code = f"#{red:02x}{green:02x}{blue:02x}"
 
-        # Ensure uniqueness (optional, comment out for duplicates)
-        if hex_code not in colors:
-            colors.append(hex_code)
+    # Ensure uniqueness (optional, comment out for duplicates)
+    if hex_code not in colors:
+      colors.append(hex_code)
 
-    return colors
-
-# Function to plot shapelets with different colors and labels
-def plot_shapelets(shapelets, colors=None):
-    colors = generate_hex_colors(len(shapelets))
-    plt.figure()
-    for i, shapelet in enumerate(shapelets):
-        # Assign a color for the current shapelet
-        color = colors[i] if colors else 'red'  # Use specified colors or default to red
-        label = f'Shapelet {i + 1}'  # Assign a label for the current shapelet
-        plt.plot(shapelet[:, 0], color=color, label=label)
-    plt.legend()
-    plt.show()
+  return colors
 
 # Load the data from the pickle file
 with open("/Users/sara/Desktop/Master/UniPi/Data Mining /DataMining2/MotifsShapelets/timeseries/arrangedData/PAA_Cleaned_Labeled.pkl", "rb") as f:
@@ -107,7 +60,35 @@ shp_clf.fit(X_train, y_train)
 
 # Get the shapelets
 shapelets = shp_clf.shapelets_
+colors = generate_hex_colors(len(shapelets))  # Generate colors for each shapelet
 
-# Assuming you have shapelets and time series stored in lists
-for i in range(len(shapelets)):
-    plot_time_series_with_shapelets(X_train[i], [shapelets[i]])
+n_rows = int(np.ceil(len(shapelets) / 2))  # Calculate number of rows for subplots
+f, axes = plt.subplots(n_rows, 2, sharex=True, figsize=(15, 10))  # Create subplots
+
+# Loop through each shapelet and plot it
+for i, (shap, ax1, ax2) in enumerate(zip(shapelets, axes.flat)):
+    # Normalize and flatten the shapelet
+    shap = TimeSeriesScalerMinMax().fit_transform(shap.reshape(1, -1, 1)).flatten()
+    
+    # Select a test time series (you can modify this logic)
+    test_ts_id = np.argmin(np.sum(shp_clf.transform(X_train), axis=1))
+    pos = shp_clf.locate(X_train)[test_ts_id, 0]
+    
+    # Plot the time series and the shapelet
+    ax1.plot(X_train[test_ts_id].ravel(), color='gray', label='Time Series')
+    ax1.plot(np.arange(pos, pos + len(shap)), shap, color=colors[i], linewidth=2, label=f'Shapelet {i+1}')
+    ax1.axvline(pos, color='k', linestyle='--', alpha=0.25)
+    ax1.set_title(f"Shapelet {i+1}")
+    ax1.legend()  # Add legend for clarity
+
+    # Calculate and plot the distances
+    time_series = X_train[test_ts_id].ravel()
+    distances = [np.linalg.norm(time_series[i:i+len(shap)] - shap) for i in range(len(time_series) - len(shap))]
+    ax2.plot(distances, color=colors[i], label=f'Shapelet {i+1} Distances')
+    ax2.axvline(np.argmin(distances), color=colors[i], linestyle='--', alpha=0.25)
+    ax2.set_title('Distances')
+    ax2.legend()  # Add legend for clarity
+
+# Adjust layout and display the plot
+plt.tight_layout()
+plt.show()
