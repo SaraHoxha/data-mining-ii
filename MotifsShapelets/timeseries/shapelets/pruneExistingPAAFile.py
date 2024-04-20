@@ -1,7 +1,7 @@
 import pandas as pd
 
 # Step 1: Load the PKL file into a DataFrame
-df = pd.read_pickle('/Users/sara/Desktop/Master/UniPi/Data Mining /DataMining2/MotifsShapelets/timeseries/arrangedData/PAA_Cleaned_Labeled_With_Ids.pkl')
+df = pd.read_pickle('DataMining2/MotifsShapelets/timeseries/arrangedData/PAA_Cleaned_Labeled_With_Ids.pkl')
 
 print(df)
 # Step 2: Get the IDs from the last row

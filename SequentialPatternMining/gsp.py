@@ -4,13 +4,13 @@ import pickle
 import matplotlib.pyplot as plt
 
 # Load the data from the pickle file
-with open("/Users/sara/Desktop/Master/UniPi/Data Mining /DataMining2/MotifsShapelets/timeseries/arrangedData/PAA_Cleaned_Labeled.pkl", "rb") as f:
+with open("../DataMining2/MotifsShapelets/timeseries/arrangedData/PAA_Cleaned_Labeled.pkl", "rb") as f:
     data = pickle.load(f)
 
 # Separate features (X) and labels (Y)
-X = data.iloc[:-1, 1:]  # Exclude last row and first column
+X = data.iloc[:-1, 1:-9998]  # Exclude last row and first column
 X = X.T  # Transpose X
-
+X
 # Assuming sequences is a list of lists containing floats
 
 # Function to convert floats to strings (optional)
@@ -26,7 +26,7 @@ sequences = [[float_to_string(item) for item in sequence] for sequence in sequen
 
 # Step 3: Preprocess data (if necessary)
 
-gsp = GSP(ds=sequences, minsup=1)
+gsp = GSP(ds=sequences, minsup=1,maxgap=20,mingap=1,maxspan=10)
 patterns = gsp.run_gsp()
 print(patterns)
 
