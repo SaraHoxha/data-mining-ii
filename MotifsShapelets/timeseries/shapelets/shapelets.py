@@ -3,6 +3,7 @@ from sklearn.model_selection import train_test_split
 import pickle
 import numpy as np
 import pandas as pd
+import os
 import seaborn as sns
 import matplotlib.pyplot as plt
 from tslearn.preprocessing import TimeSeriesScalerMinMax
@@ -62,33 +63,19 @@ shp_clf.fit(X_train, y_train)
 shapelets = shp_clf.shapelets_
 colors = generate_hex_colors(len(shapelets))  # Generate colors for each shapelet
 
-n_rows = int(np.ceil(len(shapelets) / 2))  # Calculate number of rows for subplots
-f, axes = plt.subplots(n_rows, 2, sharex=True, figsize=(15, 10))  # Create subplots
+def plot_shapelets(shapelets, colors):
+    num_shapelets = len(shapelets)
+    fig, axs = plt.subplots(num_shapelets, 1, figsize=(15, 4*num_shapelets))
 
-# Loop through each shapelet and plot it
-for i, (shap, ax1, ax2) in enumerate(zip(shapelets, axes.flat)):
-    # Normalize and flatten the shapelet
-    shap = TimeSeriesScalerMinMax().fit_transform(shap.reshape(1, -1, 1)).flatten()
-    
-    # Select a test time series (you can modify this logic)
-    test_ts_id = np.argmin(np.sum(shp_clf.transform(X_train), axis=1))
-    pos = shp_clf.locate(X_train)[test_ts_id, 0]
-    
-    # Plot the time series and the shapelet
-    ax1.plot(X_train[test_ts_id].ravel(), color='gray', label='Time Series')
-    ax1.plot(np.arange(pos, pos + len(shap)), shap, color=colors[i], linewidth=2, label=f'Shapelet {i+1}')
-    ax1.axvline(pos, color='k', linestyle='--', alpha=0.25)
-    ax1.set_title(f"Shapelet {i+1}")
-    ax1.legend()  # Add legend for clarity
+    for i, shapelet in enumerate(shapelets):
+        axs[i].plot(shapelet.ravel(), color=colors[i], label= f'Shapelet {i+1}')
+        axs[i].set_xlabel('Time')
+        axs[i].set_ylabel('Value')
+        axs[i].legend()
 
-    # Calculate and plot the distances
-    time_series = X_train[test_ts_id].ravel()
-    distances = [np.linalg.norm(time_series[i:i+len(shap)] - shap) for i in range(len(time_series) - len(shap))]
-    ax2.plot(distances, color=colors[i], label=f'Shapelet {i+1} Distances')
-    ax2.axvline(np.argmin(distances), color=colors[i], linestyle='--', alpha=0.25)
-    ax2.set_title('Distances')
-    ax2.legend()  # Add legend for clarity
+    plt.tight_layout()
+    fig.savefig("allShapeletsPlot.png")
+    plt.close(fig)
+  
 
-# Adjust layout and display the plot
-plt.tight_layout()
-plt.show()
+plot_shapelets(shapelets, colors)
