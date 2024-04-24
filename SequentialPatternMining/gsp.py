@@ -14,9 +14,8 @@ with open("../DataMining2/MotifsShapelets/timeseries/arrangedData/PAA_Cleaned_La
 
 
 # Separate features (X) and labels (Y)
-X = data.iloc[:, 1:]  # Exclude last row and first column
+X = data.iloc[:,1:]  # Exclude last row and first column
 X = X.T # Transpose X
-X
 # Assuming sequences is a list of lists containing floats
 
 # Function to convert floats to strings (optional)
@@ -68,50 +67,124 @@ def map_floats_to_int_and_dict(data):
 
 ##############################################################################
 
-
-
 sequences = [list(row) for row in X.itertuples(index=False)]
 # Apply the conversion function to each element in each sequence
 sequences = [[float_to_string(item) for item in sequence] for sequence in sequences]
-sequences
 sequences, int_mapping = map_floats_to_int_and_dict(sequences)
 sequences = [[float_to_string(item) for item in sequence] for sequence in sequences]
 
-print("New data (integers):", sequences)
 print("Mapping dictionary:", int_mapping)
 # Step 3: Preprocess data (if necessary)
 
-gsp = GSP(ds=sequences, minsup=0.9,maxgap=2,mingap=1,maxspan=3)
+gsp = GSP(ds=sequences, minsup=0.85,maxgap=2,mingap=1)
 patterns = gsp.run_gsp()
+print(type(patterns))
 print(patterns)
 
-###############################################################################
+print('Length' + str(len(patterns)))
+results_filtered = []
 
-# Define the data structure for the heatmap
-# This will be a 2D matrix where rows represent items and columns represent positions
-pattern_matrix = np.zeros((len(set([item for pattern in patterns for item in pattern])), max(len(pattern) for pattern in patterns)))
+# Iterate through each result tuple and filter out sequences with only one element
+for sequence, count in patterns:
+    if isinstance(sequence[0], list) and len(sequence[0]) > 1:
+        results_filtered.append((sequence, count))
 
-# Fill the matrix with support counts for each item at each position
-for pattern in patterns:
-  for i, item in enumerate(pattern):
-    pattern_matrix[item, i] += 1
+sequences = [sequence for sequence, _ in results_filtered]
+support_counts = [count for _, count in results_filtered]
 
-# Create the heatmap
-fig, ax = plt.subplots()
-ax.pcolor(pattern_matrix, cmap=plt.cm.YlOrRd)  # Adjust colormap as desired
+# Plotting
+# plt.figure(figsize=(10, 6))
+# plt.bar(range(len(sequences)), support_counts, align='center')
+# plt.xticks(range(len(sequences)), [str(sequence) for sequence in sequences], rotation=90)
+# plt.xlabel('Sequences')
+# plt.ylabel('Support Count')
+# plt.title('Support Count of Sequences')
+# plt.tight_layout()
+# plt.show()
 
-# Set labels for rows and columns (assuming you have unique item names)
-item_names = list(set([item for pattern in patterns for item in pattern]))
-ax.set_yticks(np.arange(len(item_names)) + 0.5, item_names)
-ax.set_xticks(np.arange(max(len(pattern) for pattern in patterns)) + 0.5, range(1, max(len(pattern) for pattern in patterns) + 1))
 
-# Add labels and title
-plt.xlabel("Position in Sequence")
-plt.ylabel("Item")
-plt.title("Heatmap of Frequent Pattern Support Counts")
+#Take sequences and apply dictionary mapping and plot
 
-# Add colorbar
-plt.colorbar()
+def reverse_map_to_original(data, int_mapping):
+    """
+    Reverse maps integer representations to their original float values using a mapping dictionary.
 
-# Show the plot
-plt.show()
+    Args:
+        data: A list of lists containing string representations.
+        int_mapping: A dictionary mapping integers to their original float values.
+
+    Returns:
+        A new list of lists where string representations are replaced with their original float values.
+    """
+    original_data = []
+    for sublist in data:
+        original_sublist = []
+        for element_list in sublist:
+            original_element_list = []
+            for element in element_list:
+                # Destring if the element is a string representation of a number
+                if isinstance(element, str):
+                    element = float(element)
+                original_element_list.append(int_mapping[element])
+            original_sublist.append(original_element_list)
+        original_data.append(original_sublist)
+    return original_data
+
+# Assuming sequences is the list of lists you provided
+original_sequences = reverse_map_to_original(sequences, int_mapping)
+print(original_sequences)
+
+def destring_floats(data):
+    """
+    Converts string representations of numbers into floats in a list of lists.
+
+    Args:
+        data: A list of lists containing string representations of numbers.
+
+    Returns:
+        A new list of lists where string representations are replaced with floats.
+    """
+    new_data = []
+    for sublist in data:
+        new_sublist = []
+        for element_list in sublist:
+            new_element_list = [float(element) for element in element_list]
+            new_sublist.append(new_element_list)
+        new_data.append(new_sublist)
+    return new_data
+
+# Assuming original_data is the list of lists you provided
+original_data_float = destring_floats(original_sequences)
+print('ORIGINAL DATA FLOAT')
+print(original_data_float)
+
+import matplotlib.pyplot as plt
+
+def plot_time_series(data):
+    """
+    Plots multiple time series data from a list of lists of lists.
+
+    Args:
+        data: A list of lists of lists where each innermost list contains float points
+              representing a time series.
+    """
+    plt.figure(figsize=(10, 6))  # Set the size of the plot
+    for index, sublist in enumerate(data):
+        # Flatten the list of lists to a single list for easier plotting
+        time_series = [float(item) for sublist_inner in sublist for item in sublist_inner]
+        if len(time_series) > 2:
+            # Generate a time axis based on the length of the time series
+            time = list(range(len(time_series)))
+            plt.plot(time, time_series, marker='o', label=f'Series {index+1}')
+    
+    plt.title('Sequential Patterns in Time Series')
+    plt.xlabel('Time')
+    plt.ylabel('Value')
+    plt.legend(loc='upper left', bbox_to_anchor=(1, 1))
+    plt.grid(True)
+    plt.show()
+
+# Call the function with the float-converted data
+plot_time_series(original_data_float)
+
+

@@ -61,21 +61,29 @@ shp_clf.fit(X_train, y_train)
 
 # Get the shapelets
 shapelets = shp_clf.shapelets_
+
+n_shapelets = sum(shapelet_sizes.values())
+distances = shp_clf.transform(X_train)
+predicted_locations = shp_clf.locate(X_train)
 colors = generate_hex_colors(len(shapelets))  # Generate colors for each shapelet
 
-def plot_shapelets(shapelets, colors):
-    num_shapelets = len(shapelets)
-    fig, axs = plt.subplots(num_shapelets, 1, figsize=(15, 4*num_shapelets))
+f, ax = plt.subplots(2, 1, sharex=True)
+test_ts_id = int(np.argmin(np.sum(distances, axis=1)))
+shap = shp_clf.shapelets_[0]
+shap = TimeSeriesScalerMinMax().fit_transform(shap.reshape(1, -1, 1)).flatten()
+pos = predicted_locations[test_ts_id, 0]
+ax[0].plot(X_train[test_ts_id].ravel())
+ax[0].plot(np.arange(pos, pos + len(shap)), shap, linewidth=2)
+ax[0].axvline(pos, color='k', linestyle='--', alpha=0.25)
+ax[0].set_title("The aligned extracted shapelet")
 
-    for i, shapelet in enumerate(shapelets):
-        axs[i].plot(shapelet.ravel(), color=colors[i], label= f'Shapelet {i+1}')
-        axs[i].set_xlabel('Time')
-        axs[i].set_ylabel('Value')
-        axs[i].legend()
+distances = []
+time_series = X_train[test_ts_id].ravel()
+for i in range(len(time_series) - len(shap)):
+    distances.append(np.linalg.norm(time_series[i:i+len(shap)] - shap))
+ax[1].plot(distances)
+ax[1].axvline(np.argmin(distances), color='k', linestyle='--', alpha=0.25)
+ax[1].set_title('The distances between the time series and the shapelet')
 
-    plt.tight_layout()
-    fig.savefig("allShapeletsPlot.png")
-    plt.close(fig)
-  
-
-plot_shapelets(shapelets, colors)
+plt.tight_layout()
+plt.show()
