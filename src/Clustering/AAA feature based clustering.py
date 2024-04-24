@@ -54,8 +54,9 @@ print ()
 
 clusterColumnsFilePath = path.join(os.getcwd(), "src", "Clustering", "featureBasedColumnsNames.pickle")
 columnNames = []
-with open (clusterColumnsFilePath, "rb") as f:
-    columnNames = pickle.load(f)
+if path.exists(clusterColumnsFilePath):
+    with open (clusterColumnsFilePath, "rb") as f:
+        columnNames = pickle.load(f)
 
 print ("START FINDING CLUSTERS", datetime.now().strftime('%H:%M:%S'))
 for linkageMethod, linkageMatrix in linkageMatrices.items():
@@ -65,9 +66,9 @@ for linkageMethod, linkageMatrix in linkageMatrices.items():
     for criterion in criterions:
         print ("\t\tSTART FINDING CLUSTERS WITH CRITERION " + str(criterion), datetime.now().strftime('%H:%M:%S'))
     
-        thresholds = [35, 40, 45, 55, 60, 65]#[5, 25, 50, 75, 100, 125, 150, 175, 200, 225, 250, 275]
+        thresholds = [5, 25, 50, 75, 100, 125, 150, 175, 200, 225, 250, 275]#[35, 40, 45, 55, 60, 65]
         for threshold in thresholds:
-            print ("\t\t\tSTART FINDING CLUSTERS WITH THRESHOLD " + str(criterion), datetime.now().strftime('%H:%M:%S'))
+            print ("\t\t\tSTART FINDING CLUSTERS WITH THRESHOLD " + str(threshold) + " AND CRITERION "+ str(criterion), datetime.now().strftime('%H:%M:%S'))
     
             newColumnName = linkageMethod + ' ' + 'threshold' + str(threshold) + ' ' + 'criterion=' + criterion
             columnNames.append(newColumnName)

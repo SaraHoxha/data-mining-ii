@@ -112,7 +112,7 @@ def silhouetteHirearchical():
         
         print (clusterColumn)
         try:
-            silhouetteResults[linkageMethod][criterion][threshold] = silhouette_score(dfNoClusterColumns, df[clusterColumn])
+            silhouetteResults[linkageMethod][criterion][threshold] = silhouette_score(dfNoClusterColumns, df[clusterColumn], random_state=42)
         except:
             silhouetteResults[linkageMethod][criterion][threshold] = -1
         
