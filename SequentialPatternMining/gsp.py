@@ -14,7 +14,7 @@ with open("../DataMining2/MotifsShapelets/timeseries/arrangedData/PAA_Cleaned_La
 
 
 # Separate features (X) and labels (Y)
-X = data.iloc[:-191, 1:-9853]  # Exclude last row and first column
+X = data.iloc[:, 1:]  # Exclude last row and first column
 X = X.T # Transpose X
 X
 # Assuming sequences is a list of lists containing floats
@@ -22,8 +22,11 @@ X
 # Function to convert floats to strings (optional)
 def float_to_string(value):
     #Let's round the values to have more repetitions and not just unique values.
-    value = round(value,1)
-    return str(value)  # Convert float to string
+    try:
+      value = round(value,1)
+      return str(value)  # Convert float to string
+    except:
+      pass
 #I needed to change the float to string to always round and string the value in order to string all the values after they are mapped to string since for some reason int is not iterable for gsp
 
 
@@ -78,7 +81,7 @@ print("New data (integers):", sequences)
 print("Mapping dictionary:", int_mapping)
 # Step 3: Preprocess data (if necessary)
 
-gsp = GSP(ds=sequences, minsup=0.5,maxgap=2,mingap=1,maxspan=3)
+gsp = GSP(ds=sequences, minsup=0.9,maxgap=2,mingap=1,maxspan=3)
 patterns = gsp.run_gsp()
 print(patterns)
 
