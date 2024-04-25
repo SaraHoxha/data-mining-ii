@@ -7,6 +7,7 @@ import matplotlib.pyplot as plt
 with open("../DataMining2/MotifsShapelets/timeseries/arrangedData/PAA_Cleaned_Labeled_ASALES.pkl", "rb") as f:
     data = pickle.load(f)
 
+#Plot only the ones that have 4 items
 
 ###############################
 #START EXPLORING GSP WITH VERY FEW SONGS AND VERY FEW TIME STAMPS AT THE MOMENT IM TRYING WITH THIS SETTING IN x

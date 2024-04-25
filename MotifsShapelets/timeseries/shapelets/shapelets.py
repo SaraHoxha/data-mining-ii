@@ -31,7 +31,7 @@ def generate_hex_colors(num_colors):
   return colors
 
 # Load the data from the pickle file
-with open("/Users/sara/Desktop/Master/UniPi/Data Mining /DataMining2/MotifsShapelets/timeseries/arrangedData/PAA_Cleaned_Labeled.pkl", "rb") as f:
+with open("MotifsShapelets/timeseries/arrangedData/PAA_Cleaned_Labeled_ASALES.pkl", "rb") as f:
     data = pickle.load(f)
 
 # Separate features (X) and labels (Y)
@@ -40,7 +40,7 @@ X = X.T  # Transpose X
 Y = data.iloc[-1].iloc[1:] 
 
 # Split the data into training and testing sets
-X_train, X_test, y_train, y_test = train_test_split(X, Y, test_size=0.2, random_state=42)
+X_train, X_test, y_train, y_test = train_test_split(X, Y, test_size=0.2, random_state=42,stratify=Y)
 
 # Define shapelet parameters
 shapelet_sizes = grabocka_params_to_shapelet_size_dict(n_ts=X_train.shape[0],
@@ -62,23 +62,25 @@ shp_clf.fit(X_train, y_train)
 # Get the shapelets
 shapelets = shp_clf.shapelets_
 
+X_train_t = X_train.T
+
 n_shapelets = sum(shapelet_sizes.values())
 distances = shp_clf.transform(X_train)
 predicted_locations = shp_clf.locate(X_train)
 colors = generate_hex_colors(len(shapelets))  # Generate colors for each shapelet
 
 f, ax = plt.subplots(2, 1, sharex=True)
-test_ts_id = int(np.argmin(np.sum(distances, axis=1)))
+test_ts_id = np.argmin(np.sum(distances, axis=1))
 shap = shp_clf.shapelets_[0]
 shap = TimeSeriesScalerMinMax().fit_transform(shap.reshape(1, -1, 1)).flatten()
 pos = predicted_locations[test_ts_id, 0]
-ax[0].plot(X_train[test_ts_id].ravel())
+ax[0].plot(X_train_t[f"{test_ts_id}"].ravel())
 ax[0].plot(np.arange(pos, pos + len(shap)), shap, linewidth=2)
 ax[0].axvline(pos, color='k', linestyle='--', alpha=0.25)
 ax[0].set_title("The aligned extracted shapelet")
 
 distances = []
-time_series = X_train[test_ts_id].ravel()
+time_series = X_train_t[f'{test_ts_id}'].ravel()
 for i in range(len(time_series) - len(shap)):
     distances.append(np.linalg.norm(time_series[i:i+len(shap)] - shap))
 ax[1].plot(distances)
