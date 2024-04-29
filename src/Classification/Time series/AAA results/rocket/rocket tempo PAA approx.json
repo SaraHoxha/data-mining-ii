@@ -1,0 +1,24 @@
+{
+    "rocket transform:minirocket": {
+        "rocket_transform": "minirocket",
+        "targetVariable": "tempo",
+        "score": 0,
+        "metrics": {
+            "accuracy": 0.6749492900608519,
+            "precision": 0.6633435416592407,
+            "recall": 0.5236208629175323,
+            "f1Score": 0.6575352019450168
+        }
+    },
+    "rocket transform:multirocket": {
+        "rocket_transform": "multirocket",
+        "targetVariable": "tempo",
+        "score": 0,
+        "metrics": {
+            "accuracy": 0.6551724137931034,
+            "precision": 0.645803016455302,
+            "recall": 0.5286193623363139,
+            "f1Score": 0.644481943969995
+        }
+    }
+}

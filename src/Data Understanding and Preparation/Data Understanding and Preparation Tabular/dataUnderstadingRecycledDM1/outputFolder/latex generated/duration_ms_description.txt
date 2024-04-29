@@ -1,0 +1,18 @@
+\item \textbf{duration_ms}
+\textit{Description of the attribute's central and dispersion tendencies: }
+Count: 89541
+Mean: 228517.075139
+Mode: 180000.0
+Median: 213230
+
+Min: 8586
+25\%: 172960
+50\%: 213230
+75\%: 264228
+Max: 4120258
+Range: 4111672
+Variance: 10356444000.71879
+Standard Deviation: 101766.615355
+
+\textit{Histogram}
+\includegraphics[width=0.9	extwidth]{template/histograms/duration_ms_hist.png}~\[1cm]

@@ -1,0 +1,18 @@
+\item \textbf{time_signature_confidence}
+\textit{Description of the attribute's central and dispersion tendencies: }
+Count: 89541
+Mean: 0.875331
+Mode: 1.0
+Median: 0.987
+
+Min: 0
+25\%: 0.855
+50\%: 0.987
+75\%: 1
+Max: 1
+Range: 1
+Variance: 0.047953
+Standard Deviation: 0.218981
+
+\textit{Histogram}
+\includegraphics[width=0.9	extwidth]{template/histograms/time_signature_confidence_hist.png}~\[1cm]

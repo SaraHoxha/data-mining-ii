@@ -1,0 +1,18 @@
+\item \textbf{artists_popularity_mean}
+\textit{Description of the attribute's central and dispersion tendencies: }
+Count: 89541
+Mean: 48.003137
+Mode: 51.0
+Median: 49
+
+Min: 0
+25\%: 36
+50\%: 49
+75\%: 61
+Max: 100
+Range: 100
+Variance: 322.416135
+Standard Deviation: 17.95595
+
+\textit{Histogram}
+\includegraphics[width=0.9	extwidth]{template/histograms/artists_popularity_mean_hist.png}~\[1cm]

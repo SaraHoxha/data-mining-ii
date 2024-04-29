@@ -1,0 +1,18 @@
+\item \textbf{danceability}
+\textit{Description of the attribute's central and dispersion tendencies: }
+Count: 89541
+Mean: 0.562045
+Mode: 0.631
+Median: 0.576
+
+Min: 0
+25\%: 0.45
+50\%: 0.576
+75\%: 0.692
+Max: 0.985
+Range: 0.985
+Variance: 0.031237
+Standard Deviation: 0.17674
+
+\textit{Histogram}
+\includegraphics[width=0.9	extwidth]{template/histograms/danceability_hist.png}~\[1cm]

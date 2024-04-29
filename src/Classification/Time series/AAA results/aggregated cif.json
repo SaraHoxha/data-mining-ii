@@ -1,0 +1,566 @@
+{
+    "PAA": {
+        "acousticness ": {
+            "cif number esitmators:25": {
+                "n_esitmators": 25,
+                "targetVariable": "acousticness",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.6359026369168357,
+                    "precision": 0.5514518701086141,
+                    "recall": 0.3370998818108295,
+                    "f1Score": 0.565713235165007
+                }
+            },
+            "cif number esitmators:50": {
+                "n_esitmators": 50,
+                "targetVariable": "acousticness",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.6399594320486816,
+                    "precision": 0.5599726530043859,
+                    "recall": 0.3312304502948202,
+                    "f1Score": 0.5573824185392695
+                }
+            },
+            "cif number esitmators:75": {
+                "n_esitmators": 75,
+                "targetVariable": "acousticness",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.6430020283975659,
+                    "precision": 0.6068185050207854,
+                    "recall": 0.33127052971704557,
+                    "f1Score": 0.5548809930531827
+                }
+            }
+        },
+        "artists_popularity_mean ": {
+            "cif number esitmators:25": {
+                "n_esitmators": 25,
+                "targetVariable": "artists_popularity_mean",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.4538539553752535,
+                    "precision": 0.42233357084367057,
+                    "recall": 0.3871078367247535,
+                    "f1Score": 0.41004484119802476
+                }
+            },
+            "cif number esitmators:50": {
+                "n_esitmators": 50,
+                "targetVariable": "artists_popularity_mean",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.46501014198782964,
+                    "precision": 0.43468863915017636,
+                    "recall": 0.3912019840364705,
+                    "f1Score": 0.4101279634633376
+                }
+            },
+            "cif number esitmators:75": {
+                "n_esitmators": 75,
+                "targetVariable": "artists_popularity_mean",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.4695740365111562,
+                    "precision": 0.4547502865320432,
+                    "recall": 0.3925246383237518,
+                    "f1Score": 0.4121868112774785
+                }
+            }
+        },
+        "genre ": {
+            "cif number esitmators:100": {
+                "n_esitmators": 100,
+                "targetVariable": "genre",
+                "score": 0.3828600405679513,
+                "metrics": {
+                    "accuracy": 0.3828600405679513,
+                    "precision": 0.372027219613296,
+                    "recall": 0.3796338846155769,
+                    "f1Score": 0.36695443341665973
+                }
+            },
+            "cif number esitmators:300": {
+                "n_esitmators": 300,
+                "targetVariable": "genre",
+                "score": 0.3990872210953347,
+                "metrics": {
+                    "accuracy": 0.3990872210953347,
+                    "precision": 0.387922880114865,
+                    "recall": 0.3955716666916568,
+                    "f1Score": 0.37576917863652376
+                }
+            },
+            "cif number esitmators:50": {
+                "n_esitmators": 50,
+                "targetVariable": "genre",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.36105476673427994,
+                    "precision": 0.35535633712083375,
+                    "recall": 0.3585820750803433,
+                    "f1Score": 0.35144070230997604
+                }
+            },
+            "cif number esitmators:25": {
+                "n_esitmators": 25,
+                "targetVariable": "genre",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.33316430020283977,
+                    "precision": 0.3288903916408043,
+                    "recall": 0.33092491465870977,
+                    "f1Score": 0.32643367027258746
+                }
+            },
+            "cif number esitmators:75": {
+                "n_esitmators": 75,
+                "targetVariable": "genre",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.372210953346856,
+                    "precision": 0.3639411349400095,
+                    "recall": 0.3693219278385037,
+                    "f1Score": 0.3594875908064871
+                }
+            }
+        },
+        "liveness ": {
+            "cif number esitmators:25": {
+                "n_esitmators": 25,
+                "targetVariable": "liveness",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.6501014198782962,
+                    "precision": 0.5647206805034846,
+                    "recall": 0.19709465488919622,
+                    "f1Score": 0.5479216908337563
+                }
+            },
+            "cif number esitmators:50": {
+                "n_esitmators": 50,
+                "targetVariable": "liveness",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.6566937119675457,
+                    "precision": 0.5782717478663553,
+                    "recall": 0.19389068891192315,
+                    "f1Score": 0.5421697880878293
+                }
+            },
+            "cif number esitmators:75": {
+                "n_esitmators": 75,
+                "targetVariable": "liveness",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.6587221095334685,
+                    "precision": 0.6013062158120488,
+                    "recall": 0.19547746551248357,
+                    "f1Score": 0.5416109050170473
+                }
+            }
+        },
+        "popularity ": {
+            "cif number esitmators:25": {
+                "n_esitmators": 25,
+                "targetVariable": "popularity",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.42545638945233266,
+                    "precision": 0.39928175961308293,
+                    "recall": 0.21950289516566032,
+                    "f1Score": 0.3752564224884357
+                }
+            },
+            "cif number esitmators:50": {
+                "n_esitmators": 50,
+                "targetVariable": "popularity",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.4482758620689655,
+                    "precision": 0.4438523337908152,
+                    "recall": 0.23005996761450306,
+                    "f1Score": 0.39215938635182446
+                }
+            },
+            "cif number esitmators:75": {
+                "n_esitmators": 75,
+                "targetVariable": "popularity",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.45233265720081134,
+                    "precision": 0.44821667915353136,
+                    "recall": 0.2294385611047721,
+                    "f1Score": 0.39161939095148496
+                }
+            }
+        },
+        "speechiness ": {
+            "cif number esitmators:25": {
+                "n_esitmators": 25,
+                "targetVariable": "speechiness",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.9406693711967545,
+                    "precision": 0.9330386714150468,
+                    "recall": 0.19426847662141777,
+                    "f1Score": 0.9131514684871394
+                }
+            },
+            "cif number esitmators:50": {
+                "n_esitmators": 50,
+                "targetVariable": "speechiness",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.9411764705882353,
+                    "precision": 0.9334875245304177,
+                    "recall": 0.20708898944193063,
+                    "f1Score": 0.9141039557457146
+                }
+            },
+            "cif number esitmators:75": {
+                "n_esitmators": 75,
+                "targetVariable": "speechiness",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.9401622718052738,
+                    "precision": 0.9308128844473029,
+                    "recall": 0.19417848382084188,
+                    "f1Score": 0.9127882186727666
+                }
+            }
+        },
+        "tempo ": {
+            "cif number esitmators:25": {
+                "n_esitmators": 25,
+                "targetVariable": "tempo",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.5400608519269777,
+                    "precision": 0.5489533605315997,
+                    "recall": 0.35665860300640306,
+                    "f1Score": 0.4976255232726281
+                }
+            },
+            "cif number esitmators:50": {
+                "n_esitmators": 50,
+                "targetVariable": "tempo",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.5608519269776876,
+                    "precision": 0.5923786437445581,
+                    "recall": 0.4093077708656609,
+                    "f1Score": 0.5085525740751417
+                }
+            },
+            "cif number esitmators:75": {
+                "n_esitmators": 75,
+                "targetVariable": "tempo",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.5684584178498986,
+                    "precision": 0.5979169244960896,
+                    "recall": 0.4095376977795125,
+                    "f1Score": 0.5137979509932845
+                }
+            }
+        },
+        "time_signature ": {
+            "cif number esitmators:25": {
+                "n_esitmators": 25,
+                "targetVariable": "time_signature",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.8615618661257607,
+                    "precision": 0.8049577183007808,
+                    "recall": 0.2405043323842971,
+                    "f1Score": 0.806941037220555
+                }
+            },
+            "cif number esitmators:50": {
+                "n_esitmators": 50,
+                "targetVariable": "time_signature",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.8646044624746451,
+                    "precision": 0.8518509127789048,
+                    "recall": 0.2539208364451083,
+                    "f1Score": 0.8066288523276678
+                }
+            },
+            "cif number esitmators:75": {
+                "n_esitmators": 75,
+                "targetVariable": "time_signature",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.8625760649087221,
+                    "precision": 0.8327564851717559,
+                    "recall": 0.23562359970126961,
+                    "f1Score": 0.8024140329946016
+                }
+            }
+        }
+    },
+    "SAX": {
+        "acousticness ": {
+            "cif number esitmators:25": {
+                "n_esitmators": 25,
+                "targetVariable": "acousticness",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.5725152129817445,
+                    "precision": 0.47190592909546414,
+                    "recall": 0.2701301287154549,
+                    "f1Score": 0.4722185253588453
+                }
+            }
+        },
+        "artists_popularity_mean ": {
+            "cif number esitmators:25": {
+                "n_esitmators": 25,
+                "targetVariable": "artists_popularity_mean",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.42849898580121704,
+                    "precision": 0.3766924748722882,
+                    "recall": 0.1999335650798795,
+                    "f1Score": 0.379000025121596
+                }
+            },
+            "cif number esitmators:50": {
+                "n_esitmators": 50,
+                "targetVariable": "artists_popularity_mean",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.4553752535496957,
+                    "precision": 0.40088213674096995,
+                    "recall": 0.3731902086358911,
+                    "f1Score": 0.3927370832980142
+                }
+            },
+            "cif number esitmators:75": {
+                "n_esitmators": 75,
+                "targetVariable": "artists_popularity_mean",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.4543610547667343,
+                    "precision": 0.39058652463126586,
+                    "recall": 0.3721647579021707,
+                    "f1Score": 0.3897494693340662
+                }
+            }
+        },
+        "genre ": {
+            "cif number esitmators:25": {
+                "n_esitmators": 25,
+                "targetVariable": "genre",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.19827586206896552,
+                    "precision": 0.1833881221434082,
+                    "recall": 0.19717712503561094,
+                    "f1Score": 0.18771203612543283
+                }
+            },
+            "cif number esitmators:50": {
+                "n_esitmators": 50,
+                "targetVariable": "genre",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.23275862068965517,
+                    "precision": 0.2140213399675569,
+                    "recall": 0.2310488856901524,
+                    "f1Score": 0.2178877151662058
+                }
+            },
+            "cif number esitmators:75": {
+                "n_esitmators": 75,
+                "targetVariable": "genre",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.2363083164300203,
+                    "precision": 0.21601817712723664,
+                    "recall": 0.23458585108881996,
+                    "f1Score": 0.2195114421564113
+                }
+            }
+        },
+        "liveness ": {
+            "cif number esitmators:25": {
+                "n_esitmators": 25,
+                "targetVariable": "liveness",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.6435091277890467,
+                    "precision": 0.5093602901346681,
+                    "recall": 0.1706524360936573,
+                    "f1Score": 0.5189865401386713
+                }
+            },
+            "cif number esitmators:50": {
+                "n_esitmators": 50,
+                "targetVariable": "liveness",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.6531440162271805,
+                    "precision": 0.5897185209894602,
+                    "recall": 0.17122847907731784,
+                    "f1Score": 0.5221390081233734
+                }
+            },
+            "cif number esitmators:75": {
+                "n_esitmators": 75,
+                "targetVariable": "liveness",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.6531440162271805,
+                    "precision": 0.5966655627768348,
+                    "recall": 0.17095880402173047,
+                    "f1Score": 0.5212699192862129
+                }
+            }
+        },
+        "popularity ": {
+            "cif number esitmators:25": {
+                "n_esitmators": 25,
+                "targetVariable": "popularity",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.3661257606490872,
+                    "precision": 0.2962620846299967,
+                    "recall": 0.17528930370876653,
+                    "f1Score": 0.30464405824152735
+                }
+            },
+            "cif number esitmators:50": {
+                "n_esitmators": 50,
+                "targetVariable": "popularity",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.3879310344827586,
+                    "precision": 0.30183173863408236,
+                    "recall": 0.18302770721011694,
+                    "f1Score": 0.30971786591667466
+                }
+            },
+            "cif number esitmators:75": {
+                "n_esitmators": 75,
+                "targetVariable": "popularity",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.38184584178498987,
+                    "precision": 0.30205750847114454,
+                    "recall": 0.17704305422038424,
+                    "f1Score": 0.30046812016685326
+                }
+            }
+        },
+        "speechiness ": {
+            "cif number esitmators:25": {
+                "n_esitmators": 25,
+                "targetVariable": "speechiness",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.9391480730223124,
+                    "precision": 0.8819991030615226,
+                    "recall": 0.16666666666666666,
+                    "f1Score": 0.9096768991827001
+                }
+            },
+            "cif number esitmators:50": {
+                "n_esitmators": 50,
+                "targetVariable": "speechiness",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.9391480730223124,
+                    "precision": 0.8819991030615226,
+                    "recall": 0.16666666666666666,
+                    "f1Score": 0.9096768991827001
+                }
+            },
+            "cif number esitmators:75": {
+                "n_esitmators": 75,
+                "targetVariable": "speechiness",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.9391480730223124,
+                    "precision": 0.8819991030615226,
+                    "recall": 0.16666666666666666,
+                    "f1Score": 0.9096768991827001
+                }
+            }
+        },
+        "tempo ": {
+            "cif number esitmators:25": {
+                "n_esitmators": 25,
+                "targetVariable": "tempo",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.5431034482758621,
+                    "precision": 0.5302714659503267,
+                    "recall": 0.2837187569339043,
+                    "f1Score": 0.49257675527724487
+                }
+            },
+            "cif number esitmators:50": {
+                "n_esitmators": 50,
+                "targetVariable": "tempo",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.5567951318458418,
+                    "precision": 0.5627529398042146,
+                    "recall": 0.2888378564789148,
+                    "f1Score": 0.49717871200478725
+                }
+            },
+            "cif number esitmators:75": {
+                "n_esitmators": 75,
+                "targetVariable": "tempo",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.5547667342799188,
+                    "precision": 0.5664069360931081,
+                    "recall": 0.2839618855800778,
+                    "f1Score": 0.4900353416276834
+                }
+            }
+        },
+        "time_signature ": {
+            "cif number esitmators:25": {
+                "n_esitmators": 25,
+                "targetVariable": "time_signature",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.859026369168357,
+                    "precision": 0.7910987806916361,
+                    "recall": 0.20255843009594116,
+                    "f1Score": 0.7967344033083439
+                }
+            },
+            "cif number esitmators:50": {
+                "n_esitmators": 50,
+                "targetVariable": "time_signature",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.8600405679513184,
+                    "precision": 0.8173365119807384,
+                    "recall": 0.2027945576047959,
+                    "f1Score": 0.7972673526745111
+                }
+            },
+            "cif number esitmators:75": {
+                "n_esitmators": 75,
+                "targetVariable": "time_signature",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.8605476673427992,
+                    "precision": 0.8435130939295387,
+                    "recall": 0.2029126213592233,
+                    "f1Score": 0.7975338227286557
+                }
+            }
+        }
+    }
+}

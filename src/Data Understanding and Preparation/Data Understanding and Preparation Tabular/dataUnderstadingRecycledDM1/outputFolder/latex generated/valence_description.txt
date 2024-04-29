@@ -1,0 +1,18 @@
+\item \textbf{valence}
+\textit{Description of the attribute's central and dispersion tendencies: }
+Count: 89541
+Mean: 0.469401
+Mode: 0.961
+Median: 0.457
+
+Min: 0
+25\%: 0.249
+50\%: 0.457
+75\%: 0.682
+Max: 0.995
+Range: 0.995
+Variance: 0.069143
+Standard Deviation: 0.262951
+
+\textit{Histogram}
+\includegraphics[width=0.9	extwidth]{template/histograms/valence_hist.png}~\[1cm]

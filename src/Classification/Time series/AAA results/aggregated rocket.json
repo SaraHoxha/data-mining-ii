@@ -1,0 +1,390 @@
+{
+    "PAA": {
+        "acousticness ": {
+            "rocket transform:minirocket": {
+                "rocket_transform": "minirocket",
+                "targetVariable": "acousticness",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.6399594320486816,
+                    "precision": 0.566188225064959,
+                    "recall": 0.35678468259555524,
+                    "f1Score": 0.5863793604137387
+                }
+            },
+            "rocket transform:multirocket": {
+                "rocket_transform": "multirocket",
+                "targetVariable": "acousticness",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.6222109533468559,
+                    "precision": 0.5747542897999737,
+                    "recall": 0.36005859531903167,
+                    "f1Score": 0.594047932970777
+                }
+            }
+        },
+        "artists_popularity_mean ": {
+            "rocket transform:minirocket": {
+                "rocket_transform": "minirocket",
+                "targetVariable": "artists_popularity_mean",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.4482758620689655,
+                    "precision": 0.4361268034686241,
+                    "recall": 0.21732737029869212,
+                    "f1Score": 0.4090987157170691
+                }
+            },
+            "rocket transform:multirocket": {
+                "rocket_transform": "multirocket",
+                "targetVariable": "artists_popularity_mean",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.4244421906693712,
+                    "precision": 0.3991092538808051,
+                    "recall": 0.38497864097284173,
+                    "f1Score": 0.40304696713525356
+                }
+            }
+        },
+        "genre ": {
+            "rocket transform:minirocket": {
+                "rocket_transform": "minirocket",
+                "targetVariable": "genre",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.4143002028397566,
+                    "precision": 0.3994292349569131,
+                    "recall": 0.4107857646229739,
+                    "f1Score": 0.3983375856079697
+                }
+            },
+            "rocket transform:multirocket": {
+                "rocket_transform": "multirocket",
+                "targetVariable": "genre",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.38184584178498987,
+                    "precision": 0.3826713925995775,
+                    "recall": 0.3791743736224191,
+                    "f1Score": 0.3788006652876788
+                }
+            }
+        },
+        "liveness ": {
+            "rocket transform:minirocket": {
+                "rocket_transform": "minirocket",
+                "targetVariable": "liveness",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.6308316430020284,
+                    "precision": 0.5258482252843211,
+                    "recall": 0.1918225754809569,
+                    "f1Score": 0.5533026816429972
+                }
+            },
+            "rocket transform:multirocket": {
+                "rocket_transform": "multirocket",
+                "targetVariable": "liveness",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.6115618661257607,
+                    "precision": 0.5478630347055287,
+                    "recall": 0.21821266552367394,
+                    "f1Score": 0.5693400900338788
+                }
+            }
+        },
+        "popularity ": {
+            "rocket transform:minirocket": {
+                "rocket_transform": "minirocket",
+                "targetVariable": "popularity",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.4279918864097363,
+                    "precision": 0.40033281625227735,
+                    "recall": 0.23266331086378153,
+                    "f1Score": 0.3922927725695617
+                }
+            },
+            "rocket transform:multirocket": {
+                "rocket_transform": "multirocket",
+                "targetVariable": "popularity",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.3859026369168357,
+                    "precision": 0.35875854288014014,
+                    "recall": 0.217947961678167,
+                    "f1Score": 0.3660841072220264
+                }
+            }
+        },
+        "speechiness ": {
+            "rocket transform:minirocket": {
+                "rocket_transform": "minirocket",
+                "targetVariable": "speechiness",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.9391480730223124,
+                    "precision": 0.9019201637819839,
+                    "recall": 0.20859980975277634,
+                    "f1Score": 0.9141642016555936
+                }
+            },
+            "rocket transform:multirocket": {
+                "rocket_transform": "multirocket",
+                "targetVariable": "speechiness",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.9421906693711968,
+                    "precision": 0.91746997370501,
+                    "recall": 0.2566852841817904,
+                    "f1Score": 0.9213244453202739
+                }
+            }
+        },
+        "tempo ": {
+            "rocket transform:minirocket": {
+                "rocket_transform": "minirocket",
+                "targetVariable": "tempo",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.6749492900608519,
+                    "precision": 0.6633435416592407,
+                    "recall": 0.5236208629175323,
+                    "f1Score": 0.6575352019450168
+                }
+            },
+            "rocket transform:multirocket": {
+                "rocket_transform": "multirocket",
+                "targetVariable": "tempo",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.6551724137931034,
+                    "precision": 0.645803016455302,
+                    "recall": 0.5286193623363139,
+                    "f1Score": 0.644481943969995
+                }
+            }
+        },
+        "time_signature ": {
+            "rocket transform:minirocket": {
+                "rocket_transform": "minirocket",
+                "targetVariable": "time_signature",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.8585192697768763,
+                    "precision": 0.7808259479254022,
+                    "recall": 0.29830372628254354,
+                    "f1Score": 0.8053497298378159
+                }
+            },
+            "rocket transform:multirocket": {
+                "rocket_transform": "multirocket",
+                "targetVariable": "time_signature",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.8549695740365112,
+                    "precision": 0.7970243987250073,
+                    "recall": 0.36118594556370376,
+                    "f1Score": 0.8193693916643281
+                }
+            }
+        }
+    },
+    "SAX": {
+        "acousticness ": {
+            "rocket transform:minirocket": {
+                "rocket_transform": "minirocket",
+                "targetVariable": "acousticness",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.49797160243407707,
+                    "precision": 0.45480907774661744,
+                    "recall": 0.28993955727651183,
+                    "f1Score": 0.4687819465182573
+                }
+            },
+            "rocket transform:multirocket": {
+                "rocket_transform": "multirocket",
+                "targetVariable": "acousticness",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.5126774847870182,
+                    "precision": 0.478145081689572,
+                    "recall": 0.30120764758043167,
+                    "f1Score": 0.4923679932588462
+                }
+            }
+        },
+        "artists_popularity_mean ": {
+            "rocket transform:minirocket": {
+                "rocket_transform": "minirocket",
+                "targetVariable": "artists_popularity_mean",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.38843813387423937,
+                    "precision": 0.3553979373507063,
+                    "recall": 0.18758825299814305,
+                    "f1Score": 0.37062466002955674
+                }
+            },
+            "rocket transform:multirocket": {
+                "rocket_transform": "multirocket",
+                "targetVariable": "artists_popularity_mean",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.4026369168356998,
+                    "precision": 0.38419384175562926,
+                    "recall": 0.37343772893163374,
+                    "f1Score": 0.38172620618848174
+                }
+            }
+        },
+        "genre ": {
+            "rocket transform:minirocket": {
+                "rocket_transform": "minirocket",
+                "targetVariable": "genre",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.2332657200811359,
+                    "precision": 0.21462398741896563,
+                    "recall": 0.23148482599373246,
+                    "f1Score": 0.21892258533069858
+                }
+            },
+            "rocket transform:multirocket": {
+                "rocket_transform": "multirocket",
+                "targetVariable": "genre",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.25862068965517243,
+                    "precision": 0.25718884338654363,
+                    "recall": 0.2569168328510238,
+                    "f1Score": 0.25602785983676357
+                }
+            }
+        },
+        "liveness ": {
+            "rocket transform:minirocket": {
+                "rocket_transform": "minirocket",
+                "targetVariable": "liveness",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.5973630831643002,
+                    "precision": 0.49840471410484644,
+                    "recall": 0.17770554719702356,
+                    "f1Score": 0.5321729708436663
+                }
+            },
+            "rocket transform:multirocket": {
+                "rocket_transform": "multirocket",
+                "targetVariable": "liveness",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.6039553752535497,
+                    "precision": 0.5364963928348588,
+                    "recall": 0.18106249457589993,
+                    "f1Score": 0.5371460936339584
+                }
+            }
+        },
+        "popularity ": {
+            "rocket transform:minirocket": {
+                "rocket_transform": "minirocket",
+                "targetVariable": "popularity",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.3711967545638945,
+                    "precision": 0.32620712456889084,
+                    "recall": 0.19047720109655375,
+                    "f1Score": 0.32867343456435644
+                }
+            },
+            "rocket transform:multirocket": {
+                "rocket_transform": "multirocket",
+                "targetVariable": "popularity",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.35141987829614607,
+                    "precision": 0.31365728632247997,
+                    "recall": 0.18969829384553924,
+                    "f1Score": 0.3244710850925622
+                }
+            }
+        },
+        "speechiness ": {
+            "rocket transform:minirocket": {
+                "rocket_transform": "minirocket",
+                "targetVariable": "speechiness",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.9386409736308317,
+                    "precision": 0.88197010815033,
+                    "recall": 0.1665766738660907,
+                    "f1Score": 0.9094235329135758
+                }
+            },
+            "rocket transform:multirocket": {
+                "rocket_transform": "multirocket",
+                "targetVariable": "speechiness",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.9386409736308317,
+                    "precision": 0.8967568130910794,
+                    "recall": 0.16844746537924027,
+                    "f1Score": 0.9103875982244922
+                }
+            }
+        },
+        "tempo ": {
+            "rocket transform:minirocket": {
+                "rocket_transform": "minirocket",
+                "targetVariable": "tempo",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.6293103448275862,
+                    "precision": 0.6200553239930813,
+                    "recall": 0.3897482744991233,
+                    "f1Score": 0.6128939670757029
+                }
+            },
+            "rocket transform:multirocket": {
+                "rocket_transform": "multirocket",
+                "targetVariable": "tempo",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.6379310344827587,
+                    "precision": 0.615405166431788,
+                    "recall": 0.3995933971745996,
+                    "f1Score": 0.6210351991826621
+                }
+            }
+        },
+        "time_signature ": {
+            "rocket transform:minirocket": {
+                "rocket_transform": "minirocket",
+                "targetVariable": "time_signature",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.8549695740365112,
+                    "precision": 0.7746200331984646,
+                    "recall": 0.20673078025240427,
+                    "f1Score": 0.8000021616111415
+                }
+            },
+            "rocket transform:multirocket": {
+                "rocket_transform": "multirocket",
+                "targetVariable": "time_signature",
+                "score": 0,
+                "metrics": {
+                    "accuracy": 0.8493914807302231,
+                    "precision": 0.772651757421704,
+                    "recall": 0.2105489391455852,
+                    "f1Score": 0.8014626311328157
+                }
+            }
+        }
+    }
+}

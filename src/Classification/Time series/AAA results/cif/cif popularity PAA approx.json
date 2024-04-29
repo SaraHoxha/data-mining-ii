@@ -1,0 +1,35 @@
+{
+    "cif number esitmators:25": {
+        "n_esitmators": 25,
+        "targetVariable": "popularity",
+        "score": 0,
+        "metrics": {
+            "accuracy": 0.42545638945233266,
+            "precision": 0.39928175961308293,
+            "recall": 0.21950289516566032,
+            "f1Score": 0.3752564224884357
+        }
+    },
+    "cif number esitmators:50": {
+        "n_esitmators": 50,
+        "targetVariable": "popularity",
+        "score": 0,
+        "metrics": {
+            "accuracy": 0.4482758620689655,
+            "precision": 0.4438523337908152,
+            "recall": 0.23005996761450306,
+            "f1Score": 0.39215938635182446
+        }
+    },
+    "cif number esitmators:75": {
+        "n_esitmators": 75,
+        "targetVariable": "popularity",
+        "score": 0,
+        "metrics": {
+            "accuracy": 0.45233265720081134,
+            "precision": 0.44821667915353136,
+            "recall": 0.2294385611047721,
+            "f1Score": 0.39161939095148496
+        }
+    }
+}

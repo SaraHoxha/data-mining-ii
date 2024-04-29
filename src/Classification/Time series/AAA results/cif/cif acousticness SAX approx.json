@@ -1,0 +1,13 @@
+{
+    "cif number esitmators:25": {
+        "n_esitmators": 25,
+        "targetVariable": "acousticness",
+        "score": 0,
+        "metrics": {
+            "accuracy": 0.5725152129817445,
+            "precision": 0.47190592909546414,
+            "recall": 0.2701301287154549,
+            "f1Score": 0.4722185253588453
+        }
+    }
+}

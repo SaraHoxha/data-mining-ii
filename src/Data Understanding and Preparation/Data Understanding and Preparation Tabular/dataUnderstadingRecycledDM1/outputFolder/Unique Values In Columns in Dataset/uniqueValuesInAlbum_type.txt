@@ -1,0 +1,4 @@
+Unique values in album_type:
+single
+album
+compilation

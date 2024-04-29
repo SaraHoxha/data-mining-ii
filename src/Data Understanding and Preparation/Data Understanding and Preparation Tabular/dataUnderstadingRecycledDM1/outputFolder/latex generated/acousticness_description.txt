@@ -1,0 +1,18 @@
+\item \textbf{acousticness}
+\textit{Description of the attribute's central and dispersion tendencies: }
+Count: 89541
+Mean: 0.328064
+Mode: 0.995
+Median: 0.187
+
+Min: 0
+25\%: 0.0171
+50\%: 0.187
+75\%: 0.625
+Max: 0.996
+Range: 0.996
+Variance: 0.114506
+Standard Deviation: 0.338387
+
+\textit{Histogram}
+\includegraphics[width=0.9	extwidth]{template/histograms/acousticness_hist.png}~\[1cm]

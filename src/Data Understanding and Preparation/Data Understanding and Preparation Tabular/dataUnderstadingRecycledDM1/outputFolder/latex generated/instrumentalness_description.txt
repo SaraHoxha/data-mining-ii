@@ -1,0 +1,18 @@
+\item \textbf{instrumentalness}
+\textit{Description of the attribute's central and dispersion tendencies: }
+Count: 89541
+Mean: 0.173661
+Mode: 0.0
+Median: 0.000058
+
+Min: 0
+25\%: 0
+50\%: 0.000058
+75\%: 0.0983
+Max: 1
+Range: 1
+Variance: 0.104991
+Standard Deviation: 0.324023
+
+\textit{Histogram}
+\includegraphics[width=0.9	extwidth]{template/histograms/instrumentalness_hist.png}~\[1cm]
