@@ -1,0 +1,578 @@
+{
+    "k:79, distance:euclidean, approximation:PAA": {
+        "k": 79,
+        "distance": "euclidean",
+        "targetVariable": "popularity",
+        "metrics": {
+            "accuracy": 0.3924949290060852,
+            "precision": 0.3299021669164452,
+            "recall": 0.17723646328578754,
+            "f1Score": 0.2502032723550369
+        },
+        "score": 0
+    },
+    "k:81, distance:euclidean, approximation:PAA": {
+        "k": 81,
+        "distance": "euclidean",
+        "targetVariable": "popularity",
+        "metrics": {
+            "accuracy": 0.3935091277890467,
+            "precision": 0.3384792148988495,
+            "recall": 0.17810350144232048,
+            "f1Score": 0.25129835710077897
+        },
+        "score": 0
+    },
+    "k:83, distance:euclidean, approximation:PAA": {
+        "k": 83,
+        "distance": "euclidean",
+        "targetVariable": "popularity",
+        "metrics": {
+            "accuracy": 0.3919878296146045,
+            "precision": 0.32496121541175454,
+            "recall": 0.1768628892496158,
+            "f1Score": 0.2478597386963951
+        },
+        "score": 0
+    },
+    "k:85, distance:euclidean, approximation:PAA": {
+        "k": 85,
+        "distance": "euclidean",
+        "targetVariable": "popularity",
+        "metrics": {
+            "accuracy": 0.39148073022312374,
+            "precision": 0.3288031470895568,
+            "recall": 0.17706679743267392,
+            "f1Score": 0.24820975889824415
+        },
+        "score": 0
+    },
+    "k:87, distance:euclidean, approximation:PAA": {
+        "k": 87,
+        "distance": "euclidean",
+        "targetVariable": "popularity",
+        "metrics": {
+            "accuracy": 0.3919878296146045,
+            "precision": 0.3302009995562225,
+            "recall": 0.17733868432772557,
+            "f1Score": 0.24920522220424463
+        },
+        "score": 0
+    },
+    "k:5, distance:euclidean, approximation:PAA": {
+        "k": 5,
+        "distance": "euclidean",
+        "targetVariable": "popularity",
+        "metrics": {
+            "accuracy": 0.36004056795131845,
+            "precision": 0.3144896204446932,
+            "recall": 0.17316708243284396,
+            "f1Score": 0.2999423397541376
+        },
+        "score": 0
+    },
+    "k:7, distance:euclidean, approximation:PAA": {
+        "k": 7,
+        "distance": "euclidean",
+        "targetVariable": "popularity",
+        "metrics": {
+            "accuracy": 0.3564908722109533,
+            "precision": 0.30780948008213316,
+            "recall": 0.16978605813408035,
+            "f1Score": 0.2929245909776311
+        },
+        "score": 0
+    },
+    "k:9, distance:euclidean, approximation:PAA": {
+        "k": 9,
+        "distance": "euclidean",
+        "targetVariable": "popularity",
+        "metrics": {
+            "accuracy": 0.3742393509127789,
+            "precision": 0.3323300026270127,
+            "recall": 0.17785661657283078,
+            "f1Score": 0.30498346112178587
+        },
+        "score": 0
+    },
+    "k:79, distance:dtw, approximation:PAA": {
+        "k": 79,
+        "distance": "dtw",
+        "targetVariable": "popularity",
+        "metrics": {
+            "accuracy": 0.4330628803245436,
+            "precision": 0.4261638817907986,
+            "recall": 0.20542196518503766,
+            "f1Score": 0.3492769078760749
+        },
+        "score": 0
+    },
+    "k:81, distance:dtw, approximation:PAA": {
+        "k": 81,
+        "distance": "dtw",
+        "targetVariable": "popularity",
+        "metrics": {
+            "accuracy": 0.4366125760649087,
+            "precision": 0.4328051953093683,
+            "recall": 0.20764843781682893,
+            "f1Score": 0.3534227332846891
+        },
+        "score": 0
+    },
+    "k:83, distance:dtw, approximation:PAA": {
+        "k": 83,
+        "distance": "dtw",
+        "targetVariable": "popularity",
+        "metrics": {
+            "accuracy": 0.4396551724137931,
+            "precision": 0.4295725180235339,
+            "recall": 0.20902554133433857,
+            "f1Score": 0.3558212308574887
+        },
+        "score": 0
+    },
+    "k:85, distance:dtw, approximation:PAA": {
+        "k": 85,
+        "distance": "dtw",
+        "targetVariable": "popularity",
+        "metrics": {
+            "accuracy": 0.43711967545638947,
+            "precision": 0.41765464198723157,
+            "recall": 0.20703442858213003,
+            "f1Score": 0.35237636056543525
+        },
+        "score": 0
+    },
+    "k:87, distance:dtw, approximation:PAA": {
+        "k": 87,
+        "distance": "dtw",
+        "targetVariable": "popularity",
+        "metrics": {
+            "accuracy": 0.4396551724137931,
+            "precision": 0.41986236731103344,
+            "recall": 0.2079180679792785,
+            "f1Score": 0.35420852166230243
+        },
+        "score": 0
+    },
+    "k:5, distance:dtw, approximation:PAA": {
+        "k": 5,
+        "distance": "dtw",
+        "targetVariable": "popularity",
+        "metrics": {
+            "accuracy": 0.38843813387423937,
+            "precision": 0.3370154633855761,
+            "recall": 0.1998166821259372,
+            "f1Score": 0.34850522615660895
+        },
+        "score": 0
+    },
+    "k:7, distance:dtw, approximation:PAA": {
+        "k": 7,
+        "distance": "dtw",
+        "targetVariable": "popularity",
+        "metrics": {
+            "accuracy": 0.3960446247464503,
+            "precision": 0.34931431982779537,
+            "recall": 0.2045482192588919,
+            "f1Score": 0.3538921994228568
+        },
+        "score": 0
+    },
+    "k:9, distance:dtw, approximation:PAA": {
+        "k": 9,
+        "distance": "dtw",
+        "targetVariable": "popularity",
+        "metrics": {
+            "accuracy": 0.39858012170385393,
+            "precision": 0.3556638646461336,
+            "recall": 0.20369845260323025,
+            "f1Score": 0.35081966386204055
+        },
+        "score": 0
+    },
+    "k:79, distance:ddtw, approximation:PAA": {
+        "k": 79,
+        "distance": "ddtw",
+        "targetVariable": "popularity",
+        "metrics": {
+            "accuracy": 0.4026369168356998,
+            "precision": 0.4632254031717024,
+            "recall": 0.19525474189555422,
+            "f1Score": 0.32638670073751413
+        },
+        "score": 0
+    },
+    "k:81, distance:ddtw, approximation:PAA": {
+        "k": 81,
+        "distance": "ddtw",
+        "targetVariable": "popularity",
+        "metrics": {
+            "accuracy": 0.3995943204868154,
+            "precision": 0.4594066428541657,
+            "recall": 0.19362342052524428,
+            "f1Score": 0.3228198219607962
+        },
+        "score": 0
+    },
+    "k:83, distance:ddtw, approximation:PAA": {
+        "k": 83,
+        "distance": "ddtw",
+        "targetVariable": "popularity",
+        "metrics": {
+            "accuracy": 0.40466531440162273,
+            "precision": 0.464583181226674,
+            "recall": 0.19613891519352064,
+            "f1Score": 0.32775518859413527
+        },
+        "score": 0
+    },
+    "k:85, distance:ddtw, approximation:PAA": {
+        "k": 85,
+        "distance": "ddtw",
+        "targetVariable": "popularity",
+        "metrics": {
+            "accuracy": 0.404158215010142,
+            "precision": 0.46511906606554754,
+            "recall": 0.1956128104456687,
+            "f1Score": 0.32581537719529585
+        },
+        "score": 0
+    },
+    "k:87, distance:ddtw, approximation:PAA": {
+        "k": 87,
+        "distance": "ddtw",
+        "targetVariable": "popularity",
+        "metrics": {
+            "accuracy": 0.4026369168356998,
+            "precision": 0.4638565299023385,
+            "recall": 0.19494968047219388,
+            "f1Score": 0.32480022293000754
+        },
+        "score": 0
+    },
+    "k:5, distance:ddtw, approximation:PAA": {
+        "k": 5,
+        "distance": "ddtw",
+        "targetVariable": "popularity",
+        "metrics": {
+            "accuracy": 0.3737322515212982,
+            "precision": 0.3314484806096491,
+            "recall": 0.19660433633224447,
+            "f1Score": 0.3375500469134699
+        },
+        "score": 0
+    },
+    "k:7, distance:ddtw, approximation:PAA": {
+        "k": 7,
+        "distance": "ddtw",
+        "targetVariable": "popularity",
+        "metrics": {
+            "accuracy": 0.3869168356997972,
+            "precision": 0.3489276323937499,
+            "recall": 0.1986582872540165,
+            "f1Score": 0.3417689707834374
+        },
+        "score": 0
+    },
+    "k:9, distance:ddtw, approximation:PAA": {
+        "k": 9,
+        "distance": "ddtw",
+        "targetVariable": "popularity",
+        "metrics": {
+            "accuracy": 0.38640973630831643,
+            "precision": 0.3472863257045451,
+            "recall": 0.19675564084239525,
+            "f1Score": 0.33818565238071124
+        },
+        "score": 0
+    },
+    "k:89, distance:euclidean, approximation:PAA": {
+        "k": 89,
+        "distance": "euclidean",
+        "targetVariable": "popularity",
+        "metrics": {
+            "accuracy": 0.3924949290060852,
+            "precision": 0.3328666469540885,
+            "recall": 0.1779846791597669,
+            "f1Score": 0.2501778649389068
+        },
+        "score": 0
+    },
+    "k:91, distance:euclidean, approximation:PAA": {
+        "k": 91,
+        "distance": "euclidean",
+        "targetVariable": "popularity",
+        "metrics": {
+            "accuracy": 0.3924949290060852,
+            "precision": 0.3263799882108905,
+            "recall": 0.17713477614466744,
+            "f1Score": 0.2488545382137123
+        },
+        "score": 0
+    },
+    "k:93, distance:euclidean, approximation:PAA": {
+        "k": 93,
+        "distance": "euclidean",
+        "targetVariable": "popularity",
+        "metrics": {
+            "accuracy": 0.39401622718052737,
+            "precision": 0.33803513168599203,
+            "recall": 0.17859696556268165,
+            "f1Score": 0.250157247243246
+        },
+        "score": 0
+    },
+    "k:95, distance:euclidean, approximation:PAA": {
+        "k": 95,
+        "distance": "euclidean",
+        "targetVariable": "popularity",
+        "metrics": {
+            "accuracy": 0.39300202839756593,
+            "precision": 0.3280771882682796,
+            "recall": 0.1777299274061487,
+            "f1Score": 0.24912985208759544
+        },
+        "score": 0
+    },
+    "k:97, distance:euclidean, approximation:PAA": {
+        "k": 97,
+        "distance": "euclidean",
+        "targetVariable": "popularity",
+        "metrics": {
+            "accuracy": 0.39401622718052737,
+            "precision": 0.33811423806592505,
+            "recall": 0.17864780913324171,
+            "f1Score": 0.2509666916229692
+        },
+        "score": 0
+    },
+    "k:17, distance:euclidean, approximation:PAA": {
+        "k": 17,
+        "distance": "euclidean",
+        "targetVariable": "popularity",
+        "metrics": {
+            "accuracy": 0.39046653144016225,
+            "precision": 0.3383815049214902,
+            "recall": 0.183187296644586,
+            "f1Score": 0.30130975682991223
+        },
+        "score": 0
+    },
+    "k:20, distance:euclidean, approximation:PAA": {
+        "k": 20,
+        "distance": "euclidean",
+        "targetVariable": "popularity",
+        "metrics": {
+            "accuracy": 0.3894523326572008,
+            "precision": 0.3338305427391606,
+            "recall": 0.18235666437419162,
+            "f1Score": 0.2958794956165814
+        },
+        "score": 0
+    },
+    "k:23, distance:euclidean, approximation:PAA": {
+        "k": 23,
+        "distance": "euclidean",
+        "targetVariable": "popularity",
+        "metrics": {
+            "accuracy": 0.38894523326572006,
+            "precision": 0.3404319414121196,
+            "recall": 0.18135476454822985,
+            "f1Score": 0.2922236406565935
+        },
+        "score": 0
+    },
+    "k:89, distance:dtw, approximation:PAA": {
+        "k": 89,
+        "distance": "dtw",
+        "targetVariable": "popularity",
+        "metrics": {
+            "accuracy": 0.43762677484787016,
+            "precision": 0.44028911557197753,
+            "recall": 0.206932207540192,
+            "f1Score": 0.35213293020104136
+        },
+        "score": 0
+    },
+    "k:91, distance:dtw, approximation:PAA": {
+        "k": 91,
+        "distance": "dtw",
+        "targetVariable": "popularity",
+        "metrics": {
+            "accuracy": 0.4396551724137931,
+            "precision": 0.4330357135487426,
+            "recall": 0.20750054169968327,
+            "f1Score": 0.3532213299694164
+        },
+        "score": 0
+    },
+    "k:93, distance:dtw, approximation:PAA": {
+        "k": 93,
+        "distance": "dtw",
+        "targetVariable": "popularity",
+        "metrics": {
+            "accuracy": 0.43864097363083165,
+            "precision": 0.39016361722507664,
+            "recall": 0.20584929455451992,
+            "f1Score": 0.35068838328914154
+        },
+        "score": 0
+    },
+    "k:95, distance:dtw, approximation:PAA": {
+        "k": 95,
+        "distance": "dtw",
+        "targetVariable": "popularity",
+        "metrics": {
+            "accuracy": 0.4381338742393509,
+            "precision": 0.40089810335796666,
+            "recall": 0.20614746465074366,
+            "f1Score": 0.35155590495599026
+        },
+        "score": 0
+    },
+    "k:97, distance:dtw, approximation:PAA": {
+        "k": 97,
+        "distance": "dtw",
+        "targetVariable": "popularity",
+        "metrics": {
+            "accuracy": 0.43762677484787016,
+            "precision": 0.4004440060941391,
+            "recall": 0.20577389061457188,
+            "f1Score": 0.35061233994545754
+        },
+        "score": 0
+    },
+    "k:17, distance:dtw, approximation:PAA": {
+        "k": 17,
+        "distance": "dtw",
+        "targetVariable": "popularity",
+        "metrics": {
+            "accuracy": 0.4198782961460446,
+            "precision": 0.36305261446182047,
+            "recall": 0.20760257359351306,
+            "f1Score": 0.35995455612531974
+        },
+        "score": 0
+    },
+    "k:20, distance:dtw, approximation:PAA": {
+        "k": 20,
+        "distance": "dtw",
+        "targetVariable": "popularity",
+        "metrics": {
+            "accuracy": 0.42190669371196754,
+            "precision": 0.3775100964079516,
+            "recall": 0.2085008770937545,
+            "f1Score": 0.35956105976552033
+        },
+        "score": 0
+    },
+    "k:23, distance:dtw, approximation:PAA": {
+        "k": 23,
+        "distance": "dtw",
+        "targetVariable": "popularity",
+        "metrics": {
+            "accuracy": 0.4259634888438134,
+            "precision": 0.3797406154123227,
+            "recall": 0.20968838898329709,
+            "f1Score": 0.3620680168825617
+        },
+        "score": 0
+    },
+    "k:89, distance:ddtw, approximation:PAA": {
+        "k": 89,
+        "distance": "ddtw",
+        "targetVariable": "popularity",
+        "metrics": {
+            "accuracy": 0.40212981744421905,
+            "precision": 0.4636552770508007,
+            "recall": 0.19493201142994254,
+            "f1Score": 0.3255124857765246
+        },
+        "score": 0
+    },
+    "k:91, distance:ddtw, approximation:PAA": {
+        "k": 91,
+        "distance": "ddtw",
+        "targetVariable": "popularity",
+        "metrics": {
+            "accuracy": 0.39705882352941174,
+            "precision": 0.45860469130106013,
+            "recall": 0.19246736033222622,
+            "f1Score": 0.3208421455054326
+        },
+        "score": 0
+    },
+    "k:93, distance:ddtw, approximation:PAA": {
+        "k": 93,
+        "distance": "ddtw",
+        "targetVariable": "popularity",
+        "metrics": {
+            "accuracy": 0.40162271805273836,
+            "precision": 0.4649229807509264,
+            "recall": 0.19471096810545088,
+            "f1Score": 0.32517537521607204
+        },
+        "score": 0
+    },
+    "k:95, distance:ddtw, approximation:PAA": {
+        "k": 95,
+        "distance": "ddtw",
+        "targetVariable": "popularity",
+        "metrics": {
+            "accuracy": 0.4011156186612576,
+            "precision": 0.46261652375786533,
+            "recall": 0.19433739406927916,
+            "f1Score": 0.32408103693293283
+        },
+        "score": 0
+    },
+    "k:97, distance:ddtw, approximation:PAA": {
+        "k": 97,
+        "distance": "ddtw",
+        "targetVariable": "popularity",
+        "metrics": {
+            "accuracy": 0.3990872210953347,
+            "precision": 0.46108204348286463,
+            "recall": 0.19335153363019264,
+            "f1Score": 0.3221762006104229
+        },
+        "score": 0
+    },
+    "k:17, distance:ddtw, approximation:PAA": {
+        "k": 17,
+        "distance": "ddtw",
+        "targetVariable": "popularity",
+        "metrics": {
+            "accuracy": 0.4026369168356998,
+            "precision": 0.37786261999084675,
+            "recall": 0.20082621155806915,
+            "f1Score": 0.3421186117073984
+        },
+        "score": 0
+    },
+    "k:20, distance:ddtw, approximation:PAA": {
+        "k": 20,
+        "distance": "ddtw",
+        "targetVariable": "popularity",
+        "metrics": {
+            "accuracy": 0.3990872210953347,
+            "precision": 0.37584213433678354,
+            "recall": 0.19889443540601096,
+            "f1Score": 0.3379508530336365
+        },
+        "score": 0
+    },
+    "k:23, distance:ddtw, approximation:PAA": {
+        "k": 23,
+        "distance": "ddtw",
+        "targetVariable": "popularity",
+        "metrics": {
+            "accuracy": 0.39807302231237324,
+            "precision": 0.3741717677849722,
+            "recall": 0.19645292621087054,
+            "f1Score": 0.33625630122495126
+        },
+        "score": 0
+    }
+}

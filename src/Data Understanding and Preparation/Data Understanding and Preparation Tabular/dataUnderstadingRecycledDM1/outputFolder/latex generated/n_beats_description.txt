@@ -1,0 +1,18 @@
+\item \textbf{n_beats}
+\textit{Description of the attribute's central and dispersion tendencies: }
+Count: 89541
+Mean: 458.273875
+Mode: 352.0
+Median: 419
+
+Min: 0
+25\%: 312
+50\%: 419
+75\%: 557
+Max: 7348
+Range: 7348
+Variance: 53768.697462
+Standard Deviation: 231.880783
+
+\textit{Histogram}
+\includegraphics[width=0.9	extwidth]{template/histograms/n_beats_hist.png}~\[1cm]

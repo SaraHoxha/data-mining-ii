@@ -1,0 +1,18 @@
+\item \textbf{key_confidence}
+\textit{Description of the attribute's central and dispersion tendencies: }
+Count: 89541
+Mean: 0.489411
+Mode: 0.0
+Median: 0.507
+
+Min: -1
+25\%: 0.322
+50\%: 0.507
+75\%: 0.666
+Max: 1.454
+Range: 2.454
+Variance: 0.061678
+Standard Deviation: 0.24835
+
+\textit{Histogram}
+\includegraphics[width=0.9	extwidth]{template/histograms/key_confidence_hist.png}~\[1cm]

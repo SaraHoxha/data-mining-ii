@@ -1,0 +1,18 @@
+\item \textbf{liveness}
+\textit{Description of the attribute's central and dispersion tendencies: }
+Count: 89541
+Mean: 0.2171
+Mode: 0.111
+Median: 0.132
+
+Min: 0
+25\%: 0.0982
+50\%: 0.132
+75\%: 0.279
+Max: 1
+Range: 1
+Variance: 0.038026
+Standard Deviation: 0.195002
+
+\textit{Histogram}
+\includegraphics[width=0.9	extwidth]{template/histograms/liveness_hist.png}~\[1cm]

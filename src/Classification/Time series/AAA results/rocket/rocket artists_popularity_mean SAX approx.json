@@ -1,0 +1,24 @@
+{
+    "rocket transform:minirocket": {
+        "rocket_transform": "minirocket",
+        "targetVariable": "artists_popularity_mean",
+        "score": 0,
+        "metrics": {
+            "accuracy": 0.38843813387423937,
+            "precision": 0.3553979373507063,
+            "recall": 0.18758825299814305,
+            "f1Score": 0.37062466002955674
+        }
+    },
+    "rocket transform:multirocket": {
+        "rocket_transform": "multirocket",
+        "targetVariable": "artists_popularity_mean",
+        "score": 0,
+        "metrics": {
+            "accuracy": 0.4026369168356998,
+            "precision": 0.38419384175562926,
+            "recall": 0.37343772893163374,
+            "f1Score": 0.38172620618848174
+        }
+    }
+}

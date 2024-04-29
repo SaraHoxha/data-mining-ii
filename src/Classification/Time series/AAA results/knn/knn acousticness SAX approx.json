@@ -1,0 +1,578 @@
+{
+    "k:79, distance:euclidean, approximation:SAX": {
+        "k": 79,
+        "distance": "euclidean",
+        "targetVariable": "acousticness",
+        "metrics": {
+            "accuracy": 0.3869168356997972,
+            "precision": 0.3186070266796751,
+            "recall": 0.1989647514824541,
+            "f1Score": 0.331415171942597
+        },
+        "score": 0
+    },
+    "k:81, distance:euclidean, approximation:SAX": {
+        "k": 81,
+        "distance": "euclidean",
+        "targetVariable": "acousticness",
+        "metrics": {
+            "accuracy": 0.39300202839756593,
+            "precision": 0.32189585817456245,
+            "recall": 0.20078354637756682,
+            "f1Score": 0.3368326775616512
+        },
+        "score": 0
+    },
+    "k:83, distance:euclidean, approximation:SAX": {
+        "k": 83,
+        "distance": "euclidean",
+        "targetVariable": "acousticness",
+        "metrics": {
+            "accuracy": 0.3935091277890467,
+            "precision": 0.322370690048264,
+            "recall": 0.20176532096280328,
+            "f1Score": 0.3368477606800392
+        },
+        "score": 0
+    },
+    "k:85, distance:euclidean, approximation:SAX": {
+        "k": 85,
+        "distance": "euclidean",
+        "targetVariable": "acousticness",
+        "metrics": {
+            "accuracy": 0.39046653144016225,
+            "precision": 0.3188950978465169,
+            "recall": 0.19985967350247444,
+            "f1Score": 0.33410694820581727
+        },
+        "score": 0
+    },
+    "k:87, distance:euclidean, approximation:SAX": {
+        "k": 87,
+        "distance": "euclidean",
+        "targetVariable": "acousticness",
+        "metrics": {
+            "accuracy": 0.39655172413793105,
+            "precision": 0.32040849795751875,
+            "recall": 0.20147921839503272,
+            "f1Score": 0.3389438711974381
+        },
+        "score": 0
+    },
+    "k:5, distance:euclidean, approximation:SAX": {
+        "k": 5,
+        "distance": "euclidean",
+        "targetVariable": "acousticness",
+        "metrics": {
+            "accuracy": 0.30425963488843816,
+            "precision": 0.378682870869874,
+            "recall": 0.1870014648755743,
+            "f1Score": 0.27460996542849386
+        },
+        "score": 0
+    },
+    "k:7, distance:euclidean, approximation:SAX": {
+        "k": 7,
+        "distance": "euclidean",
+        "targetVariable": "acousticness",
+        "metrics": {
+            "accuracy": 0.3078093306288032,
+            "precision": 0.3766975944266719,
+            "recall": 0.18439987979360464,
+            "f1Score": 0.27831106797941585
+        },
+        "score": 0
+    },
+    "k:9, distance:euclidean, approximation:SAX": {
+        "k": 9,
+        "distance": "euclidean",
+        "targetVariable": "acousticness",
+        "metrics": {
+            "accuracy": 0.3169371196754564,
+            "precision": 0.36673586760036686,
+            "recall": 0.18615281703828823,
+            "f1Score": 0.2813394409942066
+        },
+        "score": 0
+    },
+    "k:79, distance:dtw, approximation:SAX": {
+        "k": 79,
+        "distance": "dtw",
+        "targetVariable": "acousticness",
+        "metrics": {
+            "accuracy": 0.550709939148073,
+            "precision": 0.3904326855375988,
+            "recall": 0.2703846907753389,
+            "f1Score": 0.4483509028200431
+        },
+        "score": 0
+    },
+    "k:81, distance:dtw, approximation:SAX": {
+        "k": 81,
+        "distance": "dtw",
+        "targetVariable": "acousticness",
+        "metrics": {
+            "accuracy": 0.5542596348884381,
+            "precision": 0.38052035278560614,
+            "recall": 0.2712976113841574,
+            "f1Score": 0.4504655182779776
+        },
+        "score": 0
+    },
+    "k:83, distance:dtw, approximation:SAX": {
+        "k": 83,
+        "distance": "dtw",
+        "targetVariable": "acousticness",
+        "metrics": {
+            "accuracy": 0.5542596348884381,
+            "precision": 0.3936789657650256,
+            "recall": 0.2718773628030227,
+            "f1Score": 0.45083687550835233
+        },
+        "score": 0
+    },
+    "k:85, distance:dtw, approximation:SAX": {
+        "k": 85,
+        "distance": "dtw",
+        "targetVariable": "acousticness",
+        "metrics": {
+            "accuracy": 0.5537525354969574,
+            "precision": 0.3794931882090302,
+            "recall": 0.27111283680913895,
+            "f1Score": 0.4495958729671615
+        },
+        "score": 0
+    },
+    "k:87, distance:dtw, approximation:SAX": {
+        "k": 87,
+        "distance": "dtw",
+        "targetVariable": "acousticness",
+        "metrics": {
+            "accuracy": 0.5537525354969574,
+            "precision": 0.3795801290804708,
+            "recall": 0.27131208681169344,
+            "f1Score": 0.4496668605788806
+        },
+        "score": 0
+    },
+    "k:5, distance:dtw, approximation:SAX": {
+        "k": 5,
+        "distance": "dtw",
+        "targetVariable": "acousticness",
+        "metrics": {
+            "accuracy": 0.46754563894523327,
+            "precision": 0.44560499356451017,
+            "recall": 0.27705066577965315,
+            "f1Score": 0.44684159367423937
+        },
+        "score": 0
+    },
+    "k:7, distance:dtw, approximation:SAX": {
+        "k": 7,
+        "distance": "dtw",
+        "targetVariable": "acousticness",
+        "metrics": {
+            "accuracy": 0.4761663286004057,
+            "precision": 0.43527395135656166,
+            "recall": 0.274144688129288,
+            "f1Score": 0.44472066780733505
+        },
+        "score": 0
+    },
+    "k:9, distance:dtw, approximation:SAX": {
+        "k": 9,
+        "distance": "dtw",
+        "targetVariable": "acousticness",
+        "metrics": {
+            "accuracy": 0.49239350912778906,
+            "precision": 0.438936040332907,
+            "recall": 0.27512215248743405,
+            "f1Score": 0.4491105110442453
+        },
+        "score": 0
+    },
+    "k:79, distance:ddtw, approximation:SAX": {
+        "k": 79,
+        "distance": "ddtw",
+        "targetVariable": "acousticness",
+        "metrics": {
+            "accuracy": 0.5476673427991886,
+            "precision": 0.3740696892060458,
+            "recall": 0.2688955419089172,
+            "f1Score": 0.4437367194219495
+        },
+        "score": 0
+    },
+    "k:81, distance:ddtw, approximation:SAX": {
+        "k": 81,
+        "distance": "ddtw",
+        "targetVariable": "acousticness",
+        "metrics": {
+            "accuracy": 0.5471602434077079,
+            "precision": 0.3736406500038649,
+            "recall": 0.2689100173364532,
+            "f1Score": 0.4432658414737685
+        },
+        "score": 0
+    },
+    "k:83, distance:ddtw, approximation:SAX": {
+        "k": 83,
+        "distance": "ddtw",
+        "targetVariable": "acousticness",
+        "metrics": {
+            "accuracy": 0.5466531440162272,
+            "precision": 0.37363464610745123,
+            "recall": 0.2691237427665437,
+            "f1Score": 0.44301136516733186
+        },
+        "score": 0
+    },
+    "k:85, distance:ddtw, approximation:SAX": {
+        "k": 85,
+        "distance": "ddtw",
+        "targetVariable": "acousticness",
+        "metrics": {
+            "accuracy": 0.5491886409736308,
+            "precision": 0.3751231403036107,
+            "recall": 0.2702468656441906,
+            "f1Score": 0.4449205289279057
+        },
+        "score": 0
+    },
+    "k:87, distance:ddtw, approximation:SAX": {
+        "k": 87,
+        "distance": "ddtw",
+        "targetVariable": "acousticness",
+        "metrics": {
+            "accuracy": 0.5502028397565923,
+            "precision": 0.37600782713702724,
+            "recall": 0.27101491479933654,
+            "f1Score": 0.44579934016174655
+        },
+        "score": 0
+    },
+    "k:5, distance:ddtw, approximation:SAX": {
+        "k": 5,
+        "distance": "ddtw",
+        "targetVariable": "acousticness",
+        "metrics": {
+            "accuracy": 0.4685598377281947,
+            "precision": 0.39659281563668797,
+            "recall": 0.24475200807682088,
+            "f1Score": 0.42213133149548615
+        },
+        "score": 0
+    },
+    "k:7, distance:ddtw, approximation:SAX": {
+        "k": 7,
+        "distance": "ddtw",
+        "targetVariable": "acousticness",
+        "metrics": {
+            "accuracy": 0.5015212981744422,
+            "precision": 0.4145183308123808,
+            "recall": 0.25611770644418036,
+            "f1Score": 0.4410617518397122
+        },
+        "score": 0
+    },
+    "k:9, distance:ddtw, approximation:SAX": {
+        "k": 9,
+        "distance": "ddtw",
+        "targetVariable": "acousticness",
+        "metrics": {
+            "accuracy": 0.5152129817444219,
+            "precision": 0.4092841719803933,
+            "recall": 0.25780398437359203,
+            "f1Score": 0.441331245472205
+        },
+        "score": 0
+    },
+    "k:89, distance:euclidean, approximation:SAX": {
+        "k": 89,
+        "distance": "euclidean",
+        "targetVariable": "acousticness",
+        "metrics": {
+            "accuracy": 0.39300202839756593,
+            "precision": 0.3181000945646579,
+            "recall": 0.19918954635713093,
+            "f1Score": 0.33638824936939843
+        },
+        "score": 0
+    },
+    "k:91, distance:euclidean, approximation:SAX": {
+        "k": 91,
+        "distance": "euclidean",
+        "targetVariable": "acousticness",
+        "metrics": {
+            "accuracy": 0.39553752535496955,
+            "precision": 0.31811817027080025,
+            "recall": 0.19971491922711437,
+            "f1Score": 0.3382222954687193
+        },
+        "score": 0
+    },
+    "k:93, distance:euclidean, approximation:SAX": {
+        "k": 93,
+        "distance": "euclidean",
+        "targetVariable": "acousticness",
+        "metrics": {
+            "accuracy": 0.3990872210953347,
+            "precision": 0.31738195408241365,
+            "recall": 0.20021134124202575,
+            "f1Score": 0.34057162309859057
+        },
+        "score": 0
+    },
+    "k:95, distance:euclidean, approximation:SAX": {
+        "k": 95,
+        "distance": "euclidean",
+        "targetVariable": "acousticness",
+        "metrics": {
+            "accuracy": 0.39401622718052737,
+            "precision": 0.3135999787135826,
+            "recall": 0.197965095486732,
+            "f1Score": 0.33619026931357243
+        },
+        "score": 0
+    },
+    "k:97, distance:euclidean, approximation:SAX": {
+        "k": 97,
+        "distance": "euclidean",
+        "targetVariable": "acousticness",
+        "metrics": {
+            "accuracy": 0.39807302231237324,
+            "precision": 0.31514924510408365,
+            "recall": 0.19924404208432533,
+            "f1Score": 0.3393825444123332
+        },
+        "score": 0
+    },
+    "k:17, distance:euclidean, approximation:SAX": {
+        "k": 17,
+        "distance": "euclidean",
+        "targetVariable": "acousticness",
+        "metrics": {
+            "accuracy": 0.332657200811359,
+            "precision": 0.4577738308644002,
+            "recall": 0.19020125594797407,
+            "f1Score": 0.2875219268737115
+        },
+        "score": 0
+    },
+    "k:20, distance:euclidean, approximation:SAX": {
+        "k": 20,
+        "distance": "euclidean",
+        "targetVariable": "acousticness",
+        "metrics": {
+            "accuracy": 0.34178498985801214,
+            "precision": 0.34778529178689294,
+            "recall": 0.193026068674803,
+            "f1Score": 0.2939736975567634
+        },
+        "score": 0
+    },
+    "k:23, distance:euclidean, approximation:SAX": {
+        "k": 23,
+        "distance": "euclidean",
+        "targetVariable": "acousticness",
+        "metrics": {
+            "accuracy": 0.34127789046653145,
+            "precision": 0.33755367277653325,
+            "recall": 0.189689291236509,
+            "f1Score": 0.2948726647995075
+        },
+        "score": 0
+    },
+    "k:89, distance:dtw, approximation:SAX": {
+        "k": 89,
+        "distance": "dtw",
+        "targetVariable": "acousticness",
+        "metrics": {
+            "accuracy": 0.5547667342799188,
+            "precision": 0.3800179953941982,
+            "recall": 0.2716816359617304,
+            "f1Score": 0.4502879314980576
+        },
+        "score": 0
+    },
+    "k:91, distance:dtw, approximation:SAX": {
+        "k": 91,
+        "distance": "dtw",
+        "targetVariable": "acousticness",
+        "metrics": {
+            "accuracy": 0.5537525354969574,
+            "precision": 0.3797945462444363,
+            "recall": 0.27131208681169344,
+            "f1Score": 0.4497636685579301
+        },
+        "score": 0
+    },
+    "k:93, distance:dtw, approximation:SAX": {
+        "k": 93,
+        "distance": "dtw",
+        "targetVariable": "acousticness",
+        "metrics": {
+            "accuracy": 0.552738336713996,
+            "precision": 0.37853083729793513,
+            "recall": 0.2705440376565475,
+            "f1Score": 0.4486089948359099
+        },
+        "score": 0
+    },
+    "k:95, distance:dtw, approximation:SAX": {
+        "k": 95,
+        "distance": "dtw",
+        "targetVariable": "acousticness",
+        "metrics": {
+            "accuracy": 0.5542596348884381,
+            "precision": 0.37958919448129763,
+            "recall": 0.2714968613867119,
+            "f1Score": 0.4498823296799112
+        },
+        "score": 0
+    },
+    "k:97, distance:dtw, approximation:SAX": {
+        "k": 97,
+        "distance": "dtw",
+        "targetVariable": "acousticness",
+        "metrics": {
+            "accuracy": 0.5542596348884381,
+            "precision": 0.3792132044288447,
+            "recall": 0.2714968613867119,
+            "f1Score": 0.4495672894804929
+        },
+        "score": 0
+    },
+    "k:17, distance:dtw, approximation:SAX": {
+        "k": 17,
+        "distance": "dtw",
+        "targetVariable": "acousticness",
+        "metrics": {
+            "accuracy": 0.5126774847870182,
+            "precision": 0.4237448160099771,
+            "recall": 0.26757931208979885,
+            "f1Score": 0.4458440491127564
+        },
+        "score": 0
+    },
+    "k:20, distance:dtw, approximation:SAX": {
+        "k": 20,
+        "distance": "dtw",
+        "targetVariable": "acousticness",
+        "metrics": {
+            "accuracy": 0.5167342799188641,
+            "precision": 0.41969865975980297,
+            "recall": 0.2671376212255285,
+            "f1Score": 0.442389458627594
+        },
+        "score": 0
+    },
+    "k:23, distance:dtw, approximation:SAX": {
+        "k": 23,
+        "distance": "dtw",
+        "targetVariable": "acousticness",
+        "metrics": {
+            "accuracy": 0.5268762677484787,
+            "precision": 0.42257817521388885,
+            "recall": 0.26920943183976365,
+            "f1Score": 0.4478689388568452
+        },
+        "score": 0
+    },
+    "k:89, distance:ddtw, approximation:SAX": {
+        "k": 89,
+        "distance": "ddtw",
+        "targetVariable": "acousticness",
+        "metrics": {
+            "accuracy": 0.5481744421906694,
+            "precision": 0.37431599733884646,
+            "recall": 0.26967806649159914,
+            "f1Score": 0.4440554752312629
+        },
+        "score": 0
+    },
+    "k:91, distance:ddtw, approximation:SAX": {
+        "k": 91,
+        "distance": "ddtw",
+        "targetVariable": "acousticness",
+        "metrics": {
+            "accuracy": 0.5481744421906694,
+            "precision": 0.3745226580486946,
+            "recall": 0.26967806649159914,
+            "f1Score": 0.4441457399745051
+        },
+        "score": 0
+    },
+    "k:93, distance:ddtw, approximation:SAX": {
+        "k": 93,
+        "distance": "ddtw",
+        "targetVariable": "acousticness",
+        "metrics": {
+            "accuracy": 0.5481744421906694,
+            "precision": 0.3748224001577167,
+            "recall": 0.27047506650181713,
+            "f1Score": 0.4441943430391621
+        },
+        "score": 0
+    },
+    "k:95, distance:ddtw, approximation:SAX": {
+        "k": 95,
+        "distance": "ddtw",
+        "targetVariable": "acousticness",
+        "metrics": {
+            "accuracy": 0.5466531440162272,
+            "precision": 0.37393323126081746,
+            "recall": 0.27011999277931614,
+            "f1Score": 0.4429817725649032
+        },
+        "score": 0
+    },
+    "k:97, distance:ddtw, approximation:SAX": {
+        "k": 97,
+        "distance": "ddtw",
+        "targetVariable": "acousticness",
+        "metrics": {
+            "accuracy": 0.5461460446247465,
+            "precision": 0.37355995092032146,
+            "recall": 0.26953671819918873,
+            "f1Score": 0.44259689143425374
+        },
+        "score": 0
+    },
+    "k:17, distance:ddtw, approximation:SAX": {
+        "k": 17,
+        "distance": "ddtw",
+        "targetVariable": "acousticness",
+        "metrics": {
+            "accuracy": 0.5400608519269777,
+            "precision": 0.49428641083095315,
+            "recall": 0.2665803738292442,
+            "f1Score": 0.4481225071523888
+        },
+        "score": 0
+    },
+    "k:20, distance:ddtw, approximation:SAX": {
+        "k": 20,
+        "distance": "ddtw",
+        "targetVariable": "acousticness",
+        "metrics": {
+            "accuracy": 0.5405679513184585,
+            "precision": 0.40933161623750686,
+            "recall": 0.26204014043533813,
+            "f1Score": 0.44255527339496165
+        },
+        "score": 0
+    },
+    "k:23, distance:ddtw, approximation:SAX": {
+        "k": 23,
+        "distance": "ddtw",
+        "targetVariable": "acousticness",
+        "metrics": {
+            "accuracy": 0.5425963488843814,
+            "precision": 0.3865512465022269,
+            "recall": 0.2638058003514662,
+            "f1Score": 0.44325169197526315
+        },
+        "score": 0
+    }
+}

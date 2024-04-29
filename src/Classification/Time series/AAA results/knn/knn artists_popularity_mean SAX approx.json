@@ -1,0 +1,578 @@
+{
+    "k:79, distance:euclidean, approximation:SAX": {
+        "k": 79,
+        "distance": "euclidean",
+        "targetVariable": "artists_popularity_mean",
+        "metrics": {
+            "accuracy": 0.41683569979716023,
+            "precision": 0.3112920297788933,
+            "recall": 0.18069019391600039,
+            "f1Score": 0.3511183405594364
+        },
+        "score": 0
+    },
+    "k:81, distance:euclidean, approximation:SAX": {
+        "k": 81,
+        "distance": "euclidean",
+        "targetVariable": "artists_popularity_mean",
+        "metrics": {
+            "accuracy": 0.4148073022312373,
+            "precision": 0.3092483184545854,
+            "recall": 0.17982293294121252,
+            "f1Score": 0.3494447243629879
+        },
+        "score": 0
+    },
+    "k:83, distance:euclidean, approximation:SAX": {
+        "k": 83,
+        "distance": "euclidean",
+        "targetVariable": "artists_popularity_mean",
+        "metrics": {
+            "accuracy": 0.4193711967545639,
+            "precision": 0.313265612402433,
+            "recall": 0.18216554850963454,
+            "f1Score": 0.3543550611001963
+        },
+        "score": 0
+    },
+    "k:85, distance:euclidean, approximation:SAX": {
+        "k": 85,
+        "distance": "euclidean",
+        "targetVariable": "artists_popularity_mean",
+        "metrics": {
+            "accuracy": 0.4183569979716024,
+            "precision": 0.3124964186046239,
+            "recall": 0.18175198357994057,
+            "f1Score": 0.35357279088444865
+        },
+        "score": 0
+    },
+    "k:87, distance:euclidean, approximation:SAX": {
+        "k": 87,
+        "distance": "euclidean",
+        "targetVariable": "artists_popularity_mean",
+        "metrics": {
+            "accuracy": 0.4107505070993915,
+            "precision": 0.30610775439348,
+            "recall": 0.17824893545323653,
+            "f1Score": 0.34658560261249227
+        },
+        "score": 0
+    },
+    "k:5, distance:euclidean, approximation:SAX": {
+        "k": 5,
+        "distance": "euclidean",
+        "targetVariable": "artists_popularity_mean",
+        "metrics": {
+            "accuracy": 0.3828600405679513,
+            "precision": 0.34166405904977304,
+            "recall": 0.1732588963392869,
+            "f1Score": 0.3402637628426542
+        },
+        "score": 0
+    },
+    "k:7, distance:euclidean, approximation:SAX": {
+        "k": 7,
+        "distance": "euclidean",
+        "targetVariable": "artists_popularity_mean",
+        "metrics": {
+            "accuracy": 0.39046653144016225,
+            "precision": 0.370152073752275,
+            "recall": 0.17768135054698686,
+            "f1Score": 0.3488106370862294
+        },
+        "score": 0
+    },
+    "k:9, distance:euclidean, approximation:SAX": {
+        "k": 9,
+        "distance": "euclidean",
+        "targetVariable": "artists_popularity_mean",
+        "metrics": {
+            "accuracy": 0.39807302231237324,
+            "precision": 0.35962503526018064,
+            "recall": 0.17848624569144533,
+            "f1Score": 0.35305358392737946
+        },
+        "score": 0
+    },
+    "k:79, distance:dtw, approximation:SAX": {
+        "k": 79,
+        "distance": "dtw",
+        "targetVariable": "artists_popularity_mean",
+        "metrics": {
+            "accuracy": 0.43509127789046653,
+            "precision": 0.3262204005610427,
+            "recall": 0.1917060319210857,
+            "f1Score": 0.3727641939942957
+        },
+        "score": 0
+    },
+    "k:81, distance:dtw, approximation:SAX": {
+        "k": 81,
+        "distance": "dtw",
+        "targetVariable": "artists_popularity_mean",
+        "metrics": {
+            "accuracy": 0.4355983772819473,
+            "precision": 0.5084628283408795,
+            "recall": 0.19221041558987464,
+            "f1Score": 0.3739047684016791
+        },
+        "score": 0
+    },
+    "k:83, distance:dtw, approximation:SAX": {
+        "k": 83,
+        "distance": "dtw",
+        "targetVariable": "artists_popularity_mean",
+        "metrics": {
+            "accuracy": 0.4279918864097363,
+            "precision": 0.5026589654939677,
+            "recall": 0.18874749857857054,
+            "f1Score": 0.3672817974898739
+        },
+        "score": 0
+    },
+    "k:85, distance:dtw, approximation:SAX": {
+        "k": 85,
+        "distance": "dtw",
+        "targetVariable": "artists_popularity_mean",
+        "metrics": {
+            "accuracy": 0.43103448275862066,
+            "precision": 0.32314376339864004,
+            "recall": 0.1898912477407101,
+            "f1Score": 0.3692317622918927
+        },
+        "score": 0
+    },
+    "k:87, distance:dtw, approximation:SAX": {
+        "k": 87,
+        "distance": "dtw",
+        "targetVariable": "artists_popularity_mean",
+        "metrics": {
+            "accuracy": 0.4325557809330629,
+            "precision": 0.32420745314991395,
+            "recall": 0.19047146401985113,
+            "f1Score": 0.37045428523720536
+        },
+        "score": 0
+    },
+    "k:5, distance:dtw, approximation:SAX": {
+        "k": 5,
+        "distance": "dtw",
+        "targetVariable": "artists_popularity_mean",
+        "metrics": {
+            "accuracy": 0.3919878296146045,
+            "precision": 0.3570429700201199,
+            "recall": 0.1841603859666279,
+            "f1Score": 0.36034026978496675
+        },
+        "score": 0
+    },
+    "k:7, distance:dtw, approximation:SAX": {
+        "k": 7,
+        "distance": "dtw",
+        "targetVariable": "artists_popularity_mean",
+        "metrics": {
+            "accuracy": 0.4066937119675456,
+            "precision": 0.3744903556264717,
+            "recall": 0.18972239950090608,
+            "f1Score": 0.37118385655045233
+        },
+        "score": 0
+    },
+    "k:9, distance:dtw, approximation:SAX": {
+        "k": 9,
+        "distance": "dtw",
+        "targetVariable": "artists_popularity_mean",
+        "metrics": {
+            "accuracy": 0.417342799188641,
+            "precision": 0.3783573611756037,
+            "recall": 0.19181488487296136,
+            "f1Score": 0.37893544617738356
+        },
+        "score": 0
+    },
+    "k:79, distance:ddtw, approximation:SAX": {
+        "k": 79,
+        "distance": "ddtw",
+        "targetVariable": "artists_popularity_mean",
+        "metrics": {
+            "accuracy": 0.41531440162271804,
+            "precision": 0.3077014054298211,
+            "recall": 0.17697975063566462,
+            "f1Score": 0.3365588419375141
+        },
+        "score": 0
+    },
+    "k:81, distance:ddtw, approximation:SAX": {
+        "k": 81,
+        "distance": "ddtw",
+        "targetVariable": "artists_popularity_mean",
+        "metrics": {
+            "accuracy": 0.4117647058823529,
+            "precision": 0.30360129994192553,
+            "recall": 0.17533161780473608,
+            "f1Score": 0.33288771668788536
+        },
+        "score": 0
+    },
+    "k:83, distance:ddtw, approximation:SAX": {
+        "k": 83,
+        "distance": "ddtw",
+        "targetVariable": "artists_popularity_mean",
+        "metrics": {
+            "accuracy": 0.41379310344827586,
+            "precision": 0.3049301200792792,
+            "recall": 0.17607848543332416,
+            "f1Score": 0.3338152708291916
+        },
+        "score": 0
+    },
+    "k:85, distance:ddtw, approximation:SAX": {
+        "k": 85,
+        "distance": "ddtw",
+        "targetVariable": "artists_popularity_mean",
+        "metrics": {
+            "accuracy": 0.4158215010141988,
+            "precision": 0.30679925907675626,
+            "recall": 0.176945746408112,
+            "f1Score": 0.3354709383708747
+        },
+        "score": 0
+    },
+    "k:87, distance:ddtw, approximation:SAX": {
+        "k": 87,
+        "distance": "ddtw",
+        "targetVariable": "artists_popularity_mean",
+        "metrics": {
+            "accuracy": 0.4127789046653144,
+            "precision": 0.3037147095078305,
+            "recall": 0.17550439604203047,
+            "f1Score": 0.33211300958267614
+        },
+        "score": 0
+    },
+    "k:5, distance:ddtw, approximation:SAX": {
+        "k": 5,
+        "distance": "ddtw",
+        "targetVariable": "artists_popularity_mean",
+        "metrics": {
+            "accuracy": 0.38995943204868155,
+            "precision": 0.3439526616811382,
+            "recall": 0.18111612568721622,
+            "f1Score": 0.3590327484563134
+        },
+        "score": 0
+    },
+    "k:7, distance:ddtw, approximation:SAX": {
+        "k": 7,
+        "distance": "ddtw",
+        "targetVariable": "artists_popularity_mean",
+        "metrics": {
+            "accuracy": 0.39807302231237324,
+            "precision": 0.3607183005853297,
+            "recall": 0.1845450384709677,
+            "f1Score": 0.3654672772804726
+        },
+        "score": 0
+    },
+    "k:9, distance:ddtw, approximation:SAX": {
+        "k": 9,
+        "distance": "ddtw",
+        "targetVariable": "artists_popularity_mean",
+        "metrics": {
+            "accuracy": 0.39553752535496955,
+            "precision": 0.3539301461053407,
+            "recall": 0.1814446011152813,
+            "f1Score": 0.3592224120915635
+        },
+        "score": 0
+    },
+    "k:89, distance:euclidean, approximation:SAX": {
+        "k": 89,
+        "distance": "euclidean",
+        "targetVariable": "artists_popularity_mean",
+        "metrics": {
+            "accuracy": 0.4143002028397566,
+            "precision": 0.3092492604195121,
+            "recall": 0.18009772386116474,
+            "f1Score": 0.35044018480134853
+        },
+        "score": 0
+    },
+    "k:91, distance:euclidean, approximation:SAX": {
+        "k": 91,
+        "distance": "euclidean",
+        "targetVariable": "artists_popularity_mean",
+        "metrics": {
+            "accuracy": 0.4132860040567951,
+            "precision": 0.30809740034679167,
+            "recall": 0.1796038967006709,
+            "f1Score": 0.34944890564395814
+        },
+        "score": 0
+    },
+    "k:93, distance:euclidean, approximation:SAX": {
+        "k": 93,
+        "distance": "euclidean",
+        "targetVariable": "artists_popularity_mean",
+        "metrics": {
+            "accuracy": 0.42190669371196754,
+            "precision": 0.31530660488239853,
+            "recall": 0.18380142756486842,
+            "f1Score": 0.35787891644046044
+        },
+        "score": 0
+    },
+    "k:95, distance:euclidean, approximation:SAX": {
+        "k": 95,
+        "distance": "euclidean",
+        "targetVariable": "artists_popularity_mean",
+        "metrics": {
+            "accuracy": 0.4117647058823529,
+            "precision": 0.30743540386390295,
+            "recall": 0.17946512269092915,
+            "f1Score": 0.3494807104133342
+        },
+        "score": 0
+    },
+    "k:97, distance:euclidean, approximation:SAX": {
+        "k": 97,
+        "distance": "euclidean",
+        "targetVariable": "artists_popularity_mean",
+        "metrics": {
+            "accuracy": 0.41886409736308317,
+            "precision": 0.31278740721858606,
+            "recall": 0.18256073277578655,
+            "f1Score": 0.3555068691609129
+        },
+        "score": 0
+    },
+    "k:17, distance:euclidean, approximation:SAX": {
+        "k": 17,
+        "distance": "euclidean",
+        "targetVariable": "artists_popularity_mean",
+        "metrics": {
+            "accuracy": 0.39046653144016225,
+            "precision": 0.32841431502239893,
+            "recall": 0.16973324059375516,
+            "f1Score": 0.33142571441154073
+        },
+        "score": 0
+    },
+    "k:20, distance:euclidean, approximation:SAX": {
+        "k": 20,
+        "distance": "euclidean",
+        "targetVariable": "artists_popularity_mean",
+        "metrics": {
+            "accuracy": 0.38843813387423937,
+            "precision": 0.3174866033184521,
+            "recall": 0.16839117055728312,
+            "f1Score": 0.32852174600558914
+        },
+        "score": 0
+    },
+    "k:23, distance:euclidean, approximation:SAX": {
+        "k": 23,
+        "distance": "euclidean",
+        "targetVariable": "artists_popularity_mean",
+        "metrics": {
+            "accuracy": 0.3919878296146045,
+            "precision": 0.3142078985168648,
+            "recall": 0.169243445403328,
+            "f1Score": 0.32889858161608826
+        },
+        "score": 0
+    },
+    "k:89, distance:dtw, approximation:SAX": {
+        "k": 89,
+        "distance": "dtw",
+        "targetVariable": "artists_popularity_mean",
+        "metrics": {
+            "accuracy": 0.43204868154158216,
+            "precision": 0.3237712150183045,
+            "recall": 0.19018441932420427,
+            "f1Score": 0.3699497854212712
+        },
+        "score": 0
+    },
+    "k:91, distance:dtw, approximation:SAX": {
+        "k": 91,
+        "distance": "dtw",
+        "targetVariable": "artists_popularity_mean",
+        "metrics": {
+            "accuracy": 0.4330628803245436,
+            "precision": 0.3246073593662354,
+            "recall": 0.19071837760009802,
+            "f1Score": 0.3708932798309426
+        },
+        "score": 0
+    },
+    "k:93, distance:dtw, approximation:SAX": {
+        "k": 93,
+        "distance": "dtw",
+        "targetVariable": "artists_popularity_mean",
+        "metrics": {
+            "accuracy": 0.4340770791075051,
+            "precision": 0.32540678891167857,
+            "recall": 0.19121220476059186,
+            "f1Score": 0.3718035503341092
+        },
+        "score": 0
+    },
+    "k:95, distance:dtw, approximation:SAX": {
+        "k": 95,
+        "distance": "dtw",
+        "targetVariable": "artists_popularity_mean",
+        "metrics": {
+            "accuracy": 0.4340770791075051,
+            "precision": 0.3255119181794288,
+            "recall": 0.19133259810679162,
+            "f1Score": 0.3719353351984545
+        },
+        "score": 0
+    },
+    "k:97, distance:dtw, approximation:SAX": {
+        "k": 97,
+        "distance": "dtw",
+        "targetVariable": "artists_popularity_mean",
+        "metrics": {
+            "accuracy": 0.43610547667342797,
+            "precision": 0.3269411547510894,
+            "recall": 0.19211959685077964,
+            "f1Score": 0.3735728719151263
+        },
+        "score": 0
+    },
+    "k:17, distance:dtw, approximation:SAX": {
+        "k": 17,
+        "distance": "dtw",
+        "targetVariable": "artists_popularity_mean",
+        "metrics": {
+            "accuracy": 0.4107505070993915,
+            "precision": 0.35924421906826864,
+            "recall": 0.18368962892819485,
+            "f1Score": 0.3614939626908578
+        },
+        "score": 0
+    },
+    "k:20, distance:dtw, approximation:SAX": {
+        "k": 20,
+        "distance": "dtw",
+        "targetVariable": "artists_popularity_mean",
+        "metrics": {
+            "accuracy": 0.40872210953346855,
+            "precision": 0.36293799789113496,
+            "recall": 0.18283905134954945,
+            "f1Score": 0.360130224744141
+        },
+        "score": 0
+    },
+    "k:23, distance:dtw, approximation:SAX": {
+        "k": 23,
+        "distance": "dtw",
+        "targetVariable": "artists_popularity_mean",
+        "metrics": {
+            "accuracy": 0.4066937119675456,
+            "precision": 0.35082741963862213,
+            "recall": 0.18160069126313474,
+            "f1Score": 0.3568782090687978
+        },
+        "score": 0
+    },
+    "k:89, distance:ddtw, approximation:SAX": {
+        "k": 89,
+        "distance": "ddtw",
+        "targetVariable": "artists_popularity_mean",
+        "metrics": {
+            "accuracy": 0.41379310344827586,
+            "precision": 0.30509764860905964,
+            "recall": 0.1759179609717244,
+            "f1Score": 0.3328047069244656
+        },
+        "score": 0
+    },
+    "k:91, distance:ddtw, approximation:SAX": {
+        "k": 91,
+        "distance": "ddtw",
+        "targetVariable": "artists_popularity_mean",
+        "metrics": {
+            "accuracy": 0.4143002028397566,
+            "precision": 0.30481021107266715,
+            "recall": 0.1760043500903716,
+            "f1Score": 0.3323922434289133
+        },
+        "score": 0
+    },
+    "k:93, distance:ddtw, approximation:SAX": {
+        "k": 93,
+        "distance": "ddtw",
+        "targetVariable": "artists_popularity_mean",
+        "metrics": {
+            "accuracy": 0.42038539553752535,
+            "precision": 0.31132212939555215,
+            "recall": 0.17880678859173482,
+            "f1Score": 0.33863778970133324
+        },
+        "score": 0
+    },
+    "k:95, distance:ddtw, approximation:SAX": {
+        "k": 95,
+        "distance": "ddtw",
+        "targetVariable": "artists_popularity_mean",
+        "metrics": {
+            "accuracy": 0.417342799188641,
+            "precision": 0.30779368377221117,
+            "recall": 0.1772851759948534,
+            "f1Score": 0.3347434361141341
+        },
+        "score": 0
+    },
+    "k:97, distance:ddtw, approximation:SAX": {
+        "k": 97,
+        "distance": "ddtw",
+        "targetVariable": "artists_popularity_mean",
+        "metrics": {
+            "accuracy": 0.41683569979716023,
+            "precision": 0.30695952326850356,
+            "recall": 0.1769580001838066,
+            "f1Score": 0.33360694321207446
+        },
+        "score": 0
+    },
+    "k:17, distance:ddtw, approximation:SAX": {
+        "k": 17,
+        "distance": "ddtw",
+        "targetVariable": "artists_popularity_mean",
+        "metrics": {
+            "accuracy": 0.3935091277890467,
+            "precision": 0.3212277620461021,
+            "recall": 0.17311756789517596,
+            "f1Score": 0.3432680131466854
+        },
+        "score": 0
+    },
+    "k:20, distance:ddtw, approximation:SAX": {
+        "k": 20,
+        "distance": "ddtw",
+        "targetVariable": "artists_popularity_mean",
+        "metrics": {
+            "accuracy": 0.4011156186612576,
+            "precision": 0.32659463265891214,
+            "recall": 0.175721048086939,
+            "f1Score": 0.34700510558661785
+        },
+        "score": 0
+    },
+    "k:23, distance:ddtw, approximation:SAX": {
+        "k": 23,
+        "distance": "ddtw",
+        "targetVariable": "artists_popularity_mean",
+        "metrics": {
+            "accuracy": 0.40365111561866124,
+            "precision": 0.33011335297774463,
+            "recall": 0.1762733870263747,
+            "f1Score": 0.34678348446988294
+        },
+        "score": 0
+    }
+}

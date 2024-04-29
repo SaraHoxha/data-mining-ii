@@ -1,0 +1,35 @@
+{
+    "cif number esitmators:25": {
+        "n_esitmators": 25,
+        "targetVariable": "artists_popularity_mean",
+        "score": 0,
+        "metrics": {
+            "accuracy": 0.42849898580121704,
+            "precision": 0.3766924748722882,
+            "recall": 0.1999335650798795,
+            "f1Score": 0.379000025121596
+        }
+    },
+    "cif number esitmators:50": {
+        "n_esitmators": 50,
+        "targetVariable": "artists_popularity_mean",
+        "score": 0,
+        "metrics": {
+            "accuracy": 0.4553752535496957,
+            "precision": 0.40088213674096995,
+            "recall": 0.3731902086358911,
+            "f1Score": 0.3927370832980142
+        }
+    },
+    "cif number esitmators:75": {
+        "n_esitmators": 75,
+        "targetVariable": "artists_popularity_mean",
+        "score": 0,
+        "metrics": {
+            "accuracy": 0.4543610547667343,
+            "precision": 0.39058652463126586,
+            "recall": 0.3721647579021707,
+            "f1Score": 0.3897494693340662
+        }
+    }
+}

@@ -1,0 +1,18 @@
+\item \textbf{loudness}
+\textit{Description of the attribute's central and dispersion tendencies: }
+Count: 89541
+Mean: -8.501811
+Mode: -5.956
+Median: -7.185
+
+Min: -49.531
+25\%: -10.327
+50\%: -7.185
+75\%: -5.108
+Max: 4.532
+Range: 54.063
+Variance: 27.300955
+Standard Deviation: 5.225032
+
+\textit{Histogram}
+\includegraphics[width=0.9	extwidth]{template/histograms/loudness_hist.png}~\[1cm]

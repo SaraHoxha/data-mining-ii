@@ -1,0 +1,35 @@
+{
+    "cif number esitmators:25": {
+        "n_esitmators": 25,
+        "targetVariable": "speechiness",
+        "score": 0,
+        "metrics": {
+            "accuracy": 0.9406693711967545,
+            "precision": 0.9330386714150468,
+            "recall": 0.19426847662141777,
+            "f1Score": 0.9131514684871394
+        }
+    },
+    "cif number esitmators:50": {
+        "n_esitmators": 50,
+        "targetVariable": "speechiness",
+        "score": 0,
+        "metrics": {
+            "accuracy": 0.9411764705882353,
+            "precision": 0.9334875245304177,
+            "recall": 0.20708898944193063,
+            "f1Score": 0.9141039557457146
+        }
+    },
+    "cif number esitmators:75": {
+        "n_esitmators": 75,
+        "targetVariable": "speechiness",
+        "score": 0,
+        "metrics": {
+            "accuracy": 0.9401622718052738,
+            "precision": 0.9308128844473029,
+            "recall": 0.19417848382084188,
+            "f1Score": 0.9127882186727666
+        }
+    }
+}

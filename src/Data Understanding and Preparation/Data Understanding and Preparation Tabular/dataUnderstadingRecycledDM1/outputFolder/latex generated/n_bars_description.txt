@@ -1,0 +1,18 @@
+\item \textbf{n_bars}
+\textit{Description of the attribute's central and dispersion tendencies: }
+Count: 89541
+Mean: 117.440938
+Mode: 97.0
+Median: 106
+
+Min: 0
+25\%: 79
+50\%: 106
+75\%: 143
+Max: 2170
+Range: 2170
+Variance: 3798.330455
+Standard Deviation: 61.630597
+
+\textit{Histogram}
+\includegraphics[width=0.9	extwidth]{template/histograms/n_bars_hist.png}~\[1cm]

@@ -1,0 +1,18 @@
+\item \textbf{tempo}
+\textit{Description of the attribute's central and dispersion tendencies: }
+Count: 89541
+Mean: 122.066182
+Mode: 0.0
+Median: 122.015
+
+Min: 0
+25\%: 99.271
+50\%: 122.015
+75\%: 140.079
+Max: 243.372
+Range: 243.372
+Variance: 907.190903
+Standard Deviation: 30.11961
+
+\textit{Histogram}
+\includegraphics[width=0.9	extwidth]{template/histograms/tempo_hist.png}~\[1cm]

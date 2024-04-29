@@ -1,0 +1,578 @@
+{
+    "k:79, distance:euclidean, approximation:PAA": {
+        "k": 79,
+        "distance": "euclidean",
+        "targetVariable": "tempo",
+        "metrics": {
+            "accuracy": 0.48073022312373226,
+            "precision": 0.4255780972170358,
+            "recall": 0.2663312054019233,
+            "f1Score": 0.43830354113863107
+        },
+        "score": 0
+    },
+    "k:81, distance:euclidean, approximation:PAA": {
+        "k": 81,
+        "distance": "euclidean",
+        "targetVariable": "tempo",
+        "metrics": {
+            "accuracy": 0.4787018255578093,
+            "precision": 0.42335769491651826,
+            "recall": 0.26446028563685753,
+            "f1Score": 0.4353380483049748
+        },
+        "score": 0
+    },
+    "k:83, distance:euclidean, approximation:PAA": {
+        "k": 83,
+        "distance": "euclidean",
+        "targetVariable": "tempo",
+        "metrics": {
+            "accuracy": 0.4776876267748479,
+            "precision": 0.4219912077333974,
+            "recall": 0.265369315330592,
+            "f1Score": 0.43566633108544545
+        },
+        "score": 0
+    },
+    "k:85, distance:euclidean, approximation:PAA": {
+        "k": 85,
+        "distance": "euclidean",
+        "targetVariable": "tempo",
+        "metrics": {
+            "accuracy": 0.4817444219066937,
+            "precision": 0.4255209416315705,
+            "recall": 0.26453030132616984,
+            "f1Score": 0.4393362411582033
+        },
+        "score": 0
+    },
+    "k:87, distance:euclidean, approximation:PAA": {
+        "k": 87,
+        "distance": "euclidean",
+        "targetVariable": "tempo",
+        "metrics": {
+            "accuracy": 0.47565922920892495,
+            "precision": 0.41924426508053847,
+            "recall": 0.2612251975016729,
+            "f1Score": 0.4339339833496245
+        },
+        "score": 0
+    },
+    "k:5, distance:euclidean, approximation:PAA": {
+        "k": 5,
+        "distance": "euclidean",
+        "targetVariable": "tempo",
+        "metrics": {
+            "accuracy": 0.345841784989858,
+            "precision": 0.406378960171771,
+            "recall": 0.2616021477247937,
+            "f1Score": 0.34726019054481816
+        },
+        "score": 0
+    },
+    "k:7, distance:euclidean, approximation:PAA": {
+        "k": 7,
+        "distance": "euclidean",
+        "targetVariable": "tempo",
+        "metrics": {
+            "accuracy": 0.35192697768762676,
+            "precision": 0.41068050394092415,
+            "recall": 0.29109555539225973,
+            "f1Score": 0.3485832342117488
+        },
+        "score": 0
+    },
+    "k:9, distance:euclidean, approximation:PAA": {
+        "k": 9,
+        "distance": "euclidean",
+        "targetVariable": "tempo",
+        "metrics": {
+            "accuracy": 0.3757606490872211,
+            "precision": 0.42183856835373607,
+            "recall": 0.26189998283229265,
+            "f1Score": 0.36644117865926795
+        },
+        "score": 0
+    },
+    "k:79, distance:dtw, approximation:PAA": {
+        "k": 79,
+        "distance": "dtw",
+        "targetVariable": "tempo",
+        "metrics": {
+            "accuracy": 0.5167342799188641,
+            "precision": 0.46841896463194443,
+            "recall": 0.28619492800915636,
+            "f1Score": 0.48146752184093977
+        },
+        "score": 0
+    },
+    "k:81, distance:dtw, approximation:PAA": {
+        "k": 81,
+        "distance": "dtw",
+        "targetVariable": "tempo",
+        "metrics": {
+            "accuracy": 0.5157200811359026,
+            "precision": 0.46779561175256673,
+            "recall": 0.28710395770289093,
+            "f1Score": 0.48146592139157407
+        },
+        "score": 0
+    },
+    "k:83, distance:dtw, approximation:PAA": {
+        "k": 83,
+        "distance": "dtw",
+        "targetVariable": "tempo",
+        "metrics": {
+            "accuracy": 0.5177484787018256,
+            "precision": 0.47020024460783133,
+            "recall": 0.2887301528180489,
+            "f1Score": 0.4834263657677213
+        },
+        "score": 0
+    },
+    "k:85, distance:dtw, approximation:PAA": {
+        "k": 85,
+        "distance": "dtw",
+        "targetVariable": "tempo",
+        "metrics": {
+            "accuracy": 0.5162271805273834,
+            "precision": 0.46826031600605034,
+            "recall": 0.28768090826641995,
+            "f1Score": 0.4822594423190433
+        },
+        "score": 0
+    },
+    "k:87, distance:dtw, approximation:PAA": {
+        "k": 87,
+        "distance": "dtw",
+        "targetVariable": "tempo",
+        "metrics": {
+            "accuracy": 0.5167342799188641,
+            "precision": 0.46875671571664124,
+            "recall": 0.2872263934195527,
+            "f1Score": 0.48215184659043175
+        },
+        "score": 0
+    },
+    "k:5, distance:dtw, approximation:PAA": {
+        "k": 5,
+        "distance": "dtw",
+        "targetVariable": "tempo",
+        "metrics": {
+            "accuracy": 0.4685598377281947,
+            "precision": 0.4370633104411185,
+            "recall": 0.33932701917674735,
+            "f1Score": 0.443322043490089
+        },
+        "score": 0
+    },
+    "k:7, distance:dtw, approximation:PAA": {
+        "k": 7,
+        "distance": "dtw",
+        "targetVariable": "tempo",
+        "metrics": {
+            "accuracy": 0.47565922920892495,
+            "precision": 0.44571671927208256,
+            "recall": 0.3291690769670477,
+            "f1Score": 0.4495531578758623
+        },
+        "score": 0
+    },
+    "k:9, distance:dtw, approximation:PAA": {
+        "k": 9,
+        "distance": "dtw",
+        "targetVariable": "tempo",
+        "metrics": {
+            "accuracy": 0.4751521298174442,
+            "precision": 0.44427926900364356,
+            "recall": 0.31210960749904154,
+            "f1Score": 0.44863289938869294
+        },
+        "score": 0
+    },
+    "k:79, distance:ddtw, approximation:PAA": {
+        "k": 79,
+        "distance": "ddtw",
+        "targetVariable": "tempo",
+        "metrics": {
+            "accuracy": 0.48630831643002026,
+            "precision": 0.5076475505333566,
+            "recall": 0.272150615414456,
+            "f1Score": 0.43601414835512736
+        },
+        "score": 0
+    },
+    "k:81, distance:ddtw, approximation:PAA": {
+        "k": 81,
+        "distance": "ddtw",
+        "targetVariable": "tempo",
+        "metrics": {
+            "accuracy": 0.47971602434077076,
+            "precision": 0.43020174770987374,
+            "recall": 0.2682355437988939,
+            "f1Score": 0.4297309053157456
+        },
+        "score": 0
+    },
+    "k:83, distance:ddtw, approximation:PAA": {
+        "k": 83,
+        "distance": "ddtw",
+        "targetVariable": "tempo",
+        "metrics": {
+            "accuracy": 0.4766734279918864,
+            "precision": 0.4207972986284328,
+            "recall": 0.2504728535998725,
+            "f1Score": 0.4254427597782343
+        },
+        "score": 0
+    },
+    "k:85, distance:ddtw, approximation:PAA": {
+        "k": 85,
+        "distance": "ddtw",
+        "targetVariable": "tempo",
+        "metrics": {
+            "accuracy": 0.4802231237322515,
+            "precision": 0.43075687785202665,
+            "recall": 0.26681935905581905,
+            "f1Score": 0.42900720248859914
+        },
+        "score": 0
+    },
+    "k:87, distance:ddtw, approximation:PAA": {
+        "k": 87,
+        "distance": "ddtw",
+        "targetVariable": "tempo",
+        "metrics": {
+            "accuracy": 0.4766734279918864,
+            "precision": 0.4209869392765006,
+            "recall": 0.2496335460286187,
+            "f1Score": 0.42523036746713644
+        },
+        "score": 0
+    },
+    "k:5, distance:ddtw, approximation:PAA": {
+        "k": 5,
+        "distance": "ddtw",
+        "targetVariable": "tempo",
+        "metrics": {
+            "accuracy": 0.45740365111561865,
+            "precision": 0.43489528091995855,
+            "recall": 0.4044391507354649,
+            "f1Score": 0.4303988598472829
+        },
+        "score": 0
+    },
+    "k:7, distance:ddtw, approximation:PAA": {
+        "k": 7,
+        "distance": "ddtw",
+        "targetVariable": "tempo",
+        "metrics": {
+            "accuracy": 0.4629817444219067,
+            "precision": 0.4348615920692191,
+            "recall": 0.4193542333620332,
+            "f1Score": 0.4332150123035368
+        },
+        "score": 0
+    },
+    "k:9, distance:ddtw, approximation:PAA": {
+        "k": 9,
+        "distance": "ddtw",
+        "targetVariable": "tempo",
+        "metrics": {
+            "accuracy": 0.4645030425963489,
+            "precision": 0.4297097031024708,
+            "recall": 0.396807274937252,
+            "f1Score": 0.42863093912332795
+        },
+        "score": 0
+    },
+    "k:89, distance:euclidean, approximation:PAA": {
+        "k": 89,
+        "distance": "euclidean",
+        "targetVariable": "tempo",
+        "metrics": {
+            "accuracy": 0.4802231237322515,
+            "precision": 0.4243551031670691,
+            "recall": 0.2657714835418178,
+            "f1Score": 0.43927186695590476
+        },
+        "score": 0
+    },
+    "k:91, distance:euclidean, approximation:PAA": {
+        "k": 91,
+        "distance": "euclidean",
+        "targetVariable": "tempo",
+        "metrics": {
+            "accuracy": 0.48377281947261663,
+            "precision": 0.4283852647985323,
+            "recall": 0.26731032417667805,
+            "f1Score": 0.44299929157918344
+        },
+        "score": 0
+    },
+    "k:93, distance:euclidean, approximation:PAA": {
+        "k": 93,
+        "distance": "euclidean",
+        "targetVariable": "tempo",
+        "metrics": {
+            "accuracy": 0.4787018255578093,
+            "precision": 0.4230373642805455,
+            "recall": 0.26472223899018876,
+            "f1Score": 0.4381578686341457
+        },
+        "score": 0
+    },
+    "k:95, distance:euclidean, approximation:PAA": {
+        "k": 95,
+        "distance": "euclidean",
+        "targetVariable": "tempo",
+        "metrics": {
+            "accuracy": 0.4852941176470588,
+            "precision": 0.43019324722751806,
+            "recall": 0.267590056671242,
+            "f1Score": 0.44531666550440757
+        },
+        "score": 0
+    },
+    "k:97, distance:euclidean, approximation:PAA": {
+        "k": 97,
+        "distance": "euclidean",
+        "targetVariable": "tempo",
+        "metrics": {
+            "accuracy": 0.4802231237322515,
+            "precision": 0.4261678367982931,
+            "recall": 0.2641100971027339,
+            "f1Score": 0.4410747268791605
+        },
+        "score": 0
+    },
+    "k:17, distance:euclidean, approximation:PAA": {
+        "k": 17,
+        "distance": "euclidean",
+        "targetVariable": "tempo",
+        "metrics": {
+            "accuracy": 0.42849898580121704,
+            "precision": 0.41925609773351974,
+            "recall": 0.24500910739241885,
+            "f1Score": 0.38278410866669693
+        },
+        "score": 0
+    },
+    "k:20, distance:euclidean, approximation:PAA": {
+        "k": 20,
+        "distance": "euclidean",
+        "targetVariable": "tempo",
+        "metrics": {
+            "accuracy": 0.4513184584178499,
+            "precision": 0.43527018518673344,
+            "recall": 0.2566014837415443,
+            "f1Score": 0.39492127168862495
+        },
+        "score": 0
+    },
+    "k:23, distance:euclidean, approximation:PAA": {
+        "k": 23,
+        "distance": "euclidean",
+        "targetVariable": "tempo",
+        "metrics": {
+            "accuracy": 0.46501014198782964,
+            "precision": 0.4236521786243971,
+            "recall": 0.2598415438990254,
+            "f1Score": 0.39921254294724257
+        },
+        "score": 0
+    },
+    "k:89, distance:dtw, approximation:PAA": {
+        "k": 89,
+        "distance": "dtw",
+        "targetVariable": "tempo",
+        "metrics": {
+            "accuracy": 0.5162271805273834,
+            "precision": 0.4679139046340227,
+            "recall": 0.28593249760972383,
+            "f1Score": 0.48140603933479564
+        },
+        "score": 0
+    },
+    "k:91, distance:dtw, approximation:PAA": {
+        "k": 91,
+        "distance": "dtw",
+        "targetVariable": "tempo",
+        "metrics": {
+            "accuracy": 0.513184584178499,
+            "precision": 0.46641179166906904,
+            "recall": 0.2838340085064659,
+            "f1Score": 0.4787377070415615
+        },
+        "score": 0
+    },
+    "k:93, distance:dtw, approximation:PAA": {
+        "k": 93,
+        "distance": "dtw",
+        "targetVariable": "tempo",
+        "metrics": {
+            "accuracy": 0.5157200811359026,
+            "precision": 0.46787454265021566,
+            "recall": 0.28476096412484886,
+            "f1Score": 0.48050060349260676
+        },
+        "score": 0
+    },
+    "k:95, distance:dtw, approximation:PAA": {
+        "k": 95,
+        "distance": "dtw",
+        "targetVariable": "tempo",
+        "metrics": {
+            "accuracy": 0.5152129817444219,
+            "precision": 0.46675467226731626,
+            "recall": 0.2838867221006468,
+            "f1Score": 0.4797766976523551
+        },
+        "score": 0
+    },
+    "k:97, distance:dtw, approximation:PAA": {
+        "k": 97,
+        "distance": "dtw",
+        "targetVariable": "tempo",
+        "metrics": {
+            "accuracy": 0.5147058823529411,
+            "precision": 0.4662156143644107,
+            "recall": 0.2838517876476986,
+            "f1Score": 0.47914302324154423
+        },
+        "score": 0
+    },
+    "k:17, distance:dtw, approximation:PAA": {
+        "k": 17,
+        "distance": "dtw",
+        "targetVariable": "tempo",
+        "metrics": {
+            "accuracy": 0.4781947261663286,
+            "precision": 0.4500738972925861,
+            "recall": 0.27660675808940394,
+            "f1Score": 0.4448831420735303
+        },
+        "score": 0
+    },
+    "k:20, distance:dtw, approximation:PAA": {
+        "k": 20,
+        "distance": "dtw",
+        "targetVariable": "tempo",
+        "metrics": {
+            "accuracy": 0.48580121703853957,
+            "precision": 0.45820354627347265,
+            "recall": 0.26716767835141636,
+            "f1Score": 0.45098069997347745
+        },
+        "score": 0
+    },
+    "k:23, distance:dtw, approximation:PAA": {
+        "k": 23,
+        "distance": "dtw",
+        "targetVariable": "tempo",
+        "metrics": {
+            "accuracy": 0.49594320486815413,
+            "precision": 0.4465776594376966,
+            "recall": 0.27363958836792807,
+            "f1Score": 0.4613742813318169
+        },
+        "score": 0
+    },
+    "k:89, distance:ddtw, approximation:PAA": {
+        "k": 89,
+        "distance": "ddtw",
+        "targetVariable": "tempo",
+        "metrics": {
+            "accuracy": 0.47413793103448276,
+            "precision": 0.4200039920590394,
+            "recall": 0.2500879140920703,
+            "f1Score": 0.4240453655743021
+        },
+        "score": 0
+    },
+    "k:91, distance:ddtw, approximation:PAA": {
+        "k": 91,
+        "distance": "ddtw",
+        "targetVariable": "tempo",
+        "metrics": {
+            "accuracy": 0.47718052738336714,
+            "precision": 0.42343903623993956,
+            "recall": 0.2509274418384476,
+            "f1Score": 0.42616680853123295
+        },
+        "score": 0
+    },
+    "k:93, distance:ddtw, approximation:PAA": {
+        "k": 93,
+        "distance": "ddtw",
+        "targetVariable": "tempo",
+        "metrics": {
+            "accuracy": 0.4802231237322515,
+            "precision": 0.4261462701765037,
+            "recall": 0.2535679470522863,
+            "f1Score": 0.42877160977382256
+        },
+        "score": 0
+    },
+    "k:95, distance:ddtw, approximation:PAA": {
+        "k": 95,
+        "distance": "ddtw",
+        "targetVariable": "tempo",
+        "metrics": {
+            "accuracy": 0.4766734279918864,
+            "precision": 0.4234515262782929,
+            "recall": 0.25167924814598785,
+            "f1Score": 0.42631699133201467
+        },
+        "score": 0
+    },
+    "k:97, distance:ddtw, approximation:PAA": {
+        "k": 97,
+        "distance": "ddtw",
+        "targetVariable": "tempo",
+        "metrics": {
+            "accuracy": 0.4781947261663286,
+            "precision": 0.4247257003575049,
+            "recall": 0.25243120123694385,
+            "f1Score": 0.4277164447257932
+        },
+        "score": 0
+    },
+    "k:17, distance:ddtw, approximation:PAA": {
+        "k": 17,
+        "distance": "ddtw",
+        "targetVariable": "tempo",
+        "metrics": {
+            "accuracy": 0.4731237322515213,
+            "precision": 0.4437582945949716,
+            "recall": 0.36733492138302654,
+            "f1Score": 0.4319904545566087
+        },
+        "score": 0
+    },
+    "k:20, distance:ddtw, approximation:PAA": {
+        "k": 20,
+        "distance": "ddtw",
+        "targetVariable": "tempo",
+        "metrics": {
+            "accuracy": 0.47413793103448276,
+            "precision": 0.4529968824581447,
+            "recall": 0.3697658932708833,
+            "f1Score": 0.4307818357814258
+        },
+        "score": 0
+    },
+    "k:23, distance:ddtw, approximation:PAA": {
+        "k": 23,
+        "distance": "ddtw",
+        "targetVariable": "tempo",
+        "metrics": {
+            "accuracy": 0.4761663286004057,
+            "precision": 0.4462400191280006,
+            "recall": 0.3525125689134458,
+            "f1Score": 0.4312822970131999
+        },
+        "score": 0
+    }
+}
