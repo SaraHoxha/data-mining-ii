@@ -1,0 +1,20 @@
+{
+    "popularity (binned)": [
+        "danceability",
+        "energy",
+        "valence",
+        "artists_popularity_mean",
+        "artists_followers_mean",
+        "bpm"
+    ],
+    "explicit": [
+        "danceability",
+        "energy",
+        "valence",
+        "tempo",
+        "acousticness",
+        "key",
+        "speechiness",
+        "bpm"
+    ]
+}
