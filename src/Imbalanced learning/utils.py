@@ -48,19 +48,11 @@ def getFeatureForClassification (df:pd.DataFrame):
             out.append(column)
     return out
 
-def getRangeForK (numberOfSamplesInTheDataset:int, numberOfKs = 10) -> list[int]:
-    #k should be sqrt of the number of samples in the training dataset, so maybe we can implement a range around that number
-    middleK = int(math.sqrt(numberOfSamplesInTheDataset))
-    lower_limit = max(3, middleK - 10)
-    upper_limit = lower_limit + (numberOfKs * 2) - 1
+def plot_pca(X_pca, y_train):
+    plt.scatter(X_pca[:, 0], X_pca[:, 1], c=y_train, cmap=plt.cm.prism, edgecolor='k', alpha=0.7)
+    plt.show()
 
-    if lower_limit % 2 == 0:
-        lower_limit += 1
-
-    # Generate a list of odd numbers
-    return list(range(lower_limit, upper_limit + 1, 2))
-
-def knnMetrics (predictions, groundTruth):
+def makeDecisionTreeClassifierMetrics (groundTruth, predictions):
     # Accuracy
     accuracy = accuracy_score(groundTruth, predictions)
 
@@ -72,31 +64,68 @@ def knnMetrics (predictions, groundTruth):
 
     # F1 Score
     f1 = f1_score(groundTruth, predictions, average='weighted')
-    
+
     return {
-        "accuracy": accuracy,
-        "precision": precision,
-        "recall": recall,
-        "f1Score": f1
+        "accuracy":accuracy,
+        "precision":precision,
+        "recall":recall,
+        "f1Score":f1
     }
 
-def plot_pca(X_pca, y_train):
-    plt.scatter(X_pca[:, 0], X_pca[:, 1], c=y_train, cmap=plt.cm.prism, edgecolor='k', alpha=0.7)
-    plt.show()
-
-def makeAndSaveToFileKnnResults(kRange, X_train, y_train, X_test, y_test, fileName):
+def makeAndSaveToFileDecisionTreeResults(X_train, y_train, X_test, y_test, fileName):
+    """
+    the output will be the created classifiers list and the results dictionary
+    the results dictionary is also saved at the path given in the fileName
+    the json is structured as follows
+    criterion values
+        max depth values
+            min sample leafs values
+                min sample split values
+                    ccp alphas values
+                        accuracy of the model
+                        precision of the model
+                        recall of the model
+                        f1 score of the model
+    """
     clfs = []
     results = {}
-    for k in kRange:
-        clf = KNeighborsClassifier(n_neighbors=k, n_jobs=-1)
-        clf.fit(X_train, y_train)
-        clfs.append(clf)
-        
-        y_pred0 = clf.predict(X_test)
-
-        results[k] = knnMetrics(y_pred0, y_test)
     
+    criterions =  ['entropy', 'gini']
+    maxDepths = list(np.arange(2, 3)) + [None]
+    minSamplesLeaf = [ 0.1, 0.2, 1, 2 ,3 ,4 ,5 , 6]
+    minSamplesSplit = [ 0.05, 0.1, 0.2]
+    ccp_alphas = list(np.arange(0.01, 0.1))
+    
+    decisionTreeClassifierDict = {}
+    for criterion in criterions:
+        if criterion not in results:
+            results[criterion] = {}
+        for maxDepth in maxDepths:
+            if maxDepth not in results[criterion]:
+                results[criterion][str(maxDepth)] = {}
+            for minSampleLeaf in minSamplesLeaf:
+                if minSampleLeaf not in results[criterion][str(maxDepth)]:
+                    results[criterion][str(maxDepth)][str(minSampleLeaf)] = {}
+                for minSampleSplit in minSamplesSplit:
+                    if minSampleSplit not in results[criterion][str(maxDepth)][str(minSampleLeaf)]:
+                        results[criterion][str(maxDepth)][str(minSampleLeaf)][str(minSampleSplit)] = {}
+                    for ccp_alpha in ccp_alphas:
+
+                        clf = DecisionTreeClassifier(
+                                    max_depth=maxDepth, 
+                                    criterion=criterion, 
+                                    min_samples_leaf=minSampleLeaf, 
+                                    min_samples_split=minSampleSplit, 
+                                    ccp_alpha=ccp_alpha
+                                )
+                        clf.fit (X_train, y_train)
+                        clfs.append (clf)
+
+                        y_pred0 = clf.predict(X_test)
+
+                        results[criterion][str(maxDepth)][str(minSampleLeaf)][str(minSampleSplit)][ccp_alpha] = makeDecisionTreeClassifierMetrics(y_test, y_pred0)
+                        
     with open (fileName + ".json", "w") as f:
         json.dump(results, f, indent=4)
-    
+     
     return clfs, results
