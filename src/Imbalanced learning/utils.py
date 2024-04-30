@@ -72,7 +72,7 @@ def makeDecisionTreeClassifierMetrics (groundTruth, predictions):
         "f1Score":f1
     }
 
-def makeAndSaveToFileDecisionTreeResults(X_train, y_train, X_test, y_test, fileName, classWeight=None):
+def makeAndSaveToFileDecisionTreeResults(X_train, y_train, X_test, y_test, fileName, classWeight=None, adjustedPredict=False, adjustedPredictThreshold=None):
     """
     the output will be the created classifiers list and the results dictionary
     the results dictionary is also saved at the path given in the fileName
@@ -89,6 +89,19 @@ def makeAndSaveToFileDecisionTreeResults(X_train, y_train, X_test, y_test, fileN
 
     btw None is the default value for the class_weight parameter, some balancing technique requires us to use this parameter so i'm
     defaulting the value to None and than the "balanced" string can be passed to the algh when needed                    
+    
+    if the adjustedPredict is setted to true the result structure is
+    criterion values
+        max depth values
+            min sample leafs values
+                min sample split values
+                    ccp alphas values
+                        threshold values
+                            accuracy of the model
+                            precision of the model
+                            recall of the model
+                            f1 score of the model
+
     """
     clfs = []
     results = {}
@@ -101,18 +114,19 @@ def makeAndSaveToFileDecisionTreeResults(X_train, y_train, X_test, y_test, fileN
     
     decisionTreeClassifierDict = {}
     for criterion in criterions:
-        if criterion not in results:
+        if str(criterion) not in results:
             results[criterion] = {}
         for maxDepth in maxDepths:
-            if maxDepth not in results[criterion]:
+            if str(maxDepth) not in results[criterion]:
                 results[criterion][str(maxDepth)] = {}
             for minSampleLeaf in minSamplesLeaf:
-                if minSampleLeaf not in results[criterion][str(maxDepth)]:
+                if str(minSampleLeaf) not in results[criterion][str(maxDepth)]:
                     results[criterion][str(maxDepth)][str(minSampleLeaf)] = {}
                 for minSampleSplit in minSamplesSplit:
-                    if minSampleSplit not in results[criterion][str(maxDepth)][str(minSampleLeaf)]:
+                    if str(minSampleSplit) not in results[criterion][str(maxDepth)][str(minSampleLeaf)]:
                         results[criterion][str(maxDepth)][str(minSampleLeaf)][str(minSampleSplit)] = {}
                     for ccp_alpha in ccp_alphas:
+                        
                         clf = DecisionTreeClassifier(
                                     max_depth=maxDepth, 
                                     criterion=criterion, 
@@ -125,9 +139,20 @@ def makeAndSaveToFileDecisionTreeResults(X_train, y_train, X_test, y_test, fileN
                         clf.fit (X_train, y_train)
                         clfs.append (clf)
 
-                        y_pred0 = clf.predict(X_test)
+                        if adjustedPredict:
+                            if str(ccp_alpha) not in results[criterion][str(maxDepth)][str(minSampleLeaf)][str(minSampleSplit)]:
+                                results[criterion][str(maxDepth)][str(minSampleLeaf)][str(minSampleSplit)][str(ccp_alpha)] = {}
+                            def adjusted_predict(X, thr=0.5):
+                                y_score = clf.predict_proba(X_test)[:, 1]
+                                return np.array([1 if y > thr else 0 for y in y_score])
 
-                        results[criterion][str(maxDepth)][str(minSampleLeaf)][str(minSampleSplit)][ccp_alpha] = makeDecisionTreeClassifierMetrics(y_test, y_pred0)
+                            y_pred = adjusted_predict(X_test, thr=adjustedPredictThreshold)
+
+                            results[criterion][str(maxDepth)][str(minSampleLeaf)][str(minSampleSplit)][str(ccp_alpha)][str(adjustedPredictThreshold)] = makeDecisionTreeClassifierMetrics(y_test, y_pred)
+                        else:
+                            y_pred0 = clf.predict(X_test)
+
+                            results[criterion][str(maxDepth)][str(minSampleLeaf)][str(minSampleSplit)][str(ccp_alpha)] = makeDecisionTreeClassifierMetrics(y_test, y_pred0)
                         
     with open (fileName + ".json", "w") as f:
         json.dump(results, f, indent=4)
