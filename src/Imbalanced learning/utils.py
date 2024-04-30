@@ -72,7 +72,7 @@ def makeDecisionTreeClassifierMetrics (groundTruth, predictions):
         "f1Score":f1
     }
 
-def makeAndSaveToFileDecisionTreeResults(X_train, y_train, X_test, y_test, fileName):
+def makeAndSaveToFileDecisionTreeResults(X_train, y_train, X_test, y_test, fileName, classWeight=None):
     """
     the output will be the created classifiers list and the results dictionary
     the results dictionary is also saved at the path given in the fileName
@@ -86,6 +86,9 @@ def makeAndSaveToFileDecisionTreeResults(X_train, y_train, X_test, y_test, fileN
                         precision of the model
                         recall of the model
                         f1 score of the model
+
+    btw None is the default value for the class_weight parameter, some balancing technique requires us to use this parameter so i'm
+    defaulting the value to None and than the "balanced" string can be passed to the algh when needed                    
     """
     clfs = []
     results = {}
@@ -110,13 +113,14 @@ def makeAndSaveToFileDecisionTreeResults(X_train, y_train, X_test, y_test, fileN
                     if minSampleSplit not in results[criterion][str(maxDepth)][str(minSampleLeaf)]:
                         results[criterion][str(maxDepth)][str(minSampleLeaf)][str(minSampleSplit)] = {}
                     for ccp_alpha in ccp_alphas:
-
                         clf = DecisionTreeClassifier(
                                     max_depth=maxDepth, 
                                     criterion=criterion, 
                                     min_samples_leaf=minSampleLeaf, 
                                     min_samples_split=minSampleSplit, 
-                                    ccp_alpha=ccp_alpha
+                                    ccp_alpha=ccp_alpha,
+                                    class_weight=classWeight,
+                                    random_state=42
                                 )
                         clf.fit (X_train, y_train)
                         clfs.append (clf)
