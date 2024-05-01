@@ -1,0 +1,34 @@
+{
+    "popularity (binned)": [
+        "danceability",
+        "energy",
+        "valence",
+        "artists_popularity_mean",
+        "artists_followers_mean",
+        "bpm"
+    ],
+    "explicit": [
+        "danceability",
+        "energy",
+        "valence",
+        "tempo",
+        "acousticness",
+        "key",
+        "speechiness",
+        "bpm"
+    ]
+}
+
+features = ['duration_ms', 
+'popularity', 'track_number', 'artists', 'album_type', 'album_name',
+'album_release_date', 'album_release_date_precision',
+'album_total_tracks', 'danceability', 'energy', 'key', 'loudness',
+'mode', 'speechiness', 'acousticness', 'instrumentalness', 'liveness',
+'valence', 'tempo', 'features_duration_ms', 'time_signature',
+'start_of_fade_out', 'tempo_confidence', 'time_signature_confidence',
+'key_confidence', 'mode_confidence', 'n_beats', 'n_bars',
+'artists_popularity_mean', 'artists_followers_mean']
+
+maybe = [
+    'explicit',
+]
