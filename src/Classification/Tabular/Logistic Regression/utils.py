@@ -30,14 +30,18 @@ from collections import defaultdict
 from sklearn.decomposition import PCA
 
 
-featureForClassification = [
-        'duration_ms', 'popularity', 
-       'danceability', 'energy', 'key', 'loudness',
-       'mode', 'speechiness', 'acousticness', 'instrumentalness', 'liveness',
-       'valence', 'tempo', 'features_duration_ms', 'time_signature',
-       'start_of_fade_out', 'tempo_confidence', 'time_signature_confidence',
-       'key_confidence', 'mode_confidence', 'n_beats', 'n_bars',
-       'artists_popularity_mean', 'artists_followers_mean']
+featureForClassification = ['mode', 
+ #'mode_confidence', 
+ 'energy', 'acousticness', 
+ #'key_confidence', 
+ 'loudness', 'danceability', 
+# 'tempo_confidence', 
+'valence', 
+#'time_signature_confidence', 
+'speechiness', 'n_beats', 'time_signature', 
+#'n_bars', 
+#'start_of_fade_out', 'features_duration_ms', 'duration_ms', 'BPM', 'tempo', 'explicit', 'instrumentalness', 'artists_popularity_mean', 'artists_followers_mean', 'liveness', 'popularity'
+]
 
 def getFeatureForClassification (df:pd.DataFrame):
     actualColumns = list(df.columns)
