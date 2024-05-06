@@ -43,11 +43,26 @@ featureForClassification = ['mode',
 #'start_of_fade_out', 'features_duration_ms', 'duration_ms', 'BPM', 'tempo', 'explicit', 'instrumentalness', 'artists_popularity_mean', 'artists_followers_mean', 'liveness', 'popularity'
 ]
 
+featureForRegression = ['explicit', 'popularity', 
+                        'danceability', 'energy', 
+                        'mode', 'speechiness', 
+                        'acousticness', 'instrumentalness', 
+                        'liveness', 'valence', 'BPM']
+
 def getFeatureForClassification (df:pd.DataFrame):
     actualColumns = list(df.columns)
     
     out = []
     for column in featureForClassification:
+        if column in actualColumns:
+            out.append(column)
+    return out
+
+def getFeatureForRegression (df:pd.DataFrame):
+    actualColumns = list(df.columns)
+    
+    out = []
+    for column in featureForRegression:
         if column in actualColumns:
             out.append(column)
     return out
