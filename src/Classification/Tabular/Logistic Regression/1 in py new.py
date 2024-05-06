@@ -6,7 +6,7 @@ import pickle
 from os import path
 from datetime import datetime
 
-from sklearn.model_selection import cross_val_score, KFold
+from sklearn.model_selection import cross_val_score, train_test_split, KFold
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
@@ -41,11 +41,6 @@ df = pd.read_csv(dfPath)
 X = df[getFeatureForClassification(df)]
 y = df["key"]
 
-scl = StandardScaler()
-X = scl.fit_transform(X)
-
-kf = KFold(n_splits=10, shuffle=True, random_state=42)
-
 #parameters
 penalities = [#'l1', 
     'l2', 
@@ -53,10 +48,10 @@ penalities = [#'l1',
     None]
 #remember to implement dual=True when penality = l2
 tolerances = [1e-4, 
-              #1e-3, 
+              1e-3, 
               1e-2]
 Cs = [0.1, 
-      #1.0, 
+      1.0, 
       100.0]
 solvers = {
     'l1' : ['liblinear', 'saga'],
@@ -69,63 +64,72 @@ solvers = {
             'saga']
 }
 maxIters = [10, 
-            #100, 
+            100, 
             200]
 randomState = 42
 verbose = 0
 nJobs = -1
 
-resultDict = {}
-for penality in penalities:
-    for tolerance in tolerances:
-        for C in Cs:
-            for solver in solvers[penality]:
-                for maxIter in maxIters:
-                    print("Current hour:", datetime.now().hour, "Current second:", datetime.now().second)
+holdout_percentages = [0.1, 0.25, 0.5, 0.75, 0.99]
 
-                    key = " ".join(["penality:", str(penality), "tolerance:", str(tolerance), "C:", str(C), "solver:", str(solver), "maxIter:", str(maxIter)])
-                    print(key)
+for holdout_percentage in holdout_percentages:
+    scl = StandardScaler()
+    #X = scl.fit_transform(X)
 
-                    if key not in resultDict:
-                        clf = LogisticRegression(penalty=penality, tol=tolerance, C=C, solver=solver, max_iter=maxIter, random_state=randomState, verbose=verbose, n_jobs=nJobs)
-                        
-                        scores = []
-                        i = 0
-                        for train_index, test_index in kf.split(X):
-                            X_train, X_test = X[train_index], X[test_index]
-                            y_train, y_test = y[train_index], y[test_index]
+    x_bad, X_holdout, y_bad, y_holdout = train_test_split(X, y, test_size=holdout_percentage, random_state=42, stratify=y)
 
-                            X_train_scaled = scl.fit_transform(X_train)
-                            X_test_scaled = scl.transform(X_test)
+    kf = KFold(n_splits=10, shuffle=True, random_state=42)
+    resultDict = {}
+    for penality in penalities:
+        for tolerance in tolerances:
+            for C in Cs:
+                for solver in solvers[penality]:
+                    for maxIter in maxIters:
+                        print("Current hour:", datetime.now().hour, "Current second:", datetime.now().second)
 
-                            clf.fit(X_train_scaled[:, 0].reshape(-1, 1), y_train)
-                            y_pred = clf.predict(X_test_scaled[:, 0].reshape(-1, 1))
+                        key = " ".join(["penality:", str(penality), "tolerance:", str(tolerance), "C:", str(C), "solver:", str(solver), "maxIter:", str(maxIter)])
+                        print(key)
+
+                        if key not in resultDict:
+                            clf = LogisticRegression(penalty=penality, tol=tolerance, C=C, solver=solver, max_iter=maxIter, random_state=randomState, verbose=verbose, n_jobs=nJobs)
                             
-                            
-                            accuracy = accuracy_score(y_test, y_pred)
-                            # Precision
-                            precision = precision_score(y_test, y_pred, average='weighted', zero_division=0)
-                            # Recall
-                            recall = recall_score(y_test, y_pred, average='macro', zero_division=0)
-                            # F1 Score
-                            f1 = f1_score(y_test, y_pred, average='weighted')
-                            scores.append(
-                                {
-                                    "accuracy": accuracy,
-                                    "precision": precision,
-                                    "recall": recall,
-                                    "f1Score": f1,
-                                }
-                            )
+                            scores = []
+                            i = 0
+                            for train_index, test_index in kf.split(X_holdout):
+                                X_train, X_test = X_holdout.iloc[train_index], X_holdout.iloc[test_index]
+                                y_train, y_test = y_holdout.iloc[train_index], y_holdout.iloc[test_index]
 
-                            i += 1
+                                X_train_scaled = scl.fit_transform(X_train)
+                                X_test_scaled = scl.transform(X_test)
 
-                        #find the mean of all the values
-                        scoresMean = findScoresMean(scores)
+                                clf.fit(X_train_scaled[:, 0].reshape(-1, 1), y_train)
+                                y_pred = clf.predict(X_test_scaled[:, 0].reshape(-1, 1))
+                                
+                                
+                                accuracy = accuracy_score(y_test, y_pred)
+                                # Precision
+                                precision = precision_score(y_test, y_pred, average='weighted', zero_division=0)
+                                # Recall
+                                recall = recall_score(y_test, y_pred, average='macro', zero_division=0)
+                                # F1 Score
+                                f1 = f1_score(y_test, y_pred, average='weighted')
+                                scores.append(
+                                    {
+                                        "accuracy": accuracy,
+                                        "precision": precision,
+                                        "recall": recall,
+                                        "f1Score": f1,
+                                    }
+                                )
 
-                        resultDict[key] = scoresMean
+                                i += 1
 
-                        with open("resultDict.json", "w") as f:
-                            json.dump(resultDict, f, indent=4)
+                            #find the mean of all the values
+                            scoresMean = findScoresMean(scores)
 
-print("Current hour:", datetime.now().hour, "Current second:", datetime.now().second)
+                            resultDict[key] = scoresMean
+
+    with open("resultDict holdout " + str(1-holdout_percentage) + ".json", "w") as f:
+        json.dump(resultDict, f, indent=4)
+
+    print("Current hour:", datetime.now().hour, "Current second:", datetime.now().second)
