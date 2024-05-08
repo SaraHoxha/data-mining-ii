@@ -1,0 +1,326 @@
+{
+    "penality: l2 tolerance: 0.0003 C: 3 solver: lbfgs maxIter: 80": {
+        "accuracy": 0.12527240898860348,
+        "precision": 0.1561723649005257,
+        "recall": 0.11064660319526799,
+        "f1Score": 0.11293215786173197
+    },
+    "penality: l2 tolerance: 0.0003 C: 3 solver: lbfgs maxIter: 100": {
+        "accuracy": 0.12527240898860348,
+        "precision": 0.1561723649005257,
+        "recall": 0.11064660319526799,
+        "f1Score": 0.11293215786173197
+    },
+    "penality: l2 tolerance: 0.0003 C: 3 solver: lbfgs maxIter: 120": {
+        "accuracy": 0.12527240898860348,
+        "precision": 0.1561723649005257,
+        "recall": 0.11064660319526799,
+        "f1Score": 0.11293215786173197
+    },
+    "penality: l2 tolerance: 0.0003 C: 1 solver: lbfgs maxIter: 80": {
+        "accuracy": 0.1252366832196063,
+        "precision": 0.15613148095004853,
+        "recall": 0.11061929332233701,
+        "f1Score": 0.11289229607534719
+    },
+    "penality: l2 tolerance: 0.0003 C: 1 solver: lbfgs maxIter: 100": {
+        "accuracy": 0.1252366832196063,
+        "precision": 0.15613148095004853,
+        "recall": 0.11061929332233701,
+        "f1Score": 0.11289229607534719
+    },
+    "penality: l2 tolerance: 0.0003 C: 1 solver: lbfgs maxIter: 120": {
+        "accuracy": 0.1252366832196063,
+        "precision": 0.15613148095004853,
+        "recall": 0.11061929332233701,
+        "f1Score": 0.11289229607534719
+    },
+    "penality: l2 tolerance: 0.0003 C: 0.8 solver: lbfgs maxIter: 80": {
+        "accuracy": 0.1252188203351077,
+        "precision": 0.15611405864894723,
+        "recall": 0.11060005663412525,
+        "f1Score": 0.11287572445844288
+    },
+    "penality: l2 tolerance: 0.0003 C: 0.8 solver: lbfgs maxIter: 100": {
+        "accuracy": 0.1252188203351077,
+        "precision": 0.15611405864894723,
+        "recall": 0.11060005663412525,
+        "f1Score": 0.11287572445844288
+    },
+    "penality: l2 tolerance: 0.0003 C: 0.8 solver: lbfgs maxIter: 120": {
+        "accuracy": 0.1252188203351077,
+        "precision": 0.15611405864894723,
+        "recall": 0.11060005663412525,
+        "f1Score": 0.11287572445844288
+    },
+    "penality: l2 tolerance: 0.0001 C: 1 solver: lbfgs maxIter: 80": {
+        "accuracy": 0.12509378014361758,
+        "precision": 0.15692466163005336,
+        "recall": 0.11053602452269444,
+        "f1Score": 0.11280811577314191
+    },
+    "penality: l2 tolerance: 0.0001 C: 1 solver: lbfgs maxIter: 100": {
+        "accuracy": 0.12509378014361758,
+        "precision": 0.15692466163005336,
+        "recall": 0.11053602452269444,
+        "f1Score": 0.11280811577314191
+    },
+    "penality: l2 tolerance: 0.0001 C: 1 solver: lbfgs maxIter: 120": {
+        "accuracy": 0.12509378014361758,
+        "precision": 0.15692466163005336,
+        "recall": 0.11053602452269444,
+        "f1Score": 0.11280811577314191
+    },
+    "penality: l2 tolerance: 8e-05 C: 1 solver: lbfgs maxIter: 80": {
+        "accuracy": 0.12509378014361758,
+        "precision": 0.15637731036697064,
+        "recall": 0.11055550777136909,
+        "f1Score": 0.11280570731104272
+    },
+    "penality: l2 tolerance: 8e-05 C: 1 solver: lbfgs maxIter: 100": {
+        "accuracy": 0.12509378014361758,
+        "precision": 0.15637731036697064,
+        "recall": 0.11055550777136909,
+        "f1Score": 0.11280570731104272
+    },
+    "penality: l2 tolerance: 8e-05 C: 1 solver: lbfgs maxIter: 120": {
+        "accuracy": 0.12509378014361758,
+        "precision": 0.15637731036697064,
+        "recall": 0.11055550777136909,
+        "f1Score": 0.11280570731104272
+    },
+    "penality: l2 tolerance: 8e-05 C: 3 solver: lbfgs maxIter: 80": {
+        "accuracy": 0.12509378014361758,
+        "precision": 0.15556522542349852,
+        "recall": 0.11055753348662477,
+        "f1Score": 0.11280809903473189
+    },
+    "penality: l2 tolerance: 8e-05 C: 3 solver: lbfgs maxIter: 100": {
+        "accuracy": 0.12509378014361758,
+        "precision": 0.15556522542349852,
+        "recall": 0.11055753348662477,
+        "f1Score": 0.11280809903473189
+    },
+    "penality: l2 tolerance: 8e-05 C: 3 solver: lbfgs maxIter: 120": {
+        "accuracy": 0.12509378014361758,
+        "precision": 0.15556522542349852,
+        "recall": 0.11055753348662477,
+        "f1Score": 0.11280809903473189
+    },
+    "penality: l2 tolerance: 0.0001 C: 0.8 solver: lbfgs maxIter: 80": {
+        "accuracy": 0.125075917259119,
+        "precision": 0.15691723790168474,
+        "recall": 0.11052152924815394,
+        "f1Score": 0.11279642632923176
+    },
+    "penality: l2 tolerance: 0.0001 C: 0.8 solver: lbfgs maxIter: 100": {
+        "accuracy": 0.125075917259119,
+        "precision": 0.15691723790168474,
+        "recall": 0.11052152924815394,
+        "f1Score": 0.11279642632923176
+    },
+    "penality: l2 tolerance: 0.0001 C: 0.8 solver: lbfgs maxIter: 120": {
+        "accuracy": 0.125075917259119,
+        "precision": 0.15691723790168474,
+        "recall": 0.11052152924815394,
+        "f1Score": 0.11279642632923176
+    },
+    "penality: l2 tolerance: 8e-05 C: 0.8 solver: lbfgs maxIter: 80": {
+        "accuracy": 0.125075917259119,
+        "precision": 0.1563627049227674,
+        "recall": 0.11054440554204144,
+        "f1Score": 0.11279119798406968
+    },
+    "penality: l2 tolerance: 8e-05 C: 0.8 solver: lbfgs maxIter: 100": {
+        "accuracy": 0.125075917259119,
+        "precision": 0.1563627049227674,
+        "recall": 0.11054440554204144,
+        "f1Score": 0.11279119798406968
+    },
+    "penality: l2 tolerance: 8e-05 C: 0.8 solver: lbfgs maxIter: 120": {
+        "accuracy": 0.125075917259119,
+        "precision": 0.1563627049227674,
+        "recall": 0.11054440554204144,
+        "f1Score": 0.11279119798406968
+    },
+    "penality: l2 tolerance: 0.0001 C: 3 solver: lbfgs maxIter: 80": {
+        "accuracy": 0.12505805437462042,
+        "precision": 0.15681650928093718,
+        "recall": 0.11049836396922542,
+        "f1Score": 0.1127539293998541
+    },
+    "penality: l2 tolerance: 0.0001 C: 3 solver: lbfgs maxIter: 100": {
+        "accuracy": 0.12505805437462042,
+        "precision": 0.15681650928093718,
+        "recall": 0.11049836396922542,
+        "f1Score": 0.1127539293998541
+    },
+    "penality: l2 tolerance: 0.0001 C: 3 solver: lbfgs maxIter: 120": {
+        "accuracy": 0.12505805437462042,
+        "precision": 0.15681650928093718,
+        "recall": 0.11049836396922542,
+        "f1Score": 0.1127539293998541
+    },
+    "penality: l2 tolerance: 0.0001 C: 0.8 solver: saga maxIter: 80": {
+        "accuracy": 0.1249151512986317,
+        "precision": 0.15548882894210886,
+        "recall": 0.11038367730069658,
+        "f1Score": 0.11261666357677569
+    },
+    "penality: l2 tolerance: 0.0001 C: 0.8 solver: saga maxIter: 100": {
+        "accuracy": 0.1249151512986317,
+        "precision": 0.15548882894210886,
+        "recall": 0.11038367730069658,
+        "f1Score": 0.11261666357677569
+    },
+    "penality: l2 tolerance: 0.0001 C: 0.8 solver: saga maxIter: 120": {
+        "accuracy": 0.1249151512986317,
+        "precision": 0.15548882894210886,
+        "recall": 0.11038367730069658,
+        "f1Score": 0.11261666357677569
+    },
+    "penality: l2 tolerance: 8e-05 C: 0.8 solver: saga maxIter: 80": {
+        "accuracy": 0.1249151512986317,
+        "precision": 0.15548882894210886,
+        "recall": 0.11038367730069658,
+        "f1Score": 0.11261666357677569
+    },
+    "penality: l2 tolerance: 8e-05 C: 0.8 solver: saga maxIter: 100": {
+        "accuracy": 0.1249151512986317,
+        "precision": 0.15548882894210886,
+        "recall": 0.11038367730069658,
+        "f1Score": 0.11261666357677569
+    },
+    "penality: l2 tolerance: 8e-05 C: 0.8 solver: saga maxIter: 120": {
+        "accuracy": 0.1249151512986317,
+        "precision": 0.15548882894210886,
+        "recall": 0.11038367730069658,
+        "f1Score": 0.11261666357677569
+    },
+    "penality: l2 tolerance: 0.0003 C: 0.8 solver: saga maxIter: 80": {
+        "accuracy": 0.1249151512986317,
+        "precision": 0.1554876349627191,
+        "recall": 0.11038367730069658,
+        "f1Score": 0.11261707292272784
+    },
+    "penality: l2 tolerance: 0.0003 C: 0.8 solver: saga maxIter: 100": {
+        "accuracy": 0.1249151512986317,
+        "precision": 0.1554876349627191,
+        "recall": 0.11038367730069658,
+        "f1Score": 0.11261707292272784
+    },
+    "penality: l2 tolerance: 0.0003 C: 0.8 solver: saga maxIter: 120": {
+        "accuracy": 0.1249151512986317,
+        "precision": 0.1554876349627191,
+        "recall": 0.11038367730069658,
+        "f1Score": 0.11261707292272784
+    },
+    "penality: l2 tolerance: 0.0003 C: 1 solver: saga maxIter: 80": {
+        "accuracy": 0.12487942552963452,
+        "precision": 0.15545832507985535,
+        "recall": 0.11035807979682842,
+        "f1Score": 0.11258778677852418
+    },
+    "penality: l2 tolerance: 0.0003 C: 1 solver: saga maxIter: 100": {
+        "accuracy": 0.12487942552963452,
+        "precision": 0.15545832507985535,
+        "recall": 0.11035807979682842,
+        "f1Score": 0.11258778677852418
+    },
+    "penality: l2 tolerance: 0.0003 C: 1 solver: saga maxIter: 120": {
+        "accuracy": 0.12487942552963452,
+        "precision": 0.15545832507985535,
+        "recall": 0.11035807979682842,
+        "f1Score": 0.11258778677852418
+    },
+    "penality: l2 tolerance: 0.0001 C: 1 solver: saga maxIter: 80": {
+        "accuracy": 0.12487942552963452,
+        "precision": 0.1553970561597853,
+        "recall": 0.11034772911629039,
+        "f1Score": 0.11257245841200755
+    },
+    "penality: l2 tolerance: 0.0001 C: 1 solver: saga maxIter: 100": {
+        "accuracy": 0.12487942552963452,
+        "precision": 0.1553970561597853,
+        "recall": 0.11034772911629039,
+        "f1Score": 0.11257245841200755
+    },
+    "penality: l2 tolerance: 0.0001 C: 1 solver: saga maxIter: 120": {
+        "accuracy": 0.12487942552963452,
+        "precision": 0.1553970561597853,
+        "recall": 0.11034772911629039,
+        "f1Score": 0.11257245841200755
+    },
+    "penality: l2 tolerance: 8e-05 C: 1 solver: saga maxIter: 80": {
+        "accuracy": 0.12487942552963452,
+        "precision": 0.1553970561597853,
+        "recall": 0.11034772911629039,
+        "f1Score": 0.11257245841200755
+    },
+    "penality: l2 tolerance: 8e-05 C: 1 solver: saga maxIter: 100": {
+        "accuracy": 0.12487942552963452,
+        "precision": 0.1553970561597853,
+        "recall": 0.11034772911629039,
+        "f1Score": 0.11257245841200755
+    },
+    "penality: l2 tolerance: 8e-05 C: 1 solver: saga maxIter: 120": {
+        "accuracy": 0.12487942552963452,
+        "precision": 0.1553970561597853,
+        "recall": 0.11034772911629039,
+        "f1Score": 0.11257245841200755
+    },
+    "penality: l2 tolerance: 0.0001 C: 3 solver: saga maxIter: 80": {
+        "accuracy": 0.12486156264513594,
+        "precision": 0.15538538047562994,
+        "recall": 0.11033323384174991,
+        "f1Score": 0.11255866652452054
+    },
+    "penality: l2 tolerance: 0.0001 C: 3 solver: saga maxIter: 100": {
+        "accuracy": 0.12486156264513594,
+        "precision": 0.15538538047562994,
+        "recall": 0.11033323384174991,
+        "f1Score": 0.11255866652452054
+    },
+    "penality: l2 tolerance: 0.0001 C: 3 solver: saga maxIter: 120": {
+        "accuracy": 0.12486156264513594,
+        "precision": 0.15538538047562994,
+        "recall": 0.11033323384174991,
+        "f1Score": 0.11255866652452054
+    },
+    "penality: l2 tolerance: 8e-05 C: 3 solver: saga maxIter: 80": {
+        "accuracy": 0.12486156264513594,
+        "precision": 0.15538538047562994,
+        "recall": 0.11033323384174991,
+        "f1Score": 0.11255866652452054
+    },
+    "penality: l2 tolerance: 8e-05 C: 3 solver: saga maxIter: 100": {
+        "accuracy": 0.12486156264513594,
+        "precision": 0.15538538047562994,
+        "recall": 0.11033323384174991,
+        "f1Score": 0.11255866652452054
+    },
+    "penality: l2 tolerance: 8e-05 C: 3 solver: saga maxIter: 120": {
+        "accuracy": 0.12486156264513594,
+        "precision": 0.15538538047562994,
+        "recall": 0.11033323384174991,
+        "f1Score": 0.11255866652452054
+    },
+    "penality: l2 tolerance: 0.0003 C: 3 solver: saga maxIter: 80": {
+        "accuracy": 0.12484369976063735,
+        "precision": 0.1553619146017588,
+        "recall": 0.11031399715353814,
+        "f1Score": 0.11254015319709201
+    },
+    "penality: l2 tolerance: 0.0003 C: 3 solver: saga maxIter: 100": {
+        "accuracy": 0.12484369976063735,
+        "precision": 0.1553619146017588,
+        "recall": 0.11031399715353814,
+        "f1Score": 0.11254015319709201
+    },
+    "penality: l2 tolerance: 0.0003 C: 3 solver: saga maxIter: 120": {
+        "accuracy": 0.12484369976063735,
+        "precision": 0.1553619146017588,
+        "recall": 0.11031399715353814,
+        "f1Score": 0.11254015319709201
+    }
+}
