@@ -61,6 +61,8 @@ def createTestDataset ():
 
     testDf = pd.concat([pd.DataFrame(testDf), pd.Series(y, name=targetVariable)], axis=1)
 
+    testDf = testDf.dropna()
+
     testDf.to_csv(testDfWithIdPath, index=False)
 
     testDf = testDf.drop(["id"], axis=1)
@@ -68,4 +70,4 @@ def createTestDataset ():
     testDf.to_csv(testDfPath, index=False)
 
 # createFinalDatasetWithIds()
-# createTestDataset()
+createTestDataset()
