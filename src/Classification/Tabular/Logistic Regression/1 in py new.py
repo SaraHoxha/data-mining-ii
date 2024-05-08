@@ -102,8 +102,8 @@ for holdout_percentage in holdout_percentages:
                                 X_train_scaled = scl.fit_transform(X_train)
                                 X_test_scaled = scl.transform(X_test)
 
-                                clf.fit(X_train_scaled[:, 0].reshape(-1, 1), y_train)
-                                y_pred = clf.predict(X_test_scaled[:, 0].reshape(-1, 1))
+                                clf.fit(X_train_scaled, y_train)
+                                y_pred = clf.predict(X_test_scaled)
                                 
                                 
                                 accuracy = accuracy_score(y_test, y_pred)
@@ -129,7 +129,7 @@ for holdout_percentage in holdout_percentages:
 
                             resultDict[key] = scoresMean
 
-    with open("resultDict holdout " + str(1-holdout_percentage) + ".json", "w") as f:
+    with open("Linear regression resultDict (no reshape) holdout " + str(1-holdout_percentage) + ".json", "w") as f:
         json.dump(resultDict, f, indent=4)
 
     print("Current hour:", datetime.now().hour, "Current second:", datetime.now().second)

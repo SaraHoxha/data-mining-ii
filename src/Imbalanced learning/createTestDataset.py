@@ -34,7 +34,6 @@ def getFeatureForClassification (df:pd.DataFrame):
 df = pd.read_csv(dfPath)
 
 def createFinalDatasetWithIds ():
-
     targetVariable = "key"
     y = df[targetVariable]
 
@@ -47,14 +46,20 @@ def createFinalDatasetWithIds ():
     undersampled_df = pd.concat([pd.DataFrame(X_res), pd.Series(y_res, name=targetVariable)], axis=1)
     undersampled_df.to_csv(r"C:\Users\alex1\Desktop\DataMining2\dataset\tabular\finalDatasetWithId.csv", index=False)
 
-
 def createTestDataset ():
     originalDf = pd.read_csv(dfPath)
+    
+    targetVariable = "key"
+    y = originalDf[targetVariable]
+    
     originalDf = originalDf[getFeatureForClassification(originalDf)]
+
 
     idsToRemove = pd.read_csv(finalDfWithIdPath)["id"]
 
     testDf = originalDf[~originalDf['id'].isin(idsToRemove)]
+
+    testDf = pd.concat([pd.DataFrame(testDf), pd.Series(y, name=targetVariable)], axis=1)
 
     testDf.to_csv(testDfWithIdPath, index=False)
 
@@ -62,4 +67,5 @@ def createTestDataset ():
 
     testDf.to_csv(testDfPath, index=False)
 
-createTestDataset()
+# createFinalDatasetWithIds()
+# createTestDataset()
