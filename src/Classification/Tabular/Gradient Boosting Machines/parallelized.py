@@ -67,16 +67,16 @@ if __name__ == '__main__':
     X = df[getFeatureForClassification(df)]
     y = df["key"]
 
-    losses = ['log_loss', 'exponential']
-    learningRates = [0.001, 0.01, 0.1, 0.2]
-    n_esitmatorss = [50]
+    losses = ['log_loss']#, 'exponential']
+    learningRates = [#0.001, 
+                     0.01, 0.1, 0.2]
+    n_esitmatorss = [25, 50]
     minSamplesSplitValues = [2, 4]
     minSampleLeafValues = [1, 3]
-    maxDepths = [2, 3] + [None]
-    tolerances = [1e-2, 1e-4, 1e-6]
+    maxDepths = [3, 2]
+    tolerances = [1e-3, 1e-4]#, 1e-6]
 
     randomState = 42
-    nJobs = -1
 
     holdout_percentages = [0.99, 0.1, 0.25, 0.5, 0.75]
 
@@ -105,7 +105,7 @@ if __name__ == '__main__':
                                     if key not in results:
                                         jobs.append((loss, learningRate, n_estimators, min_samples_split, min_samples_leaf, max_depth, tolerance, X_holdout, y_holdout, kf, scl))
 
-        with multiprocessing.Pool(processes=multiprocessing.cpu_count()) as pool:
+        with multiprocessing.Pool(processes=int((multiprocessing.cpu_count()/2))) as pool:
             scores = pool.starmap(process_parameter, jobs)
 
         for job, score in zip(jobs, scores):
