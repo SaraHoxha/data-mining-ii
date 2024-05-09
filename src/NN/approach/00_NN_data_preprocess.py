@@ -47,4 +47,4 @@ final1 = result_df[filtered_list_ts]
 merged_df = pd.concat([final1, df_normalized], axis=1)
 merged_df['key'] = data_to_clean['key']
 merged_df
-
+merged_df.to_pickle('src/NN/preprocess_data/preprocessed_wKEYvanilla.pkl')
