@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 import json
-from datetime import datetime
+import datetime
 import multiprocessing
 
 from sklearn.model_selection import cross_val_score, train_test_split, KFold
@@ -30,7 +30,9 @@ def findScoresMean(scores):
         "f1Score": meanF1 / len(scores),
     }
 
-def process_parameter(loss, learningRate, n_estimators, min_samples_split, min_samples_leaf, max_depth, tolerance, X_holdout, y_holdout, kf, scl):
+def process_parameter(loss, learningRate, n_estimators, min_samples_split, min_samples_leaf, max_depth, tolerance, X_holdout, y_holdout, kf, scl, key):
+    print ("START Processing", key, datetime.datetime.now().strftime("%A, %H:%M:%S"))
+    
     scores = []
     for train_index, test_index in kf.split(X_holdout):
         X_train, X_test = X_holdout.iloc[train_index], X_holdout.iloc[test_index]
@@ -59,6 +61,8 @@ def process_parameter(loss, learningRate, n_estimators, min_samples_split, min_s
             "f1Score": f1,
         })
 
+    print ("END Processing", key, datetime.datetime.now().strftime("%A, %H:%M:%S"))
+    
     return scores
 
 if __name__ == '__main__':
@@ -103,7 +107,7 @@ if __name__ == '__main__':
                                                     "tolerance:", str(tolerance)])
 
                                     if key not in results:
-                                        jobs.append((loss, learningRate, n_estimators, min_samples_split, min_samples_leaf, max_depth, tolerance, X_holdout, y_holdout, kf, scl))
+                                        jobs.append((loss, learningRate, n_estimators, min_samples_split, min_samples_leaf, max_depth, tolerance, X_holdout, y_holdout, kf, scl, key))
 
         with multiprocessing.Pool(processes=int((multiprocessing.cpu_count()/2))) as pool:
             scores = pool.starmap(process_parameter, jobs)
