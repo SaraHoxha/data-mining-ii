@@ -54,12 +54,12 @@ trials_to_use = 2 #CHANGE THE TRIALS
 def build_model(hp):
     #The grid of hyperparams
     dnn_layers_ss = [1]
-    dnn_units_min, dnn_units_max = 4,11
+    dnn_units_min, dnn_units_max = 1,2
     active_func_ss = ['sigmoid']
     optimizer_ss = ['SGD']
     lr_min, lr_max = 1e-2, 0.75
-    momentum_min, momentum_max = 0.05,0.9
-    weight_decay_min, weight_decay_max = 0.05,0.9
+    momentum_min, momentum_max = 0.05,0.06
+    weight_decay_min, weight_decay_max = 0.05,0.06
 
     #Passing the values to the hp functions(To create the combinations)
     active_func = hp.Choice('activation', active_func_ss)
@@ -71,7 +71,7 @@ def build_model(hp):
 
     #Neural Network architecture
     ############################
-    inputs = keras.Input(shape=(17,))
+    inputs = keras.Input(shape=(12,))
     #Creating the NN Architecture
     dnn_units = hp.Int(f"0_units", min_value=dnn_units_min, max_value=dnn_units_max)
     #first layer connection
@@ -84,7 +84,7 @@ def build_model(hp):
         dense = keras.layers.Dense(units=dnn_units_alt, activation=active_func2,kernel_initializer=keras.initializers.RandomNormal(mean=0.001,stddev=0.001),
     bias_initializer=keras.initializers.Zeros())(dense)
     #Output layer
-    outputs = layers.Dense(1,activation='sigmoid')(dense)
+    outputs = layers.Dense(1,activation='softmax')(dense)
     model = keras.Model(inputs=inputs, outputs=outputs)
     if optimizer == "adam":
         optimizer = keras.optimizers.Adam(learning_rate=lr)
@@ -94,8 +94,12 @@ def build_model(hp):
         raise("Not supported optimizer")
     # compile model
     model.compile(optimizer=optimizer,
-                  loss=keras.losses.BinaryCrossentropy(),
-                  metrics=['accuracy'])
+                  loss=keras.losses.CategoricalCrossentropy(),
+                  metrics=['accuracy'])#categorical accuracy, top k categorical class, 
+    #categorical cross entropy, Classification metrics based on True/False positives & negatives
+    
+    #TRY TO CHANGE THE METRICS OF THE SEARCH, PROBABLY ACCURACY IS NOT THE BEST THE RESULTS COULD BE SPURIOUS IN THIS WAY
+
     return model
 #Tuner for the search
 def build_tuner(model, hpo_method, objective, dir_name):
@@ -104,7 +108,7 @@ def build_tuner(model, hpo_method, objective, dir_name):
         tuner = RandomSearch(model, objective=objective, max_trials=trials_to_use, executions_per_trial=1,
                                project_name=hpo_method, directory=dir_name)
     elif hpo_method == "Hyperband":
-        tuner = Hyperband(model, objective=objective, max_epochs=3, executions_per_trial=1,
+        tuner = Hyperband(model, objective=objective, max_epochs=2, executions_per_trial=1,
                             project_name=hpo_method)
     elif hpo_method == "BayesianOptimization":
         tuner = BayesianOptimization(model, objective=objective, max_trials=trials_to_use, executions_per_trial=1,
@@ -112,7 +116,7 @@ def build_tuner(model, hpo_method, objective, dir_name):
     return tuner
 #Params for the tuner  
 obj = kerastuner.Objective('val_accuracy', direction='max')
-dir_name = "Monks/Problem1/NN/Trials"
+dir_name = "/src/NN/Trials"
 randomsearch_tuner = build_tuner(build_model, "Hyperband", obj, dir_name)
 randomsearch_tuner.search(x_train,y_train,
              epochs=20,#EPOCHS TO USE IN THE GRIDSEARCH
@@ -123,7 +127,7 @@ for i in range(5):
     print(f'Model_{i}_best_hyperparams')
     best_hyperparameters = randomsearch_tuner.get_best_hyperparameters(5)[i]
     # Write the JSON object to a file
-    with open(f'Monks/Problem1/NN/Hyperparams/json/model_{i}.json', 'w') as f:
+    with open(f'/src/NN/Hyperparams/json/model_{i}.json', 'w') as f:
         json.dump(best_hyperparameters.values, f)
     print(best_hyperparameters.values)
 #Showing and saving the N best models obtained from the search
@@ -131,14 +135,14 @@ n_best_models = randomsearch_tuner.get_best_models(num_models=5)
 for i in range(5):
     model_structure = n_best_models[i].to_json()
     # Write the JSON object to a file
-    with open(f'Monks/Problem1/NN/Models/json/model_{i}.json', 'w') as f:
+    with open(f'/src/NN/Models/json/model_{i}.json', 'w') as f:
         json.dump(model_structure, f)
     print(n_best_models[i].summary())                    # best-model summary
 #Showing and saving the N best models obtained from the search
 for i in range(5):
     best_hyperparameters = randomsearch_tuner.get_best_hyperparameters(5)[i]
     model = randomsearch_tuner.hypermodel.build(best_hyperparameters)
-    model.save(f'Monks/Problem1/NN/Models/keras/model_{i}.keras')
+    model.save(f'/src/NN/Models/keras/model_{i}.keras')
     print(f'Model{i}_best_performing')
     
 print('DONE')
