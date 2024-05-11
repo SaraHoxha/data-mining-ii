@@ -7,35 +7,43 @@ from kerastuner.tuners import RandomSearch, Hyperband, BayesianOptimization
 import pandas as pd
 import numpy as np
 import json
+import pickle
+
 #Import the datasets
-data = pd.read_csv("") #Here put the data for train val
-data_test = pd.read_csv("") #Here put the test
-# Convert data to a NumPy array
+with open('src/NN/preprocess_data/train_data_wKEYvanilla.pkl', 'rb') as f:
+  # Load the data from the file
+  data = pickle.load(f)
+  
+with pd.option_context('display.max_columns', None):
+    print(data)
+with open('src/NN/preprocess_data/validation_data_wKEYvanilla.pkl', 'rb') as f:
+  # Load the data from the file
+  data_test = pickle.load(f)# Convert data to a NumPy array
 data_array = data.to_numpy()
 data_test_array = data_test.to_numpy()
 #Data process
 #############################
 # Get the 17 encoded attributes
-inputs_training = data_array[:, 3:]
+inputs_training = data_array[:, :12]
 inputs_training.shape
-inputs_training = np.asarray(inputs_training).astype('int')
+inputs_training = np.asarray(inputs_training)
 # Get the target class
-targets_training = data_array[:,1]
+targets_training = data_array[:,-12:]
 targets_training.shape
-targets_training = np.asarray(targets_training).astype('int')
+targets_training = np.asarray(targets_training)
 # Get the 17 encoded attributes
-inputs_test = data_test_array[:, 3:]
+inputs_test = data_test_array[:,:12]
 inputs_test.shape
-inputs_test = np.asarray(inputs_test).astype('int')
+inputs_test = np.asarray(inputs_test)
 # Get the target class
-targets_test = data_test_array[:,1]
+targets_test = data_test_array[:,-12:]
 targets_test.shape
-targets_test = np.asarray(targets_test).astype('int')
+targets_test = np.asarray(targets_test)
 #Cast the data as int in order to receive 0's and 1's
-x_train = np.asarray(inputs_training).astype('int')
-x_test = np.asarray(inputs_test).astype('int')
-y_train = np.asarray(targets_training).astype('int')
-y_test = np.asarray(targets_test).astype('int')
+x_train = np.asarray(inputs_training)
+x_test = np.asarray(inputs_test)
+y_train = np.asarray(targets_training)
+y_test = np.asarray(targets_test)
 
 train_ds = tf.data.Dataset.from_tensor_slices((x_train, y_train)).batch(32)
 test_ds = tf.data.Dataset.from_tensor_slices((x_test, y_test)).batch(32)

@@ -43,8 +43,11 @@ df_normalized = (df - df.min()) / (df.max() - df.min())
 filtered_list_ts = [s for s in result_df if re.match(r'^time_signature_', s)]
 filtered_list_ts
 final1 = result_df[filtered_list_ts]
+filtered_list_ts = [s for s in result_df if re.match(r'^key_', s)]
+filtered_list_ts
+final2 = result_df[filtered_list_ts]
 # Final shit
 merged_df = pd.concat([final1, df_normalized], axis=1)
-merged_df['key'] = data_to_clean['key']
+merged_df = pd.concat([merged_df,final2],axis=1)
 merged_df
 merged_df.to_pickle('src/NN/preprocess_data/preprocessed_wKEYvanilla.pkl')
