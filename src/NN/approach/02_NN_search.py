@@ -13,9 +13,7 @@ import pickle
 with open('src/NN/preprocess_data/train_data_wKEYvanilla.pkl', 'rb') as f:
   # Load the data from the file
   data = pickle.load(f)
-  
-with pd.option_context('display.max_columns', None):
-    print(data)
+
 with open('src/NN/preprocess_data/validation_data_wKEYvanilla.pkl', 'rb') as f:
   # Load the data from the file
   data_test = pickle.load(f)# Convert data to a NumPy array
@@ -84,7 +82,7 @@ def build_model(hp):
         dense = keras.layers.Dense(units=dnn_units_alt, activation=active_func2,kernel_initializer=keras.initializers.RandomNormal(mean=0.001,stddev=0.001),
     bias_initializer=keras.initializers.Zeros())(dense)
     #Output layer
-    outputs = layers.Dense(1,activation='softmax')(dense)
+    outputs = layers.Dense(12,activation='softmax')(dense)
     model = keras.Model(inputs=inputs, outputs=outputs)
     if optimizer == "adam":
         optimizer = keras.optimizers.Adam(learning_rate=lr)
@@ -95,7 +93,7 @@ def build_model(hp):
     # compile model
     model.compile(optimizer=optimizer,
                   loss=keras.losses.CategoricalCrossentropy(),
-                  metrics=['accuracy'])#categorical accuracy, top k categorical class, 
+                  metrics=[keras.metrics.CategoricalAccuracy()])#categorical accuracy, top k categorical class, 
     #categorical cross entropy, Classification metrics based on True/False positives & negatives
     
     #TRY TO CHANGE THE METRICS OF THE SEARCH, PROBABLY ACCURACY IS NOT THE BEST THE RESULTS COULD BE SPURIOUS IN THIS WAY
@@ -115,9 +113,9 @@ def build_tuner(model, hpo_method, objective, dir_name):
                                        project_name=hpo_method)
     return tuner
 #Params for the tuner  
-obj = kerastuner.Objective('val_accuracy', direction='max')
-dir_name = "/src/NN/Trials"
-randomsearch_tuner = build_tuner(build_model, "Hyperband", obj, dir_name)
+obj = kerastuner.Objective('categorical_accuracy', direction='max')
+dir_name = "src/NN/Trials"
+randomsearch_tuner = build_tuner(build_model, "RandomSearch", obj, dir_name)
 randomsearch_tuner.search(x_train,y_train,
              epochs=20,#EPOCHS TO USE IN THE GRIDSEARCH
              validation_data=(x_test,y_test),verbose=0)
@@ -127,7 +125,7 @@ for i in range(5):
     print(f'Model_{i}_best_hyperparams')
     best_hyperparameters = randomsearch_tuner.get_best_hyperparameters(5)[i]
     # Write the JSON object to a file
-    with open(f'/src/NN/Hyperparams/json/model_{i}.json', 'w') as f:
+    with open(f'src/NN/Hyperparams/json/model_{i}.json', 'w') as f:
         json.dump(best_hyperparameters.values, f)
     print(best_hyperparameters.values)
 #Showing and saving the N best models obtained from the search
@@ -135,14 +133,14 @@ n_best_models = randomsearch_tuner.get_best_models(num_models=5)
 for i in range(5):
     model_structure = n_best_models[i].to_json()
     # Write the JSON object to a file
-    with open(f'/src/NN/Models/json/model_{i}.json', 'w') as f:
+    with open(f'src/NN/Models/json/model_{i}.json', 'w') as f:
         json.dump(model_structure, f)
     print(n_best_models[i].summary())                    # best-model summary
 #Showing and saving the N best models obtained from the search
 for i in range(5):
     best_hyperparameters = randomsearch_tuner.get_best_hyperparameters(5)[i]
     model = randomsearch_tuner.hypermodel.build(best_hyperparameters)
-    model.save(f'/src/NN/Models/keras/model_{i}.keras')
+    model.save(f'src/NN/Models/keras/model_{i}.keras')
     print(f'Model{i}_best_performing')
     
 print('DONE')
