@@ -47,38 +47,38 @@ train_ds = tf.data.Dataset.from_tensor_slices((x_train, y_train)).batch(32)
 test_ds = tf.data.Dataset.from_tensor_slices((x_test, y_test)).batch(32)
 
 #Set up the number of trials for the grid search(Needs to be higher than the number of best models)
-trials_to_use = 2 #CHANGE THE TRIALS
+trials_to_use = 2 #CHANGE THE TRIALS probably to 2k when i know that everything is running fine.
 
 def build_model(hp):
     #The grid of hyperparams
-    dnn_layers_ss = [1]
-    dnn_units_min, dnn_units_max = 1,2
-    active_func_ss = ['sigmoid']
-    optimizer_ss = ['SGD']
-    lr_min, lr_max = 1e-2, 0.75
-    momentum_min, momentum_max = 0.05,0.06
-    weight_decay_min, weight_decay_max = 0.05,0.06
+    dnn_layers_ss = [1,2,10,24]
+    dnn_units_ = [48,86,120,420]
+    active_func_ss = ['sigmoid','relu','softmax','linear']
+    optimizer_ss = ['SGD','adam']
+    lr_ = [0.01,0.1,0.5,0.7]
+    momentum_ = [0.01,0.1,0.5,0.7]
+    weight_decay_ = [0.01,0.1,0.5,0.7]
 
     #Passing the values to the hp functions(To create the combinations)
     active_func = hp.Choice('activation', active_func_ss)
     active_func2 = hp.Choice('activation2', active_func_ss)
     optimizer = hp.Choice('optimizer', optimizer_ss)
-    lr = hp.Float('learning rate', min_value=lr_min, max_value=lr_max, sampling='linear')
-    momentum_val = hp.Float('momentum',min_value=momentum_min,max_value=momentum_max,sampling='linear')
-    weight_decay_val = hp.Float('weight decay', min_value=weight_decay_min, max_value=weight_decay_max, sampling='linear')
+    lr = hp.Choice('learning rate', lr_)
+    momentum_val = hp.Choice('momentum',momentum_)
+    weight_decay_val = hp.Choice('weight decay', weight_decay_)
 
     #Neural Network architecture
     ############################
     inputs = keras.Input(shape=(12,))
     #Creating the NN Architecture
-    dnn_units = hp.Int(f"0_units", min_value=dnn_units_min, max_value=dnn_units_max)
+    dnn_units = hp.Choice(f"0_units", dnn_units_)
     #first layer connection
     dense = keras.layers.Dense(units=dnn_units, activation=active_func,kernel_initializer=keras.initializers.RandomNormal(mean=0.001,stddev=0.001),
     bias_initializer=keras.initializers.Zeros())
     dense = dense(inputs)
     #Next hidden layers1
     for layer_i in range(hp.Choice("n_layers", dnn_layers_ss) - 1):
-        dnn_units_alt = hp.Int(f"{layer_i}_1_units", min_value=dnn_units_min, max_value=dnn_units_max)
+        dnn_units_alt = hp.Choice(f"{layer_i}_1_units",dnn_units_)
         dense = keras.layers.Dense(units=dnn_units_alt, activation=active_func2,kernel_initializer=keras.initializers.RandomNormal(mean=0.001,stddev=0.001),
     bias_initializer=keras.initializers.Zeros())(dense)
     #Output layer
@@ -115,12 +115,12 @@ def build_tuner(model, hpo_method, objective, dir_name):
 #Params for the tuner  
 obj = kerastuner.Objective('categorical_accuracy', direction='max')
 dir_name = "src/NN/Trials"
-randomsearch_tuner = build_tuner(build_model, "RandomSearch", obj, dir_name)
+randomsearch_tuner = build_tuner(build_model, "Hyperband", obj, dir_name)
 randomsearch_tuner.search(x_train,y_train,
              epochs=20,#EPOCHS TO USE IN THE GRIDSEARCH
              validation_data=(x_test,y_test),verbose=0)
 #Showing and evaluating the best models
-for i in range(5):
+for i in range(20):
     print('===================================================================')
     print(f'Model_{i}_best_hyperparams')
     best_hyperparameters = randomsearch_tuner.get_best_hyperparameters(5)[i]
@@ -130,14 +130,14 @@ for i in range(5):
     print(best_hyperparameters.values)
 #Showing and saving the N best models obtained from the search
 n_best_models = randomsearch_tuner.get_best_models(num_models=5)
-for i in range(5):
+for i in range(20):
     model_structure = n_best_models[i].to_json()
     # Write the JSON object to a file
     with open(f'src/NN/Models/json/model_{i}.json', 'w') as f:
         json.dump(model_structure, f)
     print(n_best_models[i].summary())                    # best-model summary
 #Showing and saving the N best models obtained from the search
-for i in range(5):
+for i in range(20):
     best_hyperparameters = randomsearch_tuner.get_best_hyperparameters(5)[i]
     model = randomsearch_tuner.hypermodel.build(best_hyperparameters)
     model.save(f'src/NN/Models/keras/model_{i}.keras')
