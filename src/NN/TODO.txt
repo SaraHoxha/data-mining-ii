@@ -1,3 +1,1 @@
-1. Transform the data too feed the model 
-    (One-hot encode the categorical attributes, and normalize the continues ones between 0 and 1)
-    This will make the feedforward calculus to have minimum bias while still having all the information.
+Done
