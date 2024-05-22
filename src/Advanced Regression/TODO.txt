@@ -1,5 +1,5 @@
 Advanced Regression
-•⁠  ⁠Define a multiple regression task, i.e., using more than one input feature, and solve it using 2 advanced regression approaches (not linear). ❌
+•⁠  ⁠Define a multiple regression task, i.e., using more than one input feature, and solve it using 2 advanced regression approaches (not linear). ✅
 •⁠  ⁠Compare and evaluate the approaches using appropriate metrics. ❌
 
 Explainability
