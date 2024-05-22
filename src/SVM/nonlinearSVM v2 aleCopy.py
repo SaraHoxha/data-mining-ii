@@ -27,8 +27,12 @@ from sklearn.metrics.pairwise import polynomial_kernel
 
 # Compute the polynomial kernel matrix
 K_train_poly = polynomial_kernel(X_train, X_train)
+import pickle
+with open ("x.pickle", "wb") as f:
+    pickle.dump(K_train_poly, f)
+    
 param_grid_poly = {
-    'svc__C': [0.1, 1, 10, 100],
+    'svc__C': [0.1, 1, 10],#, 100],
     'svc__degree': [2, 3, 4],  # You can specify degrees here
     'svc__coef0': [0, 1, 10]   # Optional parameter for poly kernel
 }
@@ -39,7 +43,7 @@ pipeline_poly = Pipeline([
 ])
 
 # Perform grid search with the precomputed kernel
-grid_search_clf_poly = GridSearchCV(pipeline_poly, param_grid_poly, cv=5, scoring='accuracy', verbose=10)
+grid_search_clf_poly = GridSearchCV(pipeline_poly, param_grid_poly, cv=10, scoring='accuracy', verbose=4, n_jobs=8)
 
 # Fit the grid search to the precomputed kernel matrix
 grid_search_clf_poly.fit(K_train_poly, y_train)
