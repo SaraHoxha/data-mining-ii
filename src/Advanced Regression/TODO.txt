@@ -1,6 +1,0 @@
-Advanced Regression
-•⁠  ⁠Define a multiple regression task, i.e., using more than one input feature, and solve it using 2 advanced regression approaches (not linear). ✅
-•⁠  ⁠Compare and evaluate the approaches using appropriate metrics. ❌
-
-Explainability
-Try to use one or more explanation methods (e.g., TREPAN, LIME, LORE, SHAP, Counterfactual Explainers, etc.) to illustrate the reasons for the classification in one of the steps of the previous tasks. ❌
