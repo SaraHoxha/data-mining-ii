@@ -47,7 +47,7 @@ train_ds = tf.data.Dataset.from_tensor_slices((x_train, y_train)).batch(32)
 test_ds = tf.data.Dataset.from_tensor_slices((x_test, y_test)).batch(32)
 
 #Set up the number of trials for the grid search(Needs to be higher than the number of best models)
-trials_to_use = 200 #CHANGE THE TRIALS probably to 2k when i know that everything is running fine.
+trials_to_use = 140 #CHANGE THE TRIALS probably to 2k when i know that everything is running fine.
 models_to_pick = 25
 epochs_to_use = 35
 tuner = 'BayesianOptimization'
