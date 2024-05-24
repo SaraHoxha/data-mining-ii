@@ -8,7 +8,7 @@ import pickle
 from keras.callbacks import EarlyStopping, ModelCheckpoint
 from sklearn.datasets import make_classification
 from sklearn.metrics import accuracy_score, f1_score, precision_score, recall_score, classification_report, confusion_matrix
-
+import tensorflow as tf
 
 #Import the datasets
 with open('src/NN/preprocess_data/train_data_wKEYvanilla.pkl', 'rb') as f:
@@ -51,15 +51,14 @@ y_test = np.asarray(targets_test)
 num_models = 10
 models = []
 
-
 for i in range(num_models):
 #Reconstructing each of the best methods
-    reconstructed_model = keras.models.load_model(f'src/NN/Models/keras/bayesian/model_{i}.keras',compile=True)
+    reconstructed_model = keras.models.load_model(f'src/NN/Models/keras/bayesian/third_model_{i}.keras',compile=True)
     models.append(reconstructed_model)
 #Re train, extract the predicted values, plot the final learning curves of each of the n best models
 for i in range(num_models):
-    es = EarlyStopping(monitor='val_loss', patience=10,restore_best_weights=True,start_from_epoch=15, verbose=True,min_delta=0.007)
-    mc = ModelCheckpoint(f'src/NN/finalmodeltrainingcp/best_model_{i}.keras', monitor='val_loss', save_best_only=True)
+    es = EarlyStopping(monitor='val_loss', patience=10,restore_best_weights=True,start_from_epoch=10, verbose=True,min_delta=0.001)
+    mc = ModelCheckpoint(f'src/NN/finalmodeltrainingcp/third_best_model_{i}.keras', monitor='val_loss', save_best_only=True)
     
     print (f'Model_{i}')
     model = models[i]
@@ -71,20 +70,20 @@ for i in range(num_models):
     #Saving the final setup of the model
     y_pred_arg=np.argmax(test_pred_labels, axis=1)
     y_test_arg=np.argmax(targets_test, axis=1)
-    info1 = 'f1: '+str(f1_score(y_test_arg, y_pred_arg, average="macro"))
-    info2 = 'precision: '+ str(precision_score(y_test_arg, y_pred_arg, average="macro"))
-    info3 = 'recall: '+str(recall_score(y_test_arg, test_pred_labels, average="macro"))
-    with open("my_file.txt", "w") as text_file:
+    info1 = ' f1: '+str(f1_score(y_test_arg, y_pred_arg, average="macro"))
+    info2 = ' precision: '+ str(precision_score(y_test_arg, y_pred_arg, average="macro"))
+    info3 = ' recall: '+str(recall_score(y_test_arg, y_pred_arg, average="macro"))
+    with open(f"src/NN/Models/metrics/metrics_{i}.txt", "w") as text_file:
       # Write the information to the file
       text_file.write(info1)
-      text_file.write(info1)
+      text_file.write(info2)
       text_file.write(info3)
       print(info1)
       print(info2)
       print(info3)
     
     
-    model.save(f'src/NN/Models/final_models/model_{i}.keras')
+    model.save(f'src/NN/Models/final_models/third_model_{i}.keras')
     print(f'Model{i}_best_performing')
     
     ##############################################
