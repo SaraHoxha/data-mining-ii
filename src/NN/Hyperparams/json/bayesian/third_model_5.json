@@ -1,0 +1,1 @@
+{"activation": "sigmoid", "activation2": "tanh", "optimizer": "SGD", "learning rate": 0.08286380452197256, "momentum": 0.03386045192314768, "weight decay": 0.09231500708153756, "0_units": 35, "n_layers": 2, "0_1_units": 12}

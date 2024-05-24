@@ -1,0 +1,1 @@
+{"activation": "tanh", "activation2": "tanh", "optimizer": "adam", "learning rate": 0.012075444623568502, "momentum": 0.09083088229427268, "weight decay": 0.07702500665528605, "0_units": 17, "n_layers": 3, "0_1_units": 16, "1_1_units": 16, "2_1_units": 31, "3_1_units": 45}

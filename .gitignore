@@ -7,7 +7,7 @@ src/classification/modelPickle/*
 
 !src/Clustering/AAA cluster centers/*
 !bestModel.pickle
-
+!LogisticRegressionBestModel.pickle
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

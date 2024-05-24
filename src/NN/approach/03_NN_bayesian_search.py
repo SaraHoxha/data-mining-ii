@@ -141,14 +141,14 @@ for i in range(models_to_pick):
         json.dump(best_hyperparameters.values, f)
     print(best_hyperparameters.values)
 #Showing and saving the N best models obtained from the search
-n_best_models = randomsearch_tuner.get_best_models(num_models=models_to_pick)
+n_best_models_tuned = randomsearch_tuner.get_best_models(num_models=models_to_pick)
 for i in range(models_to_pick):
-    model_structure = n_best_models[i].to_json()
+    model_structure = n_best_models_tuned[i].to_json()
     # Write the JSON object to a file
     with open(f'src/NN/Models/json/bayesian/model_{i}.json', 'w') as f:
         json.dump(model_structure, f)
     print(f'model_{i}')
-    print(n_best_models[i].summary())                    # best-model summary
+    print(n_best_models_tuned[i].summary())                    # best-model summary
 #Showing and saving the N best models obtained from the search
 for i in range(models_to_pick):
     best_hyperparameters = randomsearch_tuner.get_best_hyperparameters(models_to_pick)[i]
