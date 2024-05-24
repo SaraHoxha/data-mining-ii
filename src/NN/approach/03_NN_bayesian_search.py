@@ -154,6 +154,12 @@ for i in range(models_to_pick):
     best_hyperparameters = randomsearch_tuner.get_best_hyperparameters(models_to_pick)[i]
     model = randomsearch_tuner.hypermodel.build(best_hyperparameters)
     model.save(f'src/NN/Models/keras/bayesian/model_{i}.keras')
+
+    model.save_weights(f'src/NN/Models/compiler/weights_{i}.h5')
+    symbolic_weights = getattr(model.optimizer, 'weights')
+    weight_values = keras.batch_get_value(symbolic_weights)
+    with open(f'src/NN/Models/compiler/optimizer_{i}.pkl', 'wb') as f:
+        pickle.dump(weight_values, f)
     print(f'Model{i}_best_performing')
     
 print('DONE')

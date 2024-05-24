@@ -6,6 +6,9 @@ import numpy as np
 import matplotlib.pyplot as plt
 import pickle
 from keras.callbacks import EarlyStopping, ModelCheckpoint
+from sklearn.datasets import make_classification
+from sklearn.metrics import accuracy_score, f1_score, precision_score, recall_score, classification_report, confusion_matrix
+
 
 #Import the datasets
 with open('src/NN/preprocess_data/train_data_wKEYvanilla.pkl', 'rb') as f:
@@ -45,21 +48,44 @@ y_train = np.asarray(targets_training)
 y_test = np.asarray(targets_test)
 
 #Number of best models that will be loaded for evaluation
-num_models = 25
+num_models = 10
 models = []
 
 
 for i in range(num_models):
-    es = EarlyStopping(monitor='val_loss', patience=50,restore_best_weights=True,start_from_epoch=50, verbose=True)
-    mc = ModelCheckpoint(f'src/NN/finalmodeltrainingcp/best_model_{i}.keras', monitor='val_loss', save_best_only=True)
 #Reconstructing each of the best methods
-    reconstructed_model = keras.models.load_model(f'src/NN/Models/keras/bayesian/model_{i}.keras')
+    reconstructed_model = keras.models.load_model(f'src/NN/Models/keras/bayesian/model_{i}.keras',compile=True)
     models.append(reconstructed_model)
 #Re train, extract the predicted values, plot the final learning curves of each of the n best models
 for i in range(num_models):
+    es = EarlyStopping(monitor='val_loss', patience=10,restore_best_weights=True,start_from_epoch=15, verbose=True,min_delta=0.007)
+    mc = ModelCheckpoint(f'src/NN/finalmodeltrainingcp/best_model_{i}.keras', monitor='val_loss', save_best_only=True)
+    
     print (f'Model_{i}')
     model = models[i]
-    history = model.fit(inputs_training, targets_training, epochs=7, validation_split=0.2, validation_data=(inputs_test,targets_test),workers=-1,verbose=1,shuffle=True,callbacks=[es,mc])
+    history = model.fit(inputs_training, targets_training, epochs=350, validation_split=0.2, validation_data=(inputs_test,targets_test),workers=-1,verbose=1,shuffle=False,callbacks=[es,mc])
+
+
+    test_pred_labels = model.predict(inputs_test, batch_size=None, verbose="auto", steps=None, callbacks=None)
+    # Save the array as a CSV file
+    #Saving the final setup of the model
+    y_pred_arg=np.argmax(test_pred_labels, axis=1)
+    y_test_arg=np.argmax(targets_test, axis=1)
+    info1 = 'f1: '+str(f1_score(y_test_arg, y_pred_arg, average="macro"))
+    info2 = 'precision: '+ str(precision_score(y_test_arg, y_pred_arg, average="macro"))
+    info3 = 'recall: '+str(recall_score(y_test_arg, test_pred_labels, average="macro"))
+    with open("my_file.txt", "w") as text_file:
+      # Write the information to the file
+      text_file.write(info1)
+      text_file.write(info1)
+      text_file.write(info3)
+      print(info1)
+      print(info2)
+      print(info3)
+    
+    
+    model.save(f'src/NN/Models/final_models/model_{i}.keras')
+    print(f'Model{i}_best_performing')
     
     ##############################################
     # Create a plot of the training loss and validation loss
