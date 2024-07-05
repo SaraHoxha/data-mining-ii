@@ -1,0 +1,1 @@
+{"activation": "sigmoid", "activation2": "sigmoid", "optimizer": "adam", "learning rate": 0.012235350137759504, "momentum": 0.015386802621373347, "weight decay": 0.04884031735862564, "0_units": 15, "n_layers": 3, "0_1_units": 21, "1_1_units": 32, "2_1_units": 35, "3_1_units": 39}

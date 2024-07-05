@@ -1,0 +1,4 @@
+we didnt do much parameter tuning since the results do not change much from parameter to parameter.
+or better:
+the penality, the solver and the tolerance always stays the same for the best results (respectively: l2, saga, 0.01)
+instead the maxIter and the C values are all over the place, the possible values we had for those are 3 each (6 in total) and in the first 10 best results they are all present basically with the same frequency (3, 3, 4)
